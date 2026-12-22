@@ -6,6 +6,7 @@ import { About } from "@/components/sections/about/About";
 import { Area } from "@/components/sections/area/Area";
 import { Booking } from "@/components/sections/booking/Booking";
 import { Care } from "@/components/sections/care/Care";
+import { Closing } from "@/components/sections/closing/Closing";
 import { Extras } from "@/components/sections/extras/Extras";
 import { Faq } from "@/components/sections/faq/Faq";
 import { Hero } from "@/components/sections/hero/Hero";
@@ -35,6 +36,7 @@ export default function Home() {
         <Area />
         <Booking />
         <Faq />
+        <Closing />
       </main>
       <Footer />
       <QuoteBar />

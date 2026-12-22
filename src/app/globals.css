@@ -3,9 +3,9 @@
      Navy leads, cyan is kept for actions and progress, silver carries secondary text. */
   --navy: #050d1d;
   --navy-2: #0a1830;
+  --navy-3: #10233f;
   --cyan: #00f2e2;
   --silver: #ced8e2;
-  --mist: #edf2f6;
 
   /* Dark surface (default) */
   --bg: var(--navy);
@@ -20,27 +20,19 @@
   --text-base: 1.0625rem;
   --text-lg: clamp(1.1875rem, .6vw + 1.05rem, 1.4375rem);
   --h3: clamp(1.25rem, .8vw + 1.05rem, 1.625rem);
-  --h2: clamp(2.125rem, 3.6vw + .9rem, 4rem);
-  --h1: clamp(2.75rem, 6.4vw + .7rem, 6.5rem);
+  --h2-sm: clamp(2.125rem, 3vw + .9rem, 3.75rem);
+  --h2: clamp(2.375rem, 4.8vw + .7rem, 5.5rem);
+  --h1: clamp(2.875rem, 7.4vw + .6rem, 7.75rem);
 
   /* Space */
   --gutter: clamp(1.25rem, 5vw, 5.5rem);
-  --section: clamp(5rem, 10vw, 9.5rem);
+  --section: clamp(5.5rem, 11vw, 11rem);
   --gap: clamp(2rem, 5vw, 5rem);
   --header: 4.75rem;
 
   --ease: cubic-bezier(.22, 1, .36, 1);
   /* The logo's cut angle: 25 degrees off vertical */
   --cut: .466;
-}
-
-.light {
-  --bg: var(--mist);
-  --fg: #050d1d;
-  --muted: #4a586c;
-  --line: rgb(5 13 29 / .14);
-  --line-strong: rgb(5 13 29 / .36);
-  --focus: #050d1d;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -62,8 +54,8 @@ p { text-wrap: pretty; }
 .section > * { max-width: 84rem; margin-inline: auto; }
 .section-head { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 1.5rem var(--gap); align-items: end; margin-bottom: clamp(2.5rem, 5vw, 4.5rem); }
 .section-head p { color: var(--muted); font-size: var(--text-lg); line-height: 1.5; max-width: 34rem; }
-h2, .h2 { font-size: var(--h2); font-stretch: 116%; font-weight: 620; line-height: 1.04; letter-spacing: -.022em; }
-h3 { font-size: var(--h3); font-stretch: 108%; font-weight: 600; line-height: 1.2; letter-spacing: -.01em; }
+h2, .h2 { font-size: var(--h2); font-stretch: 120%; font-weight: 560; line-height: 1; letter-spacing: -.032em; }
+h3 { font-size: var(--h3); font-stretch: 112%; font-weight: 560; line-height: 1.2; letter-spacing: -.01em; }
 
 /* Buttons carry the slanted cut of the logo. The shape sits on ::before so focus rings stay whole. */
 .btn { position: relative; isolation: isolate; display: inline-flex; align-items: center; justify-content: center; min-height: 3.375rem; padding: 0 2.1rem; border: 0; background: none; color: var(--navy); font-weight: 650; font-stretch: 106%; text-decoration: none; white-space: nowrap; }
@@ -72,9 +64,6 @@ h3 { font-size: var(--h3); font-stretch: 108%; font-weight: 600; line-height: 1.
 .btn:active::before { margin-inline: .9rem; }
 .btn-sm { min-height: 2.75rem; padding: 0 1.6rem; font-size: var(--text-sm); }
 .btn-sm::before { margin-inline: .6rem; }
-.btn-dark { color: #fff; }
-.btn-dark::before { background: #050d1d; }
-.btn-dark:hover::before { background: #16305a; }
 .btn[disabled] { opacity: .6; cursor: progress; }
 .link { display: inline-flex; align-items: center; min-height: 2.75rem; font-weight: 600; text-underline-offset: .35em; text-decoration-thickness: 1px; }
 .link:hover { text-decoration-thickness: 2px; }

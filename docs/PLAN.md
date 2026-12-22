@@ -6,15 +6,15 @@
 | Navy `#050D1D` | logo background | main surface |
 | Cyan `#00F2E2` | logo "C" | actions, progress, selected states only |
 | Silver `#CED8E2` | logo tagline | lead text on navy |
-| Mist `#EDF2F6` | tint of silver | pricing, extras and form surfaces |
+| Navy 2 `#0A1830`, Navy 3 `#10233F` | lighter steps of the logo navy | form fields, detail panels, quote summary |
 
-- **Type:** Archivo variable, one family. Headings use its extended width (108 to 122%) to match the logo lettering; body stays at 100%, 17px / 1.6.
-- **Scale:** h1 44 to 104px, h2 34 to 64px, h3 20 to 26px, all fluid.
-- **Space:** section padding 80 to 152px, gutters 20 to 88px, 1344px content width.
+- **Type:** Archivo variable, one family. Headings use its extended width (110 to 125%) at a lighter 540 to 580 weight to match the logo lettering; body stays at 100%, 17px / 1.6.
+- **Scale:** h1 46 to 124px, h2 38 to 88px, h3 20 to 26px, all fluid.
+- **Space:** section padding 88 to 176px, gutters 20 to 88px, 1344px content width.
 - **Shape:** the logo's 25 degree cut appears on buttons, image frames, list marks, map pins and progress sectors.
 
 ## Page order
-Scroll film → what we do → packages and prices → ceramic scroll film → extras → specialist work → (gallery, reviews when supplied) → area map → quote form → FAQs.
+Scroll film → what we do (full-width still, text lights up on scroll) → packages and prices (two coating packages as picture panels, four as rows) → ceramic scroll film → extras → specialist work → (gallery, reviews when supplied) → area map → quote form → FAQs → closing call to action.
 
 ## Scroll film
 `npm run media` turns the two films into WebP frames, dissolving the hard cuts. Desktop gets 1280px frames, phones get their own portrait crop. Frames decode off the main thread in a small window around the scroll position. Visitors who prefer reduced motion get stills and plain text.

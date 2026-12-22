@@ -3,13 +3,14 @@
 .wide { grid-column: 1 / -1; }
 .fields > div > label { display: block; margin-bottom: .5rem; font-weight: 600; }
 .fields > div > label span { font-weight: 400; color: var(--muted); }
-.fields > div > input, .fields select, .fields textarea { width: 100%; min-height: 3.25rem; padding: .7rem 1rem; border: 1px solid var(--line-strong); border-radius: 0; background: #fff; color-scheme: light; }
-.fields select { appearance: none; padding-right: 3rem; text-overflow: ellipsis; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' fill='none' stroke='%23050d1d' stroke-width='2'%3E%3Cpath d='m1 1 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 1.1rem center; }
+.fields > div > input, .fields select, .fields textarea { width: 100%; min-height: 3.5rem; padding: .7rem 1.1rem; border: 1px solid var(--line-strong); border-radius: 0; background: var(--navy-2); color-scheme: dark; transition: border-color .2s; }
+.fields > div > input:hover, .fields select:hover, .fields textarea:hover { border-color: var(--silver); }
+.fields select { appearance: none; padding-right: 3rem; text-overflow: ellipsis; background: var(--navy-2) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' fill='none' stroke='%2300f2e2' stroke-width='2'%3E%3Cpath d='m1 1 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 1.1rem center; }
 .fields textarea { resize: vertical; }
-.fields [aria-invalid="true"] { border-color: #b3182b; box-shadow: inset 0 0 0 1px #b3182b; }
-.error { margin-top: .45rem; font-size: var(--text-sm); font-weight: 550; color: #a01426; }
+.fields [aria-invalid="true"] { border-color: #ff8a96; box-shadow: inset 0 0 0 1px #ff8a96; }
+.error { margin-top: .45rem; font-size: var(--text-sm); font-weight: 550; color: #ff9ca6; }
 
-.summary { --bg: var(--navy); --fg: #fff; --muted: #aebccb; --line: rgb(206 216 226 / .22); --focus: var(--cyan); position: sticky; top: calc(var(--header) + 1.5rem); padding: clamp(1.5rem, 2.6vw, 2.5rem); background: var(--bg); color: var(--fg); }
+.summary { position: sticky; top: calc(var(--header) + 1.5rem); padding: clamp(1.5rem, 2.6vw, 2.5rem); background: var(--navy-3); }
 .summary ul { margin-top: 1.25rem; }
 .summary li { display: flex; justify-content: space-between; gap: 1.5rem; padding: .85rem 0; border-top: 1px solid var(--line); line-height: 1.4; }
 .summary li > span:last-child { white-space: nowrap; font-variant-numeric: tabular-nums; }

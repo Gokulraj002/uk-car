@@ -1,0 +1,6 @@
+.closing { position: relative; display: flex; align-items: flex-end; min-height: min(100vh, 60rem); background: var(--navy); overflow: hidden; }
+.closing img { object-fit: cover; object-position: 50% 55%; }
+.closing::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to bottom, var(--navy), rgb(5 13 29 / 0) 28%, rgb(5 13 29 / .1) 48%, rgb(5 13 29 / .85) 80%, var(--navy)); }
+.text { position: relative; z-index: 1; width: 100%; max-width: calc(84rem + 2 * var(--gutter)); margin-inline: auto; padding: 0 var(--gutter) clamp(2rem, 4vw, 3.5rem); display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 1.5rem var(--gap); align-items: end; }
+.text p { max-width: 30rem; margin-bottom: 1.5rem; font-size: var(--text-lg); line-height: 1.5; color: var(--silver); }
+@media (max-width: 900px) { .closing { min-height: 38rem; } .text { grid-template-columns: minmax(0, 1fr); } }

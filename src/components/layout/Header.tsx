@@ -8,6 +8,7 @@ import styles from "./Header.module.css";
 export function Header() {
   const [solid, setSolid] = useState(false);
   const [open, setOpen] = useState(false);
+  const [current, setCurrent] = useState("");
   const toggle = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
@@ -18,6 +19,23 @@ export function Header() {
     onScroll();
     addEventListener("scroll", onScroll, { passive: true });
     return () => removeEventListener("scroll", onScroll);
+  }, []);
+
+  useEffect(() => {
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const { target, isIntersecting } of entries) {
+          const href = `#${target.id}`;
+          setCurrent((c) => (isIntersecting ? href : c === href ? "" : c));
+        }
+      },
+      { rootMargin: "-45% 0px -54% 0px" },
+    );
+    for (const { href } of nav) {
+      const section = document.querySelector(href);
+      if (section) io.observe(section);
+    }
+    return () => io.disconnect();
   }, []);
 
   useEffect(() => {
@@ -47,7 +65,7 @@ export function Header() {
       </a>
       <nav id="site-nav" className={styles.nav} data-open={open} aria-label="Main">
         {nav.map((item) => (
-          <a key={item.href} href={item.href} onClick={() => setOpen(false)}>{item.label}</a>
+          <a key={item.href} href={item.href} aria-current={current === item.href ? "location" : undefined} onClick={() => setOpen(false)}>{item.label}</a>
         ))}
       </nav>
       <a href="#book" className={`btn btn-sm ${styles.cta}`} onClick={() => setOpen(false)}>Get a quote</a>

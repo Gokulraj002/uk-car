@@ -4,13 +4,13 @@
 .canvas { opacity: 0; }
 .canvas[data-ready="true"] { opacity: 1; }
 .scrim { position: absolute; inset: 0; background: linear-gradient(to top, rgb(5 13 29 / .92) 0%, rgb(5 13 29 / .58) 34%, rgb(5 13 29 / 0) 72%), linear-gradient(to bottom, rgb(5 13 29 / .7), rgb(5 13 29 / 0) 22%); }
-.chapter { position: absolute; left: var(--gutter); right: var(--gutter); bottom: clamp(4.5rem, 11vh, 7rem); max-width: 62rem; opacity: 0; pointer-events: none; will-change: opacity, transform; }
+.chapter { position: absolute; left: var(--gutter); right: var(--gutter); bottom: clamp(4.5rem, 11vh, 7rem); max-width: 76rem; opacity: 0; pointer-events: none; will-change: opacity, transform; }
 .chapter:nth-of-type(2) { opacity: 1; }
 .chapter[data-active="true"] { pointer-events: auto; }
 .chapter[data-active="false"] a { visibility: hidden; }
-.chapter h1 { font-size: var(--h1); font-stretch: 122%; font-weight: 650; line-height: .96; letter-spacing: -.03em; }
+.chapter h1 { font-size: var(--h1); font-stretch: 125%; font-weight: 580; line-height: .92; letter-spacing: -.042em; }
 .chapter h1 span { display: block; margin-top: 1.5rem; font-size: var(--text-lg); font-stretch: 100%; font-weight: 450; line-height: 1.45; letter-spacing: 0; color: var(--silver); }
-.chapter h2 { max-width: 15em; }
+.chapter h2 { max-width: 13em; }
 .chapter p { margin-top: 1.1rem; max-width: 33rem; font-size: var(--text-lg); line-height: 1.5; color: var(--silver); }
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.75rem; margin-top: 2rem; }
 

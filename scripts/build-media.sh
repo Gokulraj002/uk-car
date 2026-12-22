@@ -51,3 +51,5 @@ still "$HERO" 14.6 "scale=1280:720" studio-front
 still "$CARE" 13.5 "scale=1280:716" coating-application
 still "$CARE" 4    "scale=1280:716" water-beading
 still "$CARE" 1    "scale=1280:716" studio-side
+still "$HERO" 11.2 "scale=1280:720" droplet
+still "$HERO" 5.2  "scale=1280:720" snow-foam

@@ -1,11 +1,29 @@
-.about { padding-top: clamp(5rem, 9vw, 8rem); }
-.lead { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 1.5rem var(--gap); align-items: end; }
-.lead p { font-size: var(--text-lg); line-height: 1.5; color: var(--muted); }
-.frame { position: relative; margin-block: clamp(2.5rem, 5vw, 4.5rem); aspect-ratio: 21 / 9; clip-path: polygon(9% 0, 100% 0, 91% 100%, 0 100%); }
-.frame img { object-fit: cover; object-position: 50% 45%; }
-.facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.5rem var(--gap); }
-.facts p { margin-top: .75rem; color: var(--muted); }
+.about { background: var(--navy); padding-top: var(--section); }
+.lead { max-width: calc(84rem + 2 * var(--gutter)); margin-inline: auto; padding-inline: var(--gutter); }
+.lead h2 span { display: block; }
+.lead > p { margin: clamp(2.5rem, 6vw, 6rem) 0 0 auto; max-width: 25em; font-size: clamp(1.375rem, 1.7vw + .8rem, 2.25rem); font-stretch: 106%; line-height: 1.32; letter-spacing: -.012em; color: var(--silver); }
+
+/* Full-bleed still, drifting slower than the page */
+.scene { position: relative; display: flex; align-items: flex-end; min-height: min(115vh, 68rem); margin-top: clamp(3rem, 6vw, 5rem); overflow: clip; }
+.image { position: absolute; inset: -9% 0; }
+.image img { object-fit: cover; object-position: 50% 40%; }
+.scene::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(to bottom, var(--navy), rgb(5 13 29 / 0) 26%, rgb(5 13 29 / 0) 42%, rgb(5 13 29 / .86) 74%, var(--navy)); }
+.facts { position: relative; z-index: 2; width: 100%; max-width: calc(84rem + 2 * var(--gutter)); margin-inline: auto; padding: 0 var(--gutter) clamp(2rem, 4vw, 4rem); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.5rem var(--gap); }
+.facts p { margin-top: .75rem; color: var(--silver); }
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    /* The statement lights up as it is read */
+    .lit { color: transparent; background: linear-gradient(#fff, #fff) no-repeat 0 0 / 0% 100%, linear-gradient(#5d6f88, #5d6f88); background-clip: text; -webkit-background-clip: text; animation: light linear both; animation-timeline: view(); animation-range: entry 60% cover 55%; }
+    .image { animation: drift linear both; animation-timeline: view(); }
+  }
+}
+@keyframes light { to { background-size: 100% 100%, auto; } }
+@keyframes drift { from { transform: translateY(-7%); } to { transform: translateY(7%); } }
+
 @media (max-width: 900px) {
-  .lead, .facts { grid-template-columns: minmax(0, 1fr); }
-  .frame { aspect-ratio: 4 / 3; }
+  .scene { display: block; min-height: 0; padding-top: 78vw; }
+  .image { inset: 0 0 auto; height: 95vw; animation: none; }
+  .scene::before { inset: 0 0 auto; height: 95.5vw; background: linear-gradient(to bottom, var(--navy), rgb(5 13 29 / 0) 25%, rgb(5 13 29 / 0) 55%, var(--navy)); }
+  .facts { grid-template-columns: minmax(0, 1fr); }
 }

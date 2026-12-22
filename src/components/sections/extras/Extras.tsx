@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useQuote } from "@/components/quote/QuoteProvider";
 import { extras, services } from "@/content/services";
 import { isCovered, isUpgrade, range } from "@/lib/quote";
@@ -15,7 +16,10 @@ export function Extras() {
   const chosen = services.find((s) => s.id === service);
 
   return (
-    <section id="extras" className="section light" aria-labelledby="extras-title">
+    <section id="extras" className={`section ${styles.extras}`} aria-labelledby="extras-title">
+      <div className={styles.shot}>
+        <Image src="/images/snow-foam.webp" alt="" fill sizes="100vw" />
+      </div>
       <div className="section-head">
         <h2 id="extras-title" data-reveal>Extras and upgrades</h2>
         <p data-reveal>Add any of these to a package. Your quote keeps a running total as you go.</p>

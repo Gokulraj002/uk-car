@@ -1,4 +1,4 @@
-.footer { padding-bottom: 6rem; border-top: 1px solid var(--line); }
+.footer { padding-top: clamp(3rem, 6vw, 5rem); padding-bottom: 6rem; }
 .top { display: grid; grid-template-columns: 5fr 4fr 3fr; gap: var(--gap); align-items: start; }
 .logo { width: min(21rem, 100%); }
 .nav { display: grid; grid-template-columns: repeat(2, max-content); column-gap: 3rem; }

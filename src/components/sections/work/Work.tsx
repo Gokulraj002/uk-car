@@ -18,7 +18,7 @@ export function Work() {
         </section>
       )}
       {reviews.length > 0 && (
-        <section id="reviews" className="section light" aria-labelledby="reviews-title">
+        <section id="reviews" className="section" aria-labelledby="reviews-title">
           <div className="section-head"><h2 id="reviews-title">What customers say</h2></div>
           <ul className={styles.reviews}>
             {reviews.map((r) => (

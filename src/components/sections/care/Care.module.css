@@ -1,6 +1,6 @@
 .track { height: 380vh; background: var(--navy); }
 .stage { position: sticky; top: 0; height: 100vh; height: 100svh; min-height: 38rem; padding: var(--header) 0 0 var(--gutter); display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); gap: var(--gap); align-items: center; overflow: hidden; }
-.text h2 { font-size: clamp(2.125rem, 2.6vw + .9rem, 3.25rem); }
+.text h2 { font-size: var(--h2-sm); }
 .frame { position: relative; height: min(76vh, 46rem); margin-right: -6vw; clip-path: polygon(calc(76vh * .2) 0, 100% 0, 100% 100%, 0 100%); }
 .film { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .canvas { opacity: 0; }

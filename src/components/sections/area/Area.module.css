@@ -1,6 +1,6 @@
-.area { background: var(--navy-2); }
-.layout { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); gap: 3rem var(--gap); align-items: center; }
-.layout h2 { font-size: clamp(2.125rem, 2.6vw + .9rem, 3.25rem); }
+.area { background: linear-gradient(var(--navy), var(--navy-2) 30%, var(--navy-2) 70%, var(--navy)); }
+.layout { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 9fr); gap: 3rem var(--gap); align-items: center; }
+.layout h2 { font-size: var(--h2-sm); }
 .layout p { margin-top: 1.25rem; color: var(--muted); max-width: 32rem; }
 .layout :global(.btn) { margin-top: 2rem; }
 .layout svg { width: 100%; overflow: visible; }

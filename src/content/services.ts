@@ -17,6 +17,8 @@ export type Service = {
   interior: string[];
   /** null = price on request for every size */
   prices: Record<Exclude<SizeId, "van">, number> | null;
+  /** Leads the price list as a picture panel. */
+  feature?: { image: string; points: string[] };
   /** Extras this package already covers, so they are never charged twice. */
   covers?: string[];
 };
@@ -48,6 +50,10 @@ export const services: Service[] = [
     ],
     prices: { small: 400, medium: 416, large: 432, xl: 448 },
     covers: ["ceramic-3"],
+    feature: {
+      image: "/images/water-beading.webp",
+      points: ["3-year ceramic coating", "Single-stage machine polish", "Full interior detail"],
+    },
   },
   {
     id: "ultimate",
@@ -77,6 +83,10 @@ export const services: Service[] = [
     ],
     prices: { small: 592, medium: 608, large: 624, xl: 640 },
     covers: ["ceramic-7", "ceramic-glass", "ceramic-wheel", "engine-bay", "leather-fabric", "alcantara"],
+    feature: {
+      image: "/images/droplet.webp",
+      points: ["7-year, 10H ceramic coating", "Ceramic on wheels and glass", "Leather, fabric and Alcantara protection"],
+    },
   },
   {
     id: "enhancement",
@@ -208,36 +218,42 @@ export const extras: Extra[] = [
 export const specialist = [
   {
     id: "ppf-front",
+    image: "/images/studio-front.webp",
     name: "Front-end paint protection film",
     text: "Transparent film over the areas that take the hits: front bumper, bonnet, front wings, wing mirrors and headlights. It helps protect against stone chips, road debris and everyday damage.",
     price: "Price on application",
   },
   {
     id: "ppf-interior",
+    image: "/images/droplet.webp",
     name: "Interior paint protection film",
     text: "Clear film for high-contact surfaces such as centre consoles, gloss-black trim, touch-sensitive panels and decorative inlays, helping reduce scratches and scuffs.",
     price: "Price on application",
   },
   {
     id: "tinting",
+    image: "/images/studio-side.webp",
     name: "Nano ceramic window tinting",
     text: "More privacy, a sharper look and less solar heat in the cabin. Shades and coverage depend on the vehicle, and all work must comply with UK vehicle glazing regulations.",
     price: "Price on application",
   },
   {
     id: "headlights",
+    image: "/images/headlight.webp",
     name: "Headlight restoration",
     text: "For faded, cloudy or oxidised lenses. We aim to improve clarity, appearance and light output, then add suitable surface protection.",
     price: "Price on application",
   },
   {
     id: "old-paint",
+    image: "/images/coating-application.webp",
     name: "Old paintwork restoration",
     text: "For dull, weathered or oxidised paint. Work may include inspection, decontamination, machine polishing, gloss enhancement and a protective wax or ceramic coating.",
     price: "Priced after inspection",
   },
   {
     id: "classic",
+    image: "/images/water-beading.webp",
     name: "Classic car restoration",
     text: "Appearance care for classic and vintage vehicles: careful cleaning, paintwork enhancement, chrome and metal finishing, paint preservation and treatments for delicate surfaces.",
     price: "Individual quotation",
