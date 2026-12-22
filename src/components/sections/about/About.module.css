@@ -1,0 +1,11 @@
+.about { padding-top: clamp(5rem, 9vw, 8rem); }
+.lead { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 1.5rem var(--gap); align-items: end; }
+.lead p { font-size: var(--text-lg); line-height: 1.5; color: var(--muted); }
+.frame { position: relative; margin-block: clamp(2.5rem, 5vw, 4.5rem); aspect-ratio: 21 / 9; clip-path: polygon(9% 0, 100% 0, 91% 100%, 0 100%); }
+.frame img { object-fit: cover; object-position: 50% 45%; }
+.facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.5rem var(--gap); }
+.facts p { margin-top: .75rem; color: var(--muted); }
+@media (max-width: 900px) {
+  .lead, .facts { grid-template-columns: minmax(0, 1fr); }
+  .frame { aspect-ratio: 4 / 3; }
+}

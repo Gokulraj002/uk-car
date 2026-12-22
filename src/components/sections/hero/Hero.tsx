@@ -1,0 +1,130 @@
+"use client";
+
+import { useCallback, useRef, type ReactNode } from "react";
+import { useScrollFrames } from "@/hooks/useScrollFrames";
+import styles from "./Hero.module.css";
+
+/** Chapter ends match the cuts in the film. */
+const chapters: { end: number; content: ReactNode }[] = [
+  {
+    end: 0.26,
+    content: (
+      <>
+        <h1>
+          Precision in every detail.{" "}
+          <span>Mobile car detailing and ceramic coating across Hertfordshire and Essex.</span>
+        </h1>
+        <div className={styles.actions}>
+          <a href="#book" className="btn">Get a quote</a>
+          <a href="#packages" className="link">See packages and prices</a>
+        </div>
+      </>
+    ),
+  },
+  {
+    end: 0.516,
+    content: (
+      <>
+        <h2>Snow foam first. Then a two‑bucket hand wash.</h2>
+        <p>Loosening the dirt before anything touches the paint is where a safe wash starts.</p>
+      </>
+    ),
+  },
+  {
+    end: 0.65,
+    content: (
+      <>
+        <h2>Dried by hand, panel by panel.</h2>
+        <p>Glass, door shuts and tyres get the same attention as the bonnet.</p>
+      </>
+    ),
+  },
+  {
+    end: 0.79,
+    content: (
+      <>
+        <h2>Protected for up to seven years.</h2>
+        <p>Our 10H ceramic coating system helps your paint hold its gloss and makes every wash after it easier.</p>
+      </>
+    ),
+  },
+  {
+    end: 1,
+    content: (
+      <>
+        <h2>All of it at your home or workplace.</h2>
+        <p>Guide prices start from £44, and we agree the final price before any work begins.</p>
+        <div className={styles.actions}>
+          <a href="#packages" className="btn">Choose a package</a>
+        </div>
+      </>
+    ),
+  },
+];
+
+const FADE = 0.028;
+const clamp = (n: number) => Math.min(1, Math.max(0, n));
+
+export function Hero() {
+  const track = useRef<HTMLElement>(null);
+  const canvas = useRef<HTMLCanvasElement>(null);
+  const texts = useRef<(HTMLDivElement | null)[]>([]);
+  const sectors = useRef<(HTMLSpanElement | null)[]>([]);
+
+  const onProgress = useCallback((p: number) => {
+    chapters.forEach(({ end }, i) => {
+      const start = i ? chapters[i - 1].end : 0;
+      const fadeIn = i === 0 ? 1 : clamp((p - start) / FADE);
+      const fadeOut = i === chapters.length - 1 ? 1 : clamp((end - p) / FADE);
+      const opacity = Math.min(fadeIn, fadeOut);
+      const el = texts.current[i];
+      if (el) {
+        el.style.opacity = String(opacity);
+        el.style.transform = `translateY(${(1 - fadeIn) * 36 - (1 - fadeOut) * 24}px)`;
+        el.dataset.active = String(opacity > 0.5);
+      }
+      sectors.current[i]?.style.setProperty("--fill", String(clamp((p - start) / (end - start))));
+    });
+  }, []);
+
+  useScrollFrames({ track, canvas, name: "hero", count: 162, onProgress });
+
+  return (
+    <section id="top" ref={track} className={styles.track} aria-label="Introduction">
+      <div className={styles.stage}>
+        <picture>
+          <source media="(max-width: 760px)" srcSet="/frames/hero-sm/001.webp" />
+          <img
+            src="/frames/hero/001.webp"
+            alt="Black supercar with water beading across its freshly detailed paint"
+            width={1280}
+            height={720}
+            fetchPriority="high"
+            className={styles.film}
+          />
+        </picture>
+        <canvas ref={canvas} className={`${styles.film} ${styles.canvas}`} aria-hidden="true" />
+        <div className={styles.scrim} />
+        {chapters.map((c, i) => (
+          <div
+            key={c.end}
+            ref={(el) => { texts.current[i] = el; }}
+            className={styles.chapter}
+            data-active={i === 0}
+          >
+            {c.content}
+          </div>
+        ))}
+        <div className={styles.sectors} aria-hidden="true">
+          {chapters.map((c, i) => (
+            <span
+              key={c.end}
+              ref={(el) => { sectors.current[i] = el; }}
+              style={{ flexGrow: c.end - (i ? chapters[i - 1].end : 0) }}
+            />
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}

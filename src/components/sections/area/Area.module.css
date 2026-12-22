@@ -1,0 +1,12 @@
+.area { background: var(--navy-2); }
+.layout { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); gap: 3rem var(--gap); align-items: center; }
+.layout h2 { font-size: clamp(2.125rem, 2.6vw + .9rem, 3.25rem); }
+.layout p { margin-top: 1.25rem; color: var(--muted); max-width: 32rem; }
+.layout :global(.btn) { margin-top: 2rem; }
+.layout svg { width: 100%; overflow: visible; }
+.county { fill: #10233f; stroke: #5c7596; stroke-width: 1.2; stroke-linejoin: round; }
+.pin { fill: var(--cyan); }
+.layout text { fill: #fff; font-size: 13.5px; font-weight: 550; paint-order: stroke; stroke: #10233f; stroke-width: 3px; }
+.layout figcaption { margin-top: 1rem; font-size: .8125rem; color: #93a2b8; }
+@media (max-width: 1000px) { .layout { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 640px) { .minor { display: none; } .layout text { font-size: 25px; } }

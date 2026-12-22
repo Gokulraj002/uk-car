@@ -1,0 +1,9 @@
+.footer { padding-bottom: 6rem; border-top: 1px solid var(--line); }
+.top { display: grid; grid-template-columns: 5fr 4fr 3fr; gap: var(--gap); align-items: start; }
+.logo { width: min(21rem, 100%); }
+.nav { display: grid; grid-template-columns: repeat(2, max-content); column-gap: 3rem; }
+.nav a, .contact a { display: flex; align-items: center; min-height: 2.75rem; text-decoration: none; }
+.nav a:hover, .contact a:hover { text-decoration: underline; text-underline-offset: .35em; }
+.contact p { color: var(--muted); }
+.legal { margin-top: clamp(3rem, 6vw, 5rem); color: var(--muted); font-size: var(--text-sm); }
+@media (max-width: 900px) { .top { grid-template-columns: minmax(0, 1fr); } .logo { width: 16rem; } }

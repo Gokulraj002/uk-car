@@ -1,0 +1,17 @@
+.picker { border: 0; padding: 0; margin: 0; min-width: 0; }
+.picker legend { padding: 0; font-weight: 600; margin-bottom: .75rem; }
+.options { display: flex; flex-wrap: wrap; gap: .5rem; }
+.options label { position: relative; cursor: pointer; }
+.options input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.options span { display: grid; place-items: center; min-height: 2.875rem; padding: 0 1.15rem; border: 1px solid var(--line-strong); font-weight: 550; font-size: var(--text-sm); transition: background-color .2s, color .2s, border-color .2s; }
+.options label:hover span { border-color: var(--fg); }
+.options input:checked + span { background: var(--fg); border-color: var(--fg); color: var(--bg); }
+.options input:focus-visible + span { outline: 2px solid var(--focus); outline-offset: 3px; }
+.examples { margin-top: .85rem; color: var(--muted); font-size: var(--text-sm); min-height: 1.5em; }
+@media (max-width: 760px) {
+  .options { display: grid; grid-template-columns: repeat(6, 1fr); }
+  .options label { grid-column: span 2; }
+  .options label:nth-child(n + 4) { grid-column: span 3; }
+  .options span { padding: 0 .5rem; }
+  .examples { min-height: 3em; }
+}
