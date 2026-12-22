@@ -68,16 +68,3 @@ export function serviceSchema(p: ServicePage) {
     }),
   };
 }
-
-export function areaSchema(a: { slug: string; county: string; towns: string[]; intro: string }) {
-  return {
-    "@context": "https://schema.org",
-    "@type": "Service",
-    name: `Mobile car detailing in ${a.county}`,
-    serviceType: "Mobile car detailing",
-    description: a.intro,
-    url: `${site.url}/areas/${a.slug}`,
-    areaServed: [county(a.county), ...a.towns.map((name) => ({ "@type": "City", name }))],
-    provider,
-  };
-}

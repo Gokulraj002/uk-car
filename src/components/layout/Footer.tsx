@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { nav, site, telHref } from "@/config/site";
-import { areaPages, packagePages, serviceHref, specialistPages } from "@/content/pages";
+import { packagePages, serviceHref, specialistPages } from "@/content/pages";
 import styles from "./Footer.module.css";
 
 export function Footer() {
@@ -19,7 +19,6 @@ export function Footer() {
       title: "Detail Circuit",
       links: [
         ...nav,
-        ...areaPages.map((a) => ({ href: `/areas/${a.slug}`, label: a.county })),
         { href: "/quote", label: "Get a quote" },
       ],
     },

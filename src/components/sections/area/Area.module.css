@@ -1,7 +1,4 @@
 .map svg { width: 100%; overflow: visible; }
-.county { fill: var(--tint); stroke: var(--line-strong); stroke-width: 1.2; stroke-linejoin: round; }
-.county[data-on="true"] { fill: var(--accent-soft); stroke: var(--accent); }
-.pin { fill: var(--accent); }
-.map text { fill: var(--ink); font-size: 13.5px; font-weight: 500; paint-order: stroke; stroke: var(--accent-soft); stroke-width: 3px; }
+.county { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 1.2; stroke-linejoin: round; }
+.map text { fill: var(--ink); font-family: var(--display); font-size: 24px; font-weight: 600; }
 .map figcaption { margin-top: 1rem; font-size: var(--text-xs); color: var(--faint); }
-@media (max-width: 640px) { .minor { display: none; } .map text { font-size: 25px; } .pin { r: 6px; } }

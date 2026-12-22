@@ -10,7 +10,7 @@ import { CtaBand } from "@/components/ui/CtaBand";
 import { FaqList } from "@/components/ui/FaqList";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { faqs } from "@/content/faqs";
-import { areaPages, packagePages, pageById, specialistPages } from "@/content/pages";
+import { bookingSteps, packagePages, specialistPages } from "@/content/pages";
 import { pageMetadata } from "@/lib/metadata";
 import { businessSchema } from "@/lib/schema";
 
@@ -22,16 +22,10 @@ export const metadata = pageMetadata({
 });
 
 const facts = [
-  { big: "From £44", text: "Clear guide prices for every vehicle size" },
-  { big: "7 years", text: "Longest ceramic coating we apply, rated 10H" },
-  { big: "2 counties", text: "Hertfordshire and Essex, plus nearby areas" },
-  { big: "At yours", text: "Your driveway or workplace, where conditions suit" },
-];
-
-const booking = [
-  { title: "Choose your service", text: "Pick a package, your vehicle size and any extras. The guide price updates as you go." },
-  { title: "Send your details", text: "Tell us about the car, where it is and the date you would like." },
-  { title: "We confirm", text: "We check availability and agree the final price with you before any work begins." },
+  { big: "From £44", text: "Guide prices by vehicle size" },
+  { big: "7 years", text: "Our longest ceramic coating, a 10H system" },
+  { big: "2 counties", text: "Hertfordshire and Essex, plus surrounding areas" },
+  { big: "At yours", text: "Your home or workplace, where conditions are suitable" },
 ];
 
 export default function Home() {
@@ -44,8 +38,8 @@ export default function Home() {
         <div className={styles.intro}>
           <h2 id="about-title">More gloss. More protection. Better care.</h2>
           <p className="lead">
-            Detail Circuit is a professional vehicle detailing and automotive protection company. We use proven methods
-            and quality products to improve the way your car looks, then help keep it that way.
+            Detail Circuit is a professional vehicle detailing and automotive protection company specialising in premium
+            car care, paint enhancement, ceramic coatings and vehicle restoration.
           </p>
         </div>
         <ul className={styles.facts}>
@@ -71,11 +65,11 @@ export default function Home() {
             <div>
               <p className="eyebrow">Ceramic coating</p>
               <h2>Protected for three years, or seven</h2>
-              <p>A ceramic coating helps your paint hold its gloss and makes every wash easier. See how it goes on and which level suits your car.</p>
+              <p>Ceramic protection that is durable and easier to maintain. Choose a 3-year coating, or our 7-year, 10H system.</p>
               <ul className="ticks">
-                <li>Paint polished before it is coated</li>
-                <li>Wheels and glass can be coated too</li>
-                <li>Maintenance details to look after it</li>
+                <li>Combined with single-stage machine polishing</li>
+                <li>Ceramic available for wheels and glass</li>
+                <li>Maintenance details for coated cars</li>
               </ul>
               <div className="actions"><Link href="/ceramic-coating" className="btn">Compare coatings</Link></div>
             </div>
@@ -85,7 +79,7 @@ export default function Home() {
             <div>
               <p className="eyebrow">Film, tint and restoration</p>
               <h2>Specialist work, quoted for your car</h2>
-              <p>This work depends on the vehicle, the materials and the condition we find, so each job is assessed individually.</p>
+              <p>Assessed and quoted individually according to the vehicle, materials and work required.</p>
               <ServiceLinks pages={specialistPages} />
             </div>
           </article>
@@ -98,9 +92,9 @@ export default function Home() {
         <div className="split">
           <div>
             <p className="eyebrow">Booking</p>
-            <h2 id="how-title">Three steps to a confirmed price</h2>
+            <h2 id="how-title">How to book</h2>
           </div>
-          <Steps items={booking} />
+          <Steps items={bookingSteps} />
         </div>
       </section>
 
@@ -112,22 +106,11 @@ export default function Home() {
           </div>
         </div>
         <dl className={`card ${styles.glance}`}>
-          <div>
-            <dt>Areas we cover</dt>
-            <dd>
-              <ul className="chips">
-                {areaPages.map((a) => <li key={a.slug} style={{ padding: 0, border: 0 }}><Link href={`/areas/${a.slug}`}>{a.county}</Link></li>)}
-              </ul>
-            </dd>
-          </div>
-          <div><dt>Where we work</dt><dd>At your home or workplace. All we need is a suitable space.</dd></div>
-          <div>
-            <dt>Popular choices</dt>
-            <dd className={styles.columns}>
-              <ServiceLinks pages={["signature", "enhancement", "mini-valet"].map(pageById)} />
-              <ServiceLinks pages={["ultimate", "coating-maintenance", "ppf-front"].map(pageById)} />
-            </dd>
-          </div>
+          <div><dt>Service area</dt><dd>Hertfordshire, Essex and surrounding areas, subject to availability. <Link href="/areas" className="link" style={{ minHeight: 0 }}>See the map</Link></dd></div>
+          <div><dt>Where we work</dt><dd>At your home or workplace, where suitable working conditions are available.</dd></div>
+          <div><dt>Prices</dt><dd>Guide prices based on vehicle size. They may vary with condition, contamination, access and the work required.</dd></div>
+          <div><dt>Travel</dt><dd>Travel charges may apply outside the standard service area.</dd></div>
+          <div><dt>Company</dt><dd>Detail Circuit Ltd, company number 16570428. <Link href="/about" className="link" style={{ minHeight: 0 }}>About us</Link></dd></div>
         </dl>
       </section>
 
@@ -142,7 +125,7 @@ export default function Home() {
         </div>
       </section>
 
-      <CtaBand title="Ready when you are." text="Tell us about your car and where it is. We will come back with a confirmed price." />
+      <CtaBand title="Ready when you are." text="Send your vehicle details and a preferred date. We agree the final price with you before work begins." />
     </>
   );
 }

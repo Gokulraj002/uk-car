@@ -18,7 +18,7 @@ export default function Faqs() {
         <p>Each service page answers questions about that service. These cover everything else.</p>
       </PageHead>
       <section className="section" aria-label="Questions and answers"><FaqList items={faqs} schema /></section>
-      <CtaBand title="Still have a question?" text="Add it to the notes on the quote form and we will answer it with your price." />
+      <CtaBand title="Ready to book?" text="Send your vehicle details and a preferred date. We agree the final price with you before work begins." />
     </>
   );
 }

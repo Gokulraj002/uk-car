@@ -14,7 +14,7 @@ export const metadata = pageMetadata({
   path: "/ceramic-coating",
   title: "Mobile Ceramic Coating Hertfordshire & Essex",
   description:
-    "Compare 3-year and 7-year 10H ceramic coatings for paint, wheels and glass, applied at your home in Hertfordshire or Essex. Packages from £400.",
+    "Compare 3-year and 7-year 10H ceramic coatings for paint, wheels and glass, applied at your home or workplace in Herts and Essex. From £400.",
   image: "/images/water-beading.webp",
 });
 
@@ -29,17 +29,17 @@ const compare = [
 ];
 
 const faqs: Faq[] = [
-  { q: "What does a ceramic coating do?", a: "It forms a protective layer on the paint that helps it hold its gloss, sheds water and makes washing easier. It does not stop stone chips or make the car scratch-proof." },
-  { q: "Why is the car polished first?", a: "The coating locks in whatever is underneath. Polishing first lifts the gloss and reduces light swirl marks, so you are protecting paint that looks its best." },
-  { q: "Can I have a coating without a full package?", a: "Coatings are listed as extras: £80 for one year, £200 for three and £280 for seven. The paint still has to be clean and prepared, so tell us about its condition and we will confirm what your car needs." },
-  { q: "Where do you apply it?", a: "At your home or workplace, where conditions are suitable. We will talk through the space you have before confirming the booking." },
+  { q: "What do both ceramic packages include?", a: "Both combine single-stage machine polishing with a ceramic coating and a full interior and exterior detail. The Signature uses a 3-year coating. The Ultimate uses a 7-year, 10H system." },
+  { q: "Can I add a coating to another package?", a: "Yes. Coatings are available as optional extras: £80 for one year, £200 for three years and £280 for the 7-year 10H coating." },
+  { q: "How do I look after the coating?", a: "Regular maintenance helps preserve coating performance and maintain gloss. Our Ceramic Coating Maintenance Detail uses suitable pH-neutral products and starts from £44." },
+  { q: "Where is the work carried out?", a: "At your home or workplace, where suitable working conditions are available." },
 ];
 
 export default function CeramicCoating() {
   return (
     <>
       <PageHead trail={[{ href: "/ceramic-coating", label: "Ceramic coating" }]} title="Ceramic coating in Hertfordshire and Essex">
-        <p>Gloss that lasts and paint that is easier to wash. We polish the car first, then apply a 3-year or 7-year coating at your home or workplace.</p>
+        <p>Durable protection that is easier to maintain. Choose a 3-year coating or a 7-year, 10H system, both combined with single-stage machine polishing.</p>
         <div className="actions" style={{ marginTop: "1.75rem" }}>
           <Link href="/quote" className="btn">Get a quote</Link>
           <a href="#compare" className="btn btn-quiet">Compare coatings</a>
@@ -62,7 +62,7 @@ export default function CeramicCoating() {
       </section>
 
       <section className="section white" aria-labelledby="options-title">
-        <div className="section-head"><div><h2 id="options-title">Choose, then look after it</h2></div></div>
+        <div className="section-head"><div><h2 id="options-title">Ceramic packages and maintenance</h2></div></div>
         <div className="grid-3">{["signature", "ultimate", "coating-maintenance"].map((id) => <ServiceCard key={id} page={pageById(id)} />)}</div>
       </section>
 
@@ -72,7 +72,7 @@ export default function CeramicCoating() {
           <FaqList items={faqs} schema />
         </div>
       </section>
-      <CtaBand title="Ready to protect your paint?" text="Tell us about the car and its paint. We will confirm the right coating and the price." />
+      <CtaBand title="Ready to protect your paint?" text="Send your vehicle details and a preferred date. We agree the final price with you before work begins." />
     </>
   );
 }

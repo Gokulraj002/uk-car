@@ -11,7 +11,7 @@ npm run dev
 |---|---|
 | Phone, email, WhatsApp, Instagram, hours, registered office | `src/config/site.ts` |
 | Packages, prices, extras, specialist services | `src/content/services.ts` |
-| Text, pictures, steps and FAQs on each service page, county pages | `src/content/pages.ts` |
+| Text, pictures and FAQs on each service page | `src/content/pages.ts` |
 | Main colour and fonts | `src/app/globals.css` (top of file), `src/app/layout.tsx` |
 | Before-and-after photos, reviews | `src/content/work.ts` |
 | General FAQs | `src/content/faqs.ts` |

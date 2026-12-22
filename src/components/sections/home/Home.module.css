@@ -17,9 +17,6 @@
 .glance > div + div { border-top: 1px solid var(--line); }
 .glance dt { font-family: var(--mono); font-size: var(--text-xs); line-height: 1.7; color: var(--faint); }
 .glance dd { margin: 0; }
-.columns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 2.5rem; margin-block: -.75rem; }
-.glance :global(.chips a) { text-decoration: none; }
-.glance :global(.chips a:hover) { border-color: var(--accent); color: var(--accent); }
 @media (max-width: 1000px) { .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); } .intro, .feature { grid-template-columns: minmax(0, 1fr); } .feature:nth-of-type(even) .picture { order: 0; } }
-@media (max-width: 760px) { .glance > div, .columns { grid-template-columns: minmax(0, 1fr); } .columns > :last-child { border-top: 1px solid var(--line); } }
+@media (max-width: 760px) { .glance > div { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 420px) { .facts { gap: .75rem; } .facts li { padding: 1rem; } .facts strong { font-size: 1.5rem; } }

@@ -28,6 +28,7 @@ export const nav = [
   { href: "/ceramic-coating", label: "Ceramic coating" },
   { href: "/prices", label: "Prices" },
   { href: "/areas", label: "Areas" },
+  { href: "/about", label: "About" },
   { href: "/faqs", label: "FAQs" },
 ];
 

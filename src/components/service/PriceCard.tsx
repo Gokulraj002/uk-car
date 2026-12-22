@@ -22,7 +22,7 @@ export function PriceCard({ id, service, fallback }: { id: string; service?: Ser
       </p>
       <div className="actions">
         <QuoteLink service={id}>{price ? "Get this quote" : "Ask for a price"}</QuoteLink>
-        <a href="#included" className="btn btn-quiet">{service ? "What is included" : "How it works"}</a>
+        <a href="#included" className="btn btn-quiet">{service ? "What is included" : "What it covers"}</a>
       </div>
       <p className={styles.small}>We confirm the final price with you before any work begins.</p>
     </div>

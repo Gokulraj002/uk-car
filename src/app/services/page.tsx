@@ -20,7 +20,7 @@ export default function Services() {
   return (
     <>
       <PageHead trail={[{ href: "/services", label: "Services" }]} title="Car detailing services, brought to you">
-        <p>From a regular valet to a seven-year ceramic coating. Open any service to see what is included, how it runs and what it costs.</p>
+        <p>From routine maintenance valeting to paint enhancement, ceramic protection and specialist restoration. Open any service to see what is included.</p>
       </PageHead>
       {groups.map((g, i) => (
         <section key={g.id} id={g.id} className={i ? "section white" : "section"} aria-labelledby={`${g.id}-title`}>
@@ -28,7 +28,7 @@ export default function Services() {
           <div className="grid-3">{g.pages.map((p) => <ServiceCard key={p.id} page={p} />)}</div>
         </section>
       ))}
-      <CtaBand title="Not sure which one you need?" text="Send us the car and what is bothering you about it. We will recommend a service and a price." />
+      <CtaBand title="Get a price for your car" text="Send your vehicle details and a preferred date. We agree the final price with you before work begins." />
     </>
   );
 }

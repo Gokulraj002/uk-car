@@ -10,7 +10,7 @@ import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { CtaBand } from "@/components/ui/CtaBand";
 import { FaqList } from "@/components/ui/FaqList";
 import { JsonLd } from "@/components/ui/JsonLd";
-import { pageById, pageBySlug, priceLabel, serviceHref, servicePages } from "@/content/pages";
+import { bookingSteps, pageById, pageBySlug, priceLabel, serviceHref, servicePages } from "@/content/pages";
 import { services } from "@/content/services";
 import { pageMetadata } from "@/lib/metadata";
 import { serviceSchema } from "@/lib/schema";
@@ -29,16 +29,6 @@ export default async function ServiceLanding({ params }: Props) {
   const page = pageBySlug((await params).slug);
   if (!page) notFound();
   const service = services.find((s) => s.id === page.id);
-
-  const process = (
-    <div className="split">
-      <div>
-        <p className="eyebrow">How it works</p>
-        <h2 id="process-title">{service ? "How the job runs" : "From enquiry to finished car"}</h2>
-      </div>
-      <Steps items={page.steps} />
-    </div>
-  );
 
   return (
     <>
@@ -74,9 +64,8 @@ export default async function ServiceLanding({ params }: Props) {
               <div className={`card ${styles.list}`}><h3>Interior</h3><ul className="ticks">{service.interior.map((x) => <li key={x}>{x}</li>)}</ul></div>
             </div>
           </section>
-          <section className="section" aria-labelledby="process-title">{process}</section>
           {service.prices && (
-            <section className="section white" aria-labelledby="prices-title">
+            <section className="section" aria-labelledby="prices-title">
               <div className="split">
                 <div>
                   <p className="eyebrow">Prices</p>
@@ -89,14 +78,29 @@ export default async function ServiceLanding({ params }: Props) {
           )}
         </>
       ) : (
-        <section id="included" className="section white" aria-labelledby="process-title">
-          {process}
+        <section id="included" className="section white" aria-labelledby="covers-title">
+          <div className="split">
+            <h2 id="covers-title">{page.covers?.title}</h2>
+            <div className={`card ${styles.list}`}><ul className="ticks">{page.covers?.items.map((x) => <li key={x}>{x}</li>)}</ul></div>
+          </div>
         </section>
       )}
 
-      <Extras title="Good to add" text="These pair well with this service. Tick any to add them to your quote." only={page.extras} forService={page.id} />
+      {page.extras && (
+        <Extras title="Optional extras" text="Tick any to add them to your quote. The full list is on the prices page." only={page.extras} forService={page.id} />
+      )}
 
-      <section className="section" aria-labelledby="faqs-title">
+      <section className="section" aria-labelledby="booking-title">
+        <div className="split">
+          <div>
+            <p className="eyebrow">Booking</p>
+            <h2 id="booking-title">How to book</h2>
+          </div>
+          <Steps items={bookingSteps} />
+        </div>
+      </section>
+
+      <section className="section white" aria-labelledby="faqs-title">
         <div className="split">
           <div>
             <p className="eyebrow">Questions</p>
@@ -106,12 +110,12 @@ export default async function ServiceLanding({ params }: Props) {
         </div>
       </section>
 
-      <section className="section white" aria-labelledby="related-title">
+      <section className="section" aria-labelledby="related-title">
         <div className="section-head"><div><h2 id="related-title">Related services</h2></div></div>
         <div className="grid-3">{page.related.map((id) => <ServiceCard key={id} page={pageById(id)} />)}</div>
       </section>
 
-      <CtaBand title="Get a price for your car" text="Send the details and a preferred date. We confirm the price before anything is booked." service={page.id} />
+      <CtaBand title="Get a price for your car" text="Send your vehicle details and a preferred date. We agree the final price with you before work begins." service={page.id} />
     </>
   );
 }

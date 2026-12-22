@@ -17,11 +17,11 @@ export const faqs = [
   },
   {
     q: "Will machine polishing remove every scratch?",
-    a: "No. Single-stage polishing improves clarity and gloss and reduces the look of light swirl marks and minor imperfections. Deeper scratches and stone chips are assessed separately, and touch-up is priced on application.",
+    a: "No. Single-stage polishing improves clarity and gloss and reduces the appearance of light swirl marks and minor imperfections. It is not multi-stage correction. Scratch and stone-chip touch-up is available, priced on application.",
   },
   {
     q: "How do I look after a ceramic coating?",
-    a: "Regular, coating-safe washing helps preserve its performance and gloss. Our Ceramic Coating Maintenance Detail uses pH-neutral products, includes a visual check of the coating and starts from £44.",
+    a: "Regular maintenance helps preserve its performance and gloss. Our Ceramic Coating Maintenance Detail uses pH-neutral products, includes a visual check of the coating and starts from £44.",
   },
   {
     q: "Is my booking confirmed when I send the form?",

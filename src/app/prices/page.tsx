@@ -29,11 +29,11 @@ export default function Prices() {
       <Extras title="Extras and upgrades" text="Add any of these to a package. Anything your package already covers is marked for you." />
       <section className="section" aria-labelledby="specialist-title">
         <div className="split">
-          <div><h2 id="specialist-title">Priced for your car</h2><p className="note">Film, tint and restoration depend on the vehicle, the materials and the condition we find.</p></div>
+          <div><h2 id="specialist-title">Priced for your car</h2><p className="note">Assessed and quoted individually according to the vehicle, materials and work required.</p></div>
           <div className="card" style={{ padding: ".25rem 1.5rem" }}><ServiceLinks pages={specialistPages} /></div>
         </div>
       </section>
-      <CtaBand title="Turn your guide price into a real one" text="Send your details and we will confirm availability and the final figure." />
+      <CtaBand title="Ready to book?" text="Send your details and we will confirm availability and the final figure." />
     </>
   );
 }

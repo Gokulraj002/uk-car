@@ -27,7 +27,7 @@ const chapters: { end: number; content: ReactNode }[] = [
     content: (
       <>
         <h2>Snow foam first. Then a two‑bucket hand wash.</h2>
-        <p>Loosening the dirt before anything touches the paint is where a safe wash starts.</p>
+        <p>Safe washing comes first, with clay bar treatment where the paint requires it.</p>
       </>
     ),
   },
@@ -35,8 +35,8 @@ const chapters: { end: number; content: ReactNode }[] = [
     end: 0.65,
     content: (
       <>
-        <h2>Dried by hand, panel by panel.</h2>
-        <p>Glass, door shuts and tyres get the same attention as the bonnet.</p>
+        <h2>Professional drying and finishing.</h2>
+        <p>Glass, door shuts and tyre dressing, with attention to every detail.</p>
       </>
     ),
   },
@@ -45,7 +45,7 @@ const chapters: { end: number; content: ReactNode }[] = [
     content: (
       <>
         <h2>Protected for up to seven years.</h2>
-        <p>Our 10H ceramic coating system helps your paint hold its gloss and makes every wash after it easier.</p>
+        <p>Our 7-year, 10H ceramic coating system, with ceramic protection for wheels and glass too.</p>
       </>
     ),
   },

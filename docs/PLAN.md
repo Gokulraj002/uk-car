@@ -17,15 +17,19 @@ Direction: the clean, light style of sazup.com (white pages, one green accent, S
 - **Space:** section padding 64 to 112px, 1248px content width, 6 to 10px corners.
 - The light-background logo files (`mark-dark`, `wordmark-dark`) turn the white parts to ink. The cyan is unchanged.
 
+## Content rule
+The site states only what is in the business content PDF. Do not add claims, promises, towns or technical advice the business has not supplied.
+
 ## Pages
 | Page | Search intent |
 |---|---|
 | `/` | mobile car detailing Hertfordshire / Essex |
 | `/services` | overview of all services |
-| `/services/...` (12) | one page per service, each with its own title, text, steps, extras and FAQs |
+| `/services/...` (12) | one page per service, each with its own title, text, inclusions and FAQs |
 | `/ceramic-coating` | compare 3-year and 7-year coatings, with the second scroll film |
 | `/prices` | prices by vehicle size, extras |
-| `/areas`, `/areas/hertfordshire`, `/areas/essex` | county searches |
+| `/areas` | service area and map |
+| `/about` | about the company |
 | `/faqs`, `/quote` | questions, enquiry form |
 
 The quote (service, size, extras) follows the visitor between pages and lasts until the tab closes.
@@ -36,7 +40,7 @@ The quote (service, size, extras) follows the visitor between pages and lasts un
 ## On-page SEO (UK)
 - Unique title (under 60 characters), description (under 155), canonical and share card on every page, one h1 each.
 - `en-GB`, UK spelling, prices in pounds.
-- Structured data: AutomotiveBusiness and WebSite on the home page, Service with prices on service pages, Service on county pages, FAQPage where the questions live, BreadcrumbList on inner pages.
+- Structured data: AutomotiveBusiness and WebSite on the home page, Service with prices on service pages, FAQPage where the questions live, BreadcrumbList on inner pages.
 - All pages are static HTML and listed in `/sitemap.xml`.
 - No ratings, address or phone are in the structured data, because none were supplied.
 

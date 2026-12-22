@@ -9,17 +9,17 @@ const steps = [
   {
     end: 0.375,
     title: "Foam and decontaminate",
-    text: "Snow foam, a safe hand wash and removal of tar, insects and bonded contamination, with clay bar where the paint needs it.",
+    text: "Pre-wash, snow foam and a safe hand wash, then tar, insect and contaminant removal, with clay bar treatment where required.",
   },
   {
     end: 0.735,
     title: "Polish, prepare, coat",
-    text: "Single-stage machine polishing lifts gloss and reduces light swirl marks. Then the surface is prepared and the coating applied by hand.",
+    text: "Single-stage machine polishing lifts gloss and reduces light swirl marks. Then comes ceramic coating preparation and application.",
   },
   {
     end: 1,
-    title: "Let the weather prove it",
-    text: "Choose 3-year protection with our Signature Detail, or the 7-year 10H system with our Ultimate Detail. Regular coating-safe washes keep it performing.",
+    title: "Choose your protection",
+    text: "Choose 3-year protection with our Signature Detail, or the 7-year 10H system with our Ultimate Detail. Regular maintenance helps preserve coating performance.",
   },
 ];
 
@@ -45,8 +45,8 @@ export function Care() {
     <section id="ceramic" data-hides-quote ref={track} className={styles.track} aria-labelledby="ceramic-title">
       <div className={styles.stage}>
         <div className={styles.text}>
-          <p className="eyebrow">Step by step</p>
-          <h2 id="ceramic-title">How a ceramic coating goes on</h2>
+          <p className="eyebrow">Our ceramic packages</p>
+          <h2 id="ceramic-title">What goes into a ceramic detail</h2>
           <ol className={styles.steps}>
             {steps.map((s, i) => (
               <li key={s.title} ref={(el) => { items.current[i] = el; }} data-active={i === 0}>
