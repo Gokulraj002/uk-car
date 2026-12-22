@@ -1,31 +1,31 @@
 /* The film sits in a rounded screen below the menu and plays as the page scrolls */
 .track { height: 560vh; margin-top: calc(var(--header) * -1); }
-.stage { position: sticky; top: 0; height: 100vh; height: 100svh; min-height: 36rem; padding: calc(var(--header) + .75rem) .75rem .75rem; color: #fff; --focus: var(--accent-bright); }
-.screen { position: relative; height: 100%; border-radius: 14px; overflow: hidden; background: #0b0f0d; }
+.stage { position: sticky; top: 0; height: 100vh; height: 100svh; min-height: 36rem; padding: calc(var(--header) + .75rem) .75rem .75rem; color: #fff; --focus: var(--cyan); }
+.screen { position: relative; height: 100%; border-radius: 14px; overflow: hidden; background: var(--navy); }
 .film { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .canvas { opacity: 0; }
 .canvas[data-ready="true"] { opacity: 1; }
-.scrim { position: absolute; inset: 0; background: linear-gradient(to top, rgb(8 14 11 / .92) 0%, rgb(8 14 11 / .6) 34%, rgb(8 14 11 / 0) 72%); }
+.scrim { position: absolute; inset: 0; background: linear-gradient(to top, rgb(5 13 29 / .92) 0%, rgb(5 13 29 / .6) 34%, rgb(5 13 29 / 0) 72%); }
 .chapter { position: absolute; left: max(var(--gutter) + .5rem, (100% - var(--width)) / 2); right: var(--gutter); bottom: clamp(4.75rem, 11vh, 6.75rem); max-width: 52rem; opacity: 0; pointer-events: none; will-change: opacity, transform; }
 .chapter:nth-of-type(2) { opacity: 1; }
 .chapter[data-active="true"] { pointer-events: auto; }
 .chapter[data-active="false"] a { visibility: hidden; }
 .chapter h1 { font-size: clamp(2.75rem, 5.4vw + .6rem, 5.75rem); line-height: .98; letter-spacing: -.04em; }
-.chapter h1 span { display: block; margin-top: 1.25rem; max-width: 34rem; font-family: var(--font-body), sans-serif; font-size: var(--text-lg); font-weight: 400; line-height: 1.5; letter-spacing: 0; color: #dbe5df; }
+.chapter h1 span { display: block; margin-top: 1.25rem; max-width: 34rem; font-family: var(--font-body), sans-serif; font-size: var(--text-lg); font-weight: 400; line-height: 1.5; letter-spacing: 0; color: var(--silver); }
 .chapter h2 { font-size: clamp(2.125rem, 3.6vw + .6rem, 4rem); line-height: 1.02; letter-spacing: -.035em; }
-.chapter p { margin-top: 1rem; max-width: 33rem; font-size: var(--text-lg); line-height: 1.5; color: #dbe5df; }
+.chapter p { margin-top: 1rem; max-width: 33rem; font-size: var(--text-lg); line-height: 1.5; color: var(--silver); }
 .actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.75rem; }
 
 /* One segment per chapter, filling as you scroll */
 .sectors { position: absolute; left: max(var(--gutter) + .5rem, (100% - var(--width)) / 2); right: max(var(--gutter) + .5rem, (100% - var(--width)) / 2); bottom: clamp(2.5rem, 5vh, 3.25rem); display: flex; gap: .5rem; }
-.sectors span { flex-basis: 0; height: 4px; border-radius: 4px; background: linear-gradient(var(--accent-bright), var(--accent-bright)) no-repeat 0 / calc(var(--fill, 0) * 100%) 100%, rgb(255 255 255 / .25); }
+.sectors span { flex-basis: 0; height: 4px; border-radius: 4px; background: linear-gradient(var(--cyan), var(--cyan)) no-repeat 0 / calc(var(--fill, 0) * 100%) 100%, rgb(255 255 255 / .25); }
 
 @media (max-width: 760px) {
   .track { height: 480vh; height: 480lvh; }
   .stage { padding: var(--header) 0 0; }
   .screen { border-radius: 0; }
   .film { height: 72%; }
-  .scrim { background: linear-gradient(to top, #0b0f0d 28%, rgb(11 15 13 / .72) 46%, rgb(11 15 13 / 0) 68%); }
+  .scrim { background: linear-gradient(to top, var(--navy) 28%, rgb(5 13 29 / .72) 46%, rgb(5 13 29 / 0) 68%); }
   .chapter { left: var(--gutter); bottom: 4rem; }
   .sectors { left: var(--gutter); right: var(--gutter); bottom: 1.75rem; }
   .actions { margin-top: 1.4rem; }
@@ -35,11 +35,11 @@
 /* No scroll film: show the still, then every chapter as ordinary text */
 @media (prefers-reduced-motion: reduce) {
   .track { height: auto; }
-  .stage { position: relative; height: auto; min-height: 0; padding: 60vh var(--gutter) 4rem; display: grid; gap: 4rem; background: #0b0f0d; }
+  .stage { position: relative; height: auto; min-height: 0; padding: 60vh var(--gutter) 4rem; display: grid; gap: 4rem; background: var(--navy); }
   .screen { position: absolute; inset: 0; border-radius: 0; }
   .film { height: 100vh; }
   .canvas, .sectors { display: none; }
-  .scrim { background: linear-gradient(to bottom, rgb(11 15 13 / .3), rgb(11 15 13 / .3) 20vh, #0b0f0d 95vh); }
+  .scrim { background: linear-gradient(to bottom, rgb(5 13 29 / .3), rgb(5 13 29 / .3) 20vh, var(--navy) 95vh); }
   .chapter { position: relative; left: auto; right: auto; bottom: auto; opacity: 1; pointer-events: auto; }
   .chapter[data-active="false"] a { visibility: visible; }
 }

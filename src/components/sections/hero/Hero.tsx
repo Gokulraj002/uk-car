@@ -92,7 +92,7 @@ export function Hero() {
 
   return (
     <section id="top" data-hides-quote ref={track} className={styles.track} aria-label="Introduction">
-      <div className={styles.stage}>
+      <div className={`on-dark ${styles.stage}`}>
         <div className={styles.screen}>
         <picture>
           <source media="(max-width: 760px)" srcSet="/frames/hero-sm/001.webp" />

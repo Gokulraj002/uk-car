@@ -1,9 +1,9 @@
-.bar { position: fixed; z-index: 40; right: var(--gutter); bottom: 1.25rem; display: flex; align-items: center; gap: 1.5rem; padding: .7rem .7rem .7rem 1.25rem; background: var(--surface); border: 1px solid var(--line-strong); border-radius: var(--radius); box-shadow: 0 18px 50px rgb(14 26 20 / .18); transform: translateY(calc(100% + 2rem)); visibility: hidden; transition: transform .45s var(--ease), visibility 0s .45s; }
+.bar { position: fixed; z-index: 40; right: var(--gutter); bottom: 1.25rem; display: flex; align-items: center; gap: 1.5rem; padding: .7rem .7rem .7rem 1.25rem; background: var(--surface); border: 1px solid var(--line-strong); border-radius: var(--radius); box-shadow: 0 18px 50px rgb(5 13 29 / .18); transform: translateY(calc(100% + 2rem)); visibility: hidden; transition: transform .45s var(--ease), visibility 0s .45s; }
 .bar[data-visible="true"] { transform: none; visibility: visible; transition: transform .45s var(--ease); }
 .text { display: grid; line-height: 1.35; min-width: 0; }
 .name { font-weight: 600; font-size: var(--text-sm); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .meta { font-size: var(--text-xs); color: var(--faint); }
-.price { font-family: var(--display); font-size: 1.25rem; font-weight: 600; color: var(--accent); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.price { font-family: var(--display); font-size: 1.25rem; font-weight: 600; color: var(--ink); font-variant-numeric: tabular-nums; white-space: nowrap; }
 @media (max-width: 760px) {
   .bar { left: 0; right: 0; bottom: 0; gap: 0 1rem; display: grid; grid-template-columns: minmax(0, 1fr) auto; padding: .7rem var(--gutter) calc(.7rem + env(safe-area-inset-bottom)); border-width: 1px 0 0; border-radius: 0; }
   .name { display: none; }

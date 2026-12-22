@@ -1,13 +1,13 @@
 .facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.25rem; }
 .facts li { padding: 1.35rem; }
-.facts strong { display: block; font-family: var(--display); font-size: clamp(1.75rem, 2vw + .8rem, 2.5rem); font-weight: 600; line-height: 1.1; letter-spacing: -.03em; color: var(--accent); }
+.facts strong { display: block; font-family: var(--display); font-size: clamp(1.75rem, 2vw + .8rem, 2.5rem); font-weight: 600; line-height: 1.1; letter-spacing: -.03em; color: var(--ink); }
 .facts span { display: block; margin-top: .5rem; color: var(--muted); font-size: 1rem; line-height: 1.45; }
 .intro { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: 1.5rem var(--gap); align-items: end; margin-bottom: clamp(2rem, 3.5vw, 3rem) !important; }
 
 .feature { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 6fr); gap: 2rem var(--gap); align-items: center; }
 .feature + .feature { margin-top: clamp(3rem, 6vw, 6rem); }
 .feature:nth-of-type(even) .picture { order: 2; }
-.picture { position: relative; aspect-ratio: 4 / 3; border-radius: var(--radius); overflow: hidden; background: var(--dark); }
+.picture { position: relative; aspect-ratio: 4 / 3; border-radius: var(--radius); overflow: hidden; background: var(--navy); }
 .picture img { object-fit: cover; }
 .feature p:not(:global(.eyebrow)) { margin: 1rem 0 .75rem; color: var(--muted); }
 .feature :global(.actions) { margin-top: 1.5rem; }

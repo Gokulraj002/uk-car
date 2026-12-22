@@ -2,9 +2,9 @@
 .table { width: 100%; border-collapse: collapse; table-layout: fixed; }
 .table th, .table td { padding: 1.05rem clamp(.75rem, 2vw, 1.6rem); text-align: left; vertical-align: top; line-height: 1.4; border-top: 1px solid var(--line); overflow-wrap: break-word; }
 .table thead > tr > * { border-top: 0; background: var(--tint); font-family: var(--display); font-size: 1.25rem; }
-.table thead a { text-decoration: none; color: var(--accent); }
+.table thead a { text-decoration: none; color: var(--ink); }
 .table thead a:hover { text-decoration: underline; text-underline-offset: .25em; }
 .table tbody th { font-weight: 500; color: var(--muted); }
 .table tbody td { font-weight: 600; }
-.table tbody tr:last-child td { font-family: var(--display); font-size: 1.25rem; color: var(--accent); }
+.table tbody tr:last-child td { font-family: var(--display); font-size: 1.25rem; color: var(--ink); }
 @media (max-width: 560px) { .table { font-size: var(--text-sm); } .table thead > tr > *, .table tbody tr:last-child td { font-size: 1.0625rem; } }

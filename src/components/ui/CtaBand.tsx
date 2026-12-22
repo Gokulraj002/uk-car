@@ -8,7 +8,7 @@ type Props = { title: string; text: string; service?: string };
 export function CtaBand({ title, text, service }: Props) {
   return (
     <section className="section" aria-labelledby="cta-title">
-      <div className={styles.cta}>
+      <div className={`on-dark ${styles.cta}`}>
         <Image src="/images/studio-front.webp" alt="" fill sizes="(max-width: 1248px) 100vw, 1248px" />
         <div>
           <h2 id="cta-title">{title}</h2>

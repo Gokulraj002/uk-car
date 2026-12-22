@@ -1,4 +1,4 @@
 .links a { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 1.25rem; min-height: 3.5rem; padding: .5rem 0; text-decoration: none; font-weight: 600; }
 .links li + li { border-top: 1px solid var(--line); }
 .links span:last-child { font-weight: 400; color: var(--faint); font-size: var(--text-sm); }
-.links a:hover span:first-child { color: var(--accent); text-decoration: underline; text-underline-offset: .25em; }
+.links a:hover span:first-child { color: var(--ink); text-decoration: underline; text-underline-offset: .25em; }

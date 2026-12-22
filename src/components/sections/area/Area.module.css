@@ -1,4 +1,4 @@
 .map svg { width: 100%; overflow: visible; }
-.county { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 1.2; stroke-linejoin: round; }
+.county { fill: var(--cyan-soft); stroke: var(--ink); stroke-width: 1.2; stroke-linejoin: round; }
 .map text { fill: var(--ink); font-family: var(--display); font-size: 24px; font-weight: 600; }
 .map figcaption { margin-top: 1rem; font-size: var(--text-xs); color: var(--faint); }

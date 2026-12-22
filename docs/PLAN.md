@@ -1,21 +1,21 @@
 # Detail Circuit website: design and SEO plan
 
-Direction: the clean, light style of sazup.com (white pages, one green accent, Space Grotesk and IBM Plex), with Detail Circuit's own logo, film, wording and layouts.
+Direction: the clean, light style of sazup.com (white pages, Space Grotesk and IBM Plex), with Detail Circuit's own logo colours, film, wording and layouts.
 
 ## Design system (`src/app/globals.css`)
 | Token | Value | Use |
 |---|---|---|
-| Page `#FBFDFC`, white | light surfaces | alternating sections, cards |
-| Ink `#0E1A14`, muted `#46584E` | green-black | headings, text, footer |
-| Accent `#06853E` | green | buttons, links, prices, ticks |
-| Soft green `#E6F3EC` | tint | selected size, highlighted row |
-| Cyan `#00F2E2` | logo "C" | the logo only |
+| Cyan `#00F2E2` | logo "C" | buttons, progress lines, link underlines, label marks |
+| Navy `#050D1D` | logo background | headings, text, prices, footer, ticks |
+| White | logo "D" and name | page and card surfaces, text on navy |
+| Silver `#CED8E2` | logo tagline | borders, text on navy |
 
-- The accent is a deeper green than sazup's `#05A54B`, so white button text passes the WCAG AA contrast minimum (4.5:1).
+- Quieter text, lines and backgrounds are tints of navy, silver and cyan. No other hue is used, apart from red for form errors.
+- Cyan is never used for text on white, because it cannot be read there. Buttons are cyan with navy text.
 - **Type:** Space Grotesk 600 for headings and prices, IBM Plex Sans for text, IBM Plex Mono for small labels.
 - **Scale:** h1 38 to 68px, h2 30 to 48px, h3 20px, body 17px / 1.6.
 - **Space:** section padding 64 to 112px, 1248px content width, 6 to 10px corners.
-- The light-background logo files (`mark-dark`, `wordmark-dark`) turn the white parts to ink. The cyan is unchanged.
+- The light-background logo files (`mark-dark`, `wordmark-dark`) turn the white parts to navy. The cyan is unchanged.
 
 ## Content rule
 The site states only what is in the business content PDF. Do not add claims, promises, towns or technical advice the business has not supplied.
