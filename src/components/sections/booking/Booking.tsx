@@ -86,6 +86,7 @@ export function Booking() {
       ) : (
         <form ref={form} className={styles.layout} onSubmit={submit} noValidate>
           <div className={`card ${styles.fields}`}>
+            <h2 className={styles.wide}>01 / Your vehicle</h2>
             <div className={styles.wide}>
               <label htmlFor="service">Service</label>
               <select id="service" name="service" value={service} {...describe("service")} onChange={(e) => { setService(e.target.value); clear("service"); }}>
@@ -96,6 +97,7 @@ export function Booking() {
               {error("service")}
             </div>
             <div className={styles.wide}><SizePicker name="size" legend="Vehicle size" /></div>
+            <h2 className={styles.wide}>02 / Visit details</h2>
             {fields.map((f) => (
               <div key={f.name} className={f.name === "address" ? styles.wide : undefined}>
                 <label htmlFor={f.name}>{f.label}</label>
@@ -119,6 +121,7 @@ export function Booking() {
           </div>
 
           <aside className={`card ${styles.summary}`} aria-label="Your quote">
+            <p className="eyebrow">Summary</p>
             <h2>Your quote</h2>
             {hasItems ? (
               <ul>

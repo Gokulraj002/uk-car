@@ -6,7 +6,7 @@ import styles from "./service.module.css";
 
 export function ServiceCard({ page: p }: { page: ServicePage }) {
   return (
-    <article className={`card ${styles.card}`} data-reveal>
+    <article className={styles.card} data-reveal>
       <div className={styles.shot}>
         <Image src={p.image} alt="" fill sizes="(max-width: 680px) 100vw, (max-width: 1000px) 50vw, 400px" />
         <span>{p.tag}</span>
@@ -16,7 +16,7 @@ export function ServiceCard({ page: p }: { page: ServicePage }) {
         <p>{services.find((s) => s.id === p.id)?.summary ?? p.intro}</p>
         <div className={styles.cardFoot}>
           <strong>{priceLabel(p.id)}</strong>
-          <span aria-hidden="true">View details</span>
+          <span aria-hidden="true">↗</span>
         </div>
       </div>
     </article>

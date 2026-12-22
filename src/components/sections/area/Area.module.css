@@ -2,3 +2,6 @@
 .county { fill: var(--cyan-soft); stroke: var(--ink); stroke-width: 1.2; stroke-linejoin: round; }
 .map text { fill: var(--ink); font-family: var(--display); font-size: 24px; font-weight: 600; }
 .map figcaption { margin-top: 1rem; font-size: var(--text-xs); color: var(--faint); }
+.map { padding: 1.5rem; border-radius: var(--radius); background: radial-gradient(var(--silver) .7px, transparent 1px) 0 0 / 14px 14px, white; }
+.county:first-child { fill: #87f6ec; }
+.map figcaption { background: white; width: fit-content; }

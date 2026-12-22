@@ -28,7 +28,7 @@ export function Footer() {
     <footer className={`section ${styles.footer}`}>
       <div className={styles.top}>
         <div className={styles.brand}>
-          <Image src="/brand/logo.webp" alt="Detail Circuit Automotive Detailing" width={974} height={430} className={styles.logo} unoptimized />
+          <Image src="/brand/wordmark-dark.webp" alt="Detail Circuit Automotive Detailing" width={1092} height={80} className={styles.logo} unoptimized />
           <p>Mobile detailing across Hertfordshire, Essex and surrounding areas, subject to availability.</p>
           {site.hours && <p>{site.hours}</p>}
           {contact.map((c) => <a key={c.href} href={c.href}>{c.label}</a>)}

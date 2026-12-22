@@ -32,3 +32,9 @@
 @media (max-width: 560px) { .fields { grid-template-columns: minmax(0, 1fr); } }
 @media (max-height: 640px) { .summary { position: static; } }
 .summary h2 { font-size: 1.5rem; }
+.fields h2 { font-size: 1.45rem; padding-bottom: 1rem; border-bottom: 1px solid var(--line); }
+.fields h2:not(:first-child) { margin-top: 1rem; }
+.summary { border-top: 4px solid var(--cyan); box-shadow: 0 12px 36px #050d1d08; }
+.summary .total { border-color: var(--silver); }
+.fields > div { min-width: 0; }
+.fields > div > input, .fields select, .fields textarea { border-color: #aab6c0; }

@@ -38,7 +38,7 @@ const faqs: Faq[] = [
 export default function CeramicCoating() {
   return (
     <>
-      <PageHead trail={[{ href: "/ceramic-coating", label: "Ceramic coating" }]} title="Ceramic coating in Hertfordshire and Essex">
+      <PageHead image="/images/page-ceramic-coating.webp" alt="Water droplets beading on coated silver paint" trail={[{ href: "/ceramic-coating", label: "Ceramic coating" }]} title="Ceramic coating">
         <p>Durable protection that is easier to maintain. Choose a 3-year coating or a 7-year, 10H system, both combined with single-stage machine polishing.</p>
         <div className="actions" style={{ marginTop: "1.75rem" }}>
           <Link href="/quote" className="btn">Get a quote</Link>

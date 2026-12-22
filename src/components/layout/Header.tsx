@@ -9,8 +9,8 @@ import { packagePages, serviceHref, specialistPages } from "@/content/pages";
 import styles from "./Header.module.css";
 
 const groups = [
-  { title: "Packages", pages: packagePages },
-  { title: "Protection and restoration", pages: specialistPages },
+  { title: "Packages", href: "/services/packages", pages: packagePages },
+  { title: "Specialist services", href: "/services/specialist", pages: specialistPages },
 ];
 
 export function Header() {
@@ -82,7 +82,7 @@ export function Header() {
             <div id="services-menu" className={styles.menu} data-open={services}>
               {groups.map((g) => (
                 <div key={g.title}>
-                  <p>{g.title}</p>
+                  <p><Link className="link" href={g.href} onClick={close}>{g.title} ↗</Link></p>
                   <ul>
                     {g.pages.map((p) => (
                       <li key={p.id}><Link href={serviceHref(p)} aria-current={current(serviceHref(p))} onClick={close}>{p.label}</Link></li>

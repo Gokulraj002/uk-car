@@ -3,7 +3,7 @@ import { JsonLd } from "./JsonLd";
 import styles from "./ui.module.css";
 
 /** `schema` marks the questions up for search engines. Use it on the page that owns them. */
-export function FaqList({ items, schema }: { items: Faq[]; schema?: boolean }) {
+export function FaqList({ items, schema }: { items: Faq[]; schema?: boolean | Faq[] }) {
   return (
     <div className={`card ${styles.faqs}`}>
       {items.map((f) => (
@@ -17,7 +17,7 @@ export function FaqList({ items, schema }: { items: Faq[]; schema?: boolean }) {
           "@context": "https://schema.org",
           "@type": "FAQPage",
           inLanguage: "en-GB",
-          mainEntity: items.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+          mainEntity: (Array.isArray(schema) ? schema : items).map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
         }} />
       )}
     </div>

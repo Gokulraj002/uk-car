@@ -13,13 +13,13 @@ export const metadata = pageMetadata({
 export default function Areas() {
   return (
     <>
-      <PageHead trail={[{ href: "/areas", label: "Areas" }]} title="Mobile detailing across Hertfordshire and Essex">
+      <PageHead image="/images/page-areas.webp" alt="A silver car travelling through an English village" trail={[{ href: "/areas", label: "Areas" }]} title="Where we travel">
         <p>We cover Hertfordshire, Essex and surrounding areas, subject to availability.</p>
       </PageHead>
       <section className="section" aria-labelledby="where-title">
         <div className="split">
           <div>
-            <h2 id="where-title">Where we work</h2>
+            <h2 id="where-title">Planning <em>your visit.</em></h2>
             <ul className="ticks" style={{ marginTop: "1.25rem" }}>
               <li>At your home or workplace, where suitable working conditions are available</li>
               <li>Travel charges may apply outside the standard service area</li>

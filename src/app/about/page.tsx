@@ -15,26 +15,26 @@ export const metadata = pageMetadata({
 export default function About() {
   return (
     <>
-      <PageHead trail={[{ href: "/about", label: "About" }]} title="Precision in every detail">
+      <PageHead image="/images/page-about.webp" alt="A detailer brushing a chrome grille" trail={[{ href: "/about", label: "About" }]} title="Precision in every detail">
         <p>
           Detail Circuit is a professional vehicle detailing and automotive protection company specialising in premium
           car care, paint enhancement, ceramic coatings and vehicle restoration.
         </p>
       </PageHead>
-      <section className="section" aria-label="Our aim and approach">
+      <section className="section" aria-label="Our approach">
         <div className={styles.feature}>
-          <div className={styles.picture}><Image src="/images/studio-side.webp" alt="Black supercar under studio lighting" fill sizes="(max-width: 1000px) 100vw, 640px" /></div>
+          <div className={styles.picture}><Image src="/images/detail-old-paint.webp" alt="Finishing silver paint with a microfibre cloth" fill sizes="(max-width: 1000px) 100vw, 640px" /></div>
           <div>
-            <h2>Our aim</h2>
+            <h2>How we <em>work.</em></h2>
             <p>
               To improve and preserve the appearance of vehicles through professional detailing methods, quality products
               and careful attention to detail. Our services range from routine maintenance valeting to advanced paint
               enhancement, ceramic protection and specialist restoration.
             </p>
             <ul className="ticks">
-              <li>Quality workmanship</li>
-              <li>Professional products</li>
-              <li>Attention to every detail</li>
+              <li>A hand wash before polishing</li>
+              <li>Protection selected for the paintwork</li>
+              <li>A final price agreed before work starts</li>
             </ul>
             <div className="actions"><Link href="/services" className="btn">See all services</Link></div>
           </div>

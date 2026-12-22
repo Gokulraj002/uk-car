@@ -34,7 +34,7 @@ export default async function ServiceLanding({ params }: Props) {
     <>
       <JsonLd data={serviceSchema(page)} />
       <section className={`section ${styles.hero}`}>
-        <Breadcrumbs trail={[{ href: "/services", label: "Services" }, { href: serviceHref(page), label: page.label }]} />
+        <Breadcrumbs trail={[{ href: "/services", label: "Services" }, page.group === "package" ? { href: "/services/packages", label: "Packages" } : { href: "/services/specialist", label: "Specialist services" }, { href: serviceHref(page), label: page.label }]} />
         <div className={styles.heroGrid}>
           <div className={styles.photo}>
             <Image src={page.image} alt={page.alt} fill preload decoding="sync" sizes="(max-width: 900px) 100vw, 600px" />

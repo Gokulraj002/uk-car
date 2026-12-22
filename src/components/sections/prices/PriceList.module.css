@@ -8,3 +8,8 @@
 .list strong { font-family: var(--display); font-size: 1.75rem; font-weight: 600; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
 .list strong[data-text="true"] { font-size: 1.0625rem; letter-spacing: 0; }
 @media (max-width: 680px) { .list li { grid-template-columns: minmax(0, 1fr) auto; } .list li > div { grid-column: 1 / -1; } }
+.list li:hover { box-shadow: inset 4px 0 var(--cyan); }
+@media (max-width: 400px) {
+  .list li { gap: .75rem; padding: 1rem; }
+  .list li button { padding-inline: .65rem; }
+}
