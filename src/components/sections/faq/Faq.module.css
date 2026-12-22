@@ -5,7 +5,7 @@
 .item summary::-webkit-details-marker { display: none; }
 .item h3 { font-size: 1.3125rem; font-stretch: 110%; }
 .item summary span { position: relative; flex: none; width: 1.1rem; height: 1.1rem; }
-.item summary span::before, .item summary span::after { content: ""; position: absolute; inset: calc(50% - 1px) 0 auto; height: 2px; background: var(--cyan); transition: transform .35s var(--ease); }
+.item summary span::before, .item summary span::after { content: ""; position: absolute; inset: calc(50% - 1px) 0 auto; height: 2px; background: var(--accent); transition: transform .35s var(--ease); }
 .item summary span::after { transform: rotate(90deg); }
 .item[open] summary span::after { transform: none; }
 .item p { padding-bottom: 1.6rem; max-width: 44rem; color: var(--muted); }

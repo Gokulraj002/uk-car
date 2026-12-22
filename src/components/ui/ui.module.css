@@ -1,0 +1,31 @@
+.crumbs { margin-bottom: clamp(1.5rem, 2.5vw, 2.25rem); }
+.crumbs ol { display: flex; flex-wrap: wrap; font-family: var(--mono); font-size: var(--text-xs); color: var(--faint); }
+.crumbs li + li::before { content: "/"; margin: 0 .6rem; color: var(--line-strong); }
+.crumbs a { display: inline-block; padding: .3rem 0; text-decoration: none; }
+.crumbs a:hover { color: var(--accent); text-decoration: underline; text-underline-offset: .3em; }
+.crumbs span { display: inline-block; padding: .3rem 0; color: var(--ink); }
+
+.head { padding-block: clamp(1.5rem, 2.5vw, 2.25rem) 0; }
+.head h1 { max-width: 17em; }
+.head h1 + div { margin-top: 1.1rem; max-width: 42rem; }
+
+.faqs { padding: .35rem clamp(1.1rem, 2.2vw, 1.75rem); }
+.faqs details + details { border-top: 1px solid var(--line); }
+.faqs summary { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; padding: 1.2rem 0; cursor: pointer; list-style: none; }
+.faqs summary::-webkit-details-marker { display: none; }
+.faqs summary:hover h3 { color: var(--accent); }
+.faqs h3 { font-size: 1.125rem; }
+.faqs summary span { flex: none; width: .55rem; height: .55rem; margin-right: .3rem; border: solid var(--faint); border-width: 0 1.75px 1.75px 0; transform: translateY(-.15rem) rotate(45deg); transition: transform .3s var(--ease); }
+.faqs details[open] summary span { transform: translateY(.1rem) rotate(225deg); }
+.faqs p { padding-bottom: 1.35rem; max-width: 46rem; color: var(--muted); }
+
+.cta { --focus: var(--accent-bright); position: relative; isolation: isolate; display: flex; align-items: center; min-height: clamp(22rem, 34vw, 28rem); padding: clamp(1.75rem, 4vw, 4rem); border-radius: var(--radius); overflow: hidden; background: var(--dark); color: #fff; }
+.cta img { z-index: -2; object-fit: cover; object-position: 50% 55%; }
+.cta::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, var(--dark) 12%, rgb(14 26 20 / .82) 42%, rgb(14 26 20 / 0) 85%); }
+.cta > div { max-width: 30rem; }
+.cta p { margin: 1rem 0 1.75rem; font-size: var(--text-lg); line-height: 1.5; color: var(--on-dark); }
+@media (max-width: 680px) {
+  .cta { align-items: flex-end; min-height: 30rem; }
+  .cta img { height: 62% !important; }
+  .cta::before { background: linear-gradient(to top, var(--dark) 42%, rgb(14 26 20 / 0) 80%); }
+}

@@ -1,0 +1,117 @@
+import Image from "next/image";
+import { notFound } from "next/navigation";
+import { PriceCard } from "@/components/service/PriceCard";
+import { PriceRows } from "@/components/service/PriceRows";
+import { ServiceCard } from "@/components/service/ServiceCard";
+import styles from "@/components/service/service.module.css";
+import { Steps } from "@/components/service/Steps";
+import { Extras } from "@/components/sections/extras/Extras";
+import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
+import { CtaBand } from "@/components/ui/CtaBand";
+import { FaqList } from "@/components/ui/FaqList";
+import { JsonLd } from "@/components/ui/JsonLd";
+import { pageById, pageBySlug, priceLabel, serviceHref, servicePages } from "@/content/pages";
+import { services } from "@/content/services";
+import { pageMetadata } from "@/lib/metadata";
+import { serviceSchema } from "@/lib/schema";
+
+type Props = { params: Promise<{ slug: string }> };
+
+export const dynamicParams = false;
+export const generateStaticParams = () => servicePages.map(({ slug }) => ({ slug }));
+
+export async function generateMetadata({ params }: Props) {
+  const page = pageBySlug((await params).slug);
+  return page ? pageMetadata({ path: serviceHref(page), title: page.title, description: page.description, image: page.image }) : {};
+}
+
+export default async function ServiceLanding({ params }: Props) {
+  const page = pageBySlug((await params).slug);
+  if (!page) notFound();
+  const service = services.find((s) => s.id === page.id);
+
+  const process = (
+    <div className="split">
+      <div>
+        <p className="eyebrow">How it works</p>
+        <h2 id="process-title">{service ? "How the job runs" : "From enquiry to finished car"}</h2>
+      </div>
+      <Steps items={page.steps} />
+    </div>
+  );
+
+  return (
+    <>
+      <JsonLd data={serviceSchema(page)} />
+      <section className={`section ${styles.hero}`}>
+        <Breadcrumbs trail={[{ href: "/services", label: "Services" }, { href: serviceHref(page), label: page.label }]} />
+        <div className={styles.heroGrid}>
+          <div className={styles.photo}>
+            <Image src={page.image} alt={page.alt} fill preload decoding="sync" sizes="(max-width: 900px) 100vw, 600px" />
+          </div>
+          <div>
+            <p className="eyebrow">{page.tag}</p>
+            <h1>{page.h1.replace(/(\d)-year/g, "$1\u2011year")}</h1>
+            <p className="lead">{page.intro}</p>
+            <ul className="chips">{page.points.map((p) => <li key={p}>{p}</li>)}</ul>
+            <PriceCard id={page.id} service={service} fallback={priceLabel(page.id)} />
+          </div>
+        </div>
+      </section>
+
+      {service ? (
+        <>
+          <section id="included" className="section white" aria-labelledby="included-title">
+            <div className="section-head">
+              <div>
+                <p className="eyebrow">Included</p>
+                <h2 id="included-title">Everything in this package</h2>
+                <p>{service.description}</p>
+              </div>
+            </div>
+            <div className="grid-2">
+              <div className={`card ${styles.list}`}><h3>Exterior</h3><ul className="ticks">{service.exterior.map((x) => <li key={x}>{x}</li>)}</ul></div>
+              <div className={`card ${styles.list}`}><h3>Interior</h3><ul className="ticks">{service.interior.map((x) => <li key={x}>{x}</li>)}</ul></div>
+            </div>
+          </section>
+          <section className="section" aria-labelledby="process-title">{process}</section>
+          {service.prices && (
+            <section className="section white" aria-labelledby="prices-title">
+              <div className="split">
+                <div>
+                  <p className="eyebrow">Prices</p>
+                  <h2 id="prices-title">Guide prices by vehicle size</h2>
+                  <p className="note">Heavily contaminated or neglected vehicles may cost more, and travel charges may apply outside our standard service area.</p>
+                </div>
+                <div className={`card ${styles.table}`}><PriceRows service={service} /></div>
+              </div>
+            </section>
+          )}
+        </>
+      ) : (
+        <section id="included" className="section white" aria-labelledby="process-title">
+          {process}
+        </section>
+      )}
+
+      <Extras title="Good to add" text="These pair well with this service. Tick any to add them to your quote." only={page.extras} forService={page.id} />
+
+      <section className="section" aria-labelledby="faqs-title">
+        <div className="split">
+          <div>
+            <p className="eyebrow">Questions</p>
+            <h2 id="faqs-title">Common questions</h2>
+          </div>
+          <FaqList items={page.faqs} schema />
+        </div>
+      </section>
+
+      <section className="section white" aria-labelledby="related-title">
+        <div className="section-head"><div><h2 id="related-title">Related services</h2></div></div>
+        <div className="grid-3">{page.related.map((id) => <ServiceCard key={id} page={pageById(id)} />)}</div>
+      </section>
+
+      <CtaBand title="Get a price for your car" text="Send the details and a preferred date. We confirm the price before anything is booked." service={page.id} />
+    </>
+  );
+}

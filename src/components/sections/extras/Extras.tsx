@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import { useQuote } from "@/components/quote/QuoteProvider";
 import { extras, services } from "@/content/services";
 import { isCovered, isUpgrade, range } from "@/lib/quote";
@@ -11,25 +10,37 @@ const groups = [
   { id: "interior", title: "Interior protection and treatments" },
 ] as const;
 
-export function Extras() {
-  const { service, extras: picked, toggleExtra } = useQuote();
-  const chosen = services.find((s) => s.id === service);
+type Props = {
+  title: string;
+  text: string;
+  /** Show only these extras, in one list */
+  only?: string[];
+  /** The service this page is about: added to the quote along with the first extra */
+  forService?: string;
+};
+
+export function Extras({ title, text, only, forService }: Props) {
+  const { service, setService, extras: picked, toggleExtra } = useQuote();
+  const chosen = services.find((s) => s.id === (forService ?? service));
+  const lists = only
+    ? [{ id: "picked", title: null, items: extras.filter((e) => only.includes(e.id)) }]
+    : groups.map((g) => ({ ...g, items: extras.filter((e) => e.group === g.id) }));
 
   return (
-    <section id="extras" className={`section ${styles.extras}`} aria-labelledby="extras-title">
-      <div className={styles.shot}>
-        <Image src="/images/snow-foam.webp" alt="" fill sizes="100vw" />
-      </div>
+    <section id="extras" className="section white" aria-labelledby="extras-title">
       <div className="section-head">
-        <h2 id="extras-title" data-reveal>Extras and upgrades</h2>
-        <p data-reveal>Add any of these to a package. Your quote keeps a running total as you go.</p>
+        <div>
+          <p className="eyebrow">Extras</p>
+          <h2 id="extras-title">{title}</h2>
+          <p>{text}</p>
+        </div>
       </div>
-      <div className={styles.groups}>
-        {groups.map((g) => (
-          <div key={g.id} className={styles[g.id]}>
-            <h3>{g.title}</h3>
+      <div className={styles.groups} data-single={!!only}>
+        {lists.map((g) => (
+          <div key={g.id} className={`card ${styles.group}`}>
+            {g.title && <h3>{g.title}</h3>}
             <ul>
-              {extras.filter((e) => e.group === g.id).map((e) => {
+              {g.items.map((e) => {
                 const covered = isCovered(chosen, e);
                 const included = !!chosen?.covers?.includes(e.id);
                 const price = included
@@ -48,7 +59,10 @@ export function Extras() {
                         type="checkbox"
                         checked={included || (!covered && picked.includes(e.id))}
                         disabled={covered}
-                        onChange={() => toggleExtra(e.id)}
+                        onChange={() => {
+                          if (forService && service !== forService) setService(forService);
+                          toggleExtra(e.id);
+                        }}
                       />
                       <span className={styles.box} aria-hidden="true" />
                       <span>{e.name}</span>
@@ -60,7 +74,7 @@ export function Extras() {
             </ul>
           </div>
         ))}
-        <p className={styles.note}>
+        <p className="note">
           Guide prices, which may depend on vehicle size and condition. Only one paint coating can be chosen at a time.
         </p>
       </div>

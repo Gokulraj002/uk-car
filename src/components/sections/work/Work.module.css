@@ -1,12 +1,13 @@
 .gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.5rem; }
-.compare { position: relative; aspect-ratio: 3 / 2; overflow: hidden; }
+.compare { position: relative; aspect-ratio: 3 / 2; overflow: hidden; border-radius: var(--radius); }
 .compare img { object-fit: cover; }
 .before { position: absolute; inset: 0; clip-path: inset(0 calc(100% - var(--split)) 0 0); }
-.handle { position: absolute; top: 0; bottom: 0; left: var(--split); width: 3px; margin-left: -1.5px; background: var(--cyan); }
+.handle { position: absolute; top: 0; bottom: 0; left: var(--split); width: 3px; margin-left: -1.5px; background: #fff; }
 .compare input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; touch-action: pan-y; }
 .compare:focus-within { outline: 2px solid var(--focus); outline-offset: 3px; }
 .caption { margin-top: .9rem; color: var(--muted); }
-.reviews { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr)); gap: 3rem var(--gap); }
+.reviews { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr)); gap: 1.25rem; }
+.reviews li { padding: 1.5rem; }
 .reviews blockquote { font-size: var(--text-lg); line-height: 1.5; }
 .reviews figcaption { margin-top: 1rem; color: var(--muted); }
 @media (max-width: 900px) { .gallery { grid-template-columns: minmax(0, 1fr); } }

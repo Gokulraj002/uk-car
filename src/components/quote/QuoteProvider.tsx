@@ -1,7 +1,8 @@
 "use client";
 
-import { createContext, useCallback, useContext, useMemo, useState, type ReactNode } from "react";
-import { extras as allExtras, type SizeId } from "@/content/services";
+import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
+import { serviceName } from "@/lib/quote";
+import { extras as allExtras, sizes, type SizeId } from "@/content/services";
 
 type QuoteState = {
   service: string;
@@ -14,11 +15,37 @@ type QuoteState = {
 
 const QuoteContext = createContext<QuoteState | null>(null);
 
-/** One quote shared by the price list, the extras and the booking form. */
+const STORE = "detail-circuit-quote";
+
+/** One quote shared by every page. It survives a reload, and clears when the tab closes. */
 export function QuoteProvider({ children }: { children: ReactNode }) {
   const [service, setService] = useState("");
   const [size, setSize] = useState<SizeId>("small");
   const [extras, setExtras] = useState<string[]>([]);
+
+  const [restored, setRestored] = useState(false);
+
+  // Read after mount, so the first render matches the prerendered page.
+  useEffect(() => {
+    try {
+      const saved = JSON.parse(sessionStorage.getItem(STORE) ?? "{}");
+      if (serviceName(saved.service)) setService(saved.service);
+      if (sizes.some((s) => s.id === saved.size)) setSize(saved.size);
+      if (Array.isArray(saved.extras)) setExtras(allExtras.filter((e) => saved.extras.includes(e.id)).map((e) => e.id));
+    } catch {
+      // Storage blocked or unreadable: start with an empty quote.
+    }
+    setRestored(true);
+  }, []);
+
+  useEffect(() => {
+    if (!restored) return;
+    try {
+      sessionStorage.setItem(STORE, JSON.stringify({ service, size, extras }));
+    } catch {
+      // Storage blocked: the quote still works until the page is reloaded.
+    }
+  }, [restored, service, size, extras]);
 
   const toggleExtra = useCallback((id: string) => {
     const isCoating = (x: string) => allExtras.find((e) => e.id === x)?.coating;

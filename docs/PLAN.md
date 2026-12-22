@@ -1,39 +1,47 @@
-# Detail Circuit landing page: design and SEO plan
+# Detail Circuit website: design and SEO plan
+
+Direction: the clean, light style of sazup.com (white pages, one green accent, Space Grotesk and IBM Plex), with Detail Circuit's own logo, film, wording and layouts.
 
 ## Design system (`src/app/globals.css`)
 | Token | Value | Use |
 |---|---|---|
-| Navy `#050D1D` | logo background | main surface |
-| Cyan `#00F2E2` | logo "C" | actions, progress, selected states only |
-| Silver `#CED8E2` | logo tagline | lead text on navy |
-| Navy 2 `#0A1830`, Navy 3 `#10233F` | lighter steps of the logo navy | form fields, detail panels, quote summary |
+| Page `#FBFDFC`, white | light surfaces | alternating sections, cards |
+| Ink `#0E1A14`, muted `#46584E` | green-black | headings, text, footer |
+| Accent `#06853E` | green | buttons, links, prices, ticks |
+| Soft green `#E6F3EC` | tint | selected size, highlighted row |
+| Cyan `#00F2E2` | logo "C" | the logo only |
 
-- **Type:** Archivo variable, one family. Headings use its extended width (110 to 125%) at a lighter 540 to 580 weight to match the logo lettering; body stays at 100%, 17px / 1.6.
-- **Scale:** h1 46 to 124px, h2 38 to 88px, h3 20 to 26px, all fluid.
-- **Space:** section padding 88 to 176px, gutters 20 to 88px, 1344px content width.
-- **Shape:** the logo's 25 degree cut appears on buttons, image frames, list marks, map pins and progress sectors.
+- The accent is a deeper green than sazup's `#05A54B`, so white button text passes the WCAG AA contrast minimum (4.5:1).
+- **Type:** Space Grotesk 600 for headings and prices, IBM Plex Sans for text, IBM Plex Mono for small labels.
+- **Scale:** h1 38 to 68px, h2 30 to 48px, h3 20px, body 17px / 1.6.
+- **Space:** section padding 64 to 112px, 1248px content width, 6 to 10px corners.
+- The light-background logo files (`mark-dark`, `wordmark-dark`) turn the white parts to ink. The cyan is unchanged.
 
-## Page order
-Scroll film → what we do (full-width still, text lights up on scroll) → packages and prices (two coating packages as picture panels, four as rows) → ceramic scroll film → extras → specialist work → (gallery, reviews when supplied) → area map → quote form → FAQs → closing call to action.
+## Pages
+| Page | Search intent |
+|---|---|
+| `/` | mobile car detailing Hertfordshire / Essex |
+| `/services` | overview of all services |
+| `/services/...` (12) | one page per service, each with its own title, text, steps, extras and FAQs |
+| `/ceramic-coating` | compare 3-year and 7-year coatings, with the second scroll film |
+| `/prices` | prices by vehicle size, extras |
+| `/areas`, `/areas/hertfordshire`, `/areas/essex` | county searches |
+| `/faqs`, `/quote` | questions, enquiry form |
+
+The quote (service, size, extras) follows the visitor between pages and lasts until the tab closes.
 
 ## Scroll film
 `npm run media` turns the two films into WebP frames, dissolving the hard cuts. Desktop gets 1280px frames, phones get their own portrait crop. Frames decode off the main thread in a small window around the scroll position. Visitors who prefer reduced motion get stills and plain text.
 
 ## On-page SEO (UK)
-| Item | Decision |
-|---|---|
-| Main search intent | mobile car detailing in Hertfordshire / Essex |
-| Supporting topics | ceramic coating, paint enhancement, PPF, window tinting, mini valet, headlight restoration |
-| Title | Mobile Car Detailing Hertfordshire & Essex \| Detail Circuit |
-| H1 | tagline plus service and both counties |
-| Language | `en-GB` page and Open Graph locale, UK spelling, prices in £ |
-| Structured data | AutomotiveBusiness with service area and offers, WebSite, FAQPage |
-| Crawling | static HTML with all package text present, canonical, sitemap, robots |
-
-No ratings, address or phone are in the structured data, because none were supplied.
+- Unique title (under 60 characters), description (under 155), canonical and share card on every page, one h1 each.
+- `en-GB`, UK spelling, prices in pounds.
+- Structured data: AutomotiveBusiness and WebSite on the home page, Service with prices on service pages, Service on county pages, FAQPage where the questions live, BreadcrumbList on inner pages.
+- All pages are static HTML and listed in `/sitemap.xml`.
+- No ratings, address or phone are in the structured data, because none were supplied.
 
 ### After launch
 1. Set `NEXT_PUBLIC_SITE_URL`, then submit `/sitemap.xml` in Google Search Console.
 2. Create a Google Business Profile as a service-area business. For local searches this matters more than any on-page change.
 3. Keep name and phone identical everywhere they are listed.
-4. Add separate pages for ceramic coating, paint enhancement, and PPF and tinting. One landing page cannot rank well for all of them.
+4. Replace film stills with real photos of each service.

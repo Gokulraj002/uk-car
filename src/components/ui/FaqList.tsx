@@ -1,0 +1,25 @@
+import type { Faq } from "@/content/pages";
+import { JsonLd } from "./JsonLd";
+import styles from "./ui.module.css";
+
+/** `schema` marks the questions up for search engines. Use it on the page that owns them. */
+export function FaqList({ items, schema }: { items: Faq[]; schema?: boolean }) {
+  return (
+    <div className={`card ${styles.faqs}`}>
+      {items.map((f) => (
+        <details key={f.q}>
+          <summary><h3>{f.q.replace(/(\d)-year/g, "$1\u2011year")}</h3><span aria-hidden="true" /></summary>
+          <p>{f.a}</p>
+        </details>
+      ))}
+      {schema && (
+        <JsonLd data={{
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          inLanguage: "en-GB",
+          mainEntity: items.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+        }} />
+      )}
+    </div>
+  );
+}

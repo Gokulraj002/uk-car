@@ -1,34 +1,41 @@
 import type { Metadata, Viewport } from "next";
-import { Archivo } from "next/font/google";
+import { IBM_Plex_Mono, IBM_Plex_Sans, Space_Grotesk } from "next/font/google";
 import type { ReactNode } from "react";
+import { Footer } from "@/components/layout/Footer";
+import { Header } from "@/components/layout/Header";
+import { QuoteBar } from "@/components/quote/QuoteBar";
+import { QuoteProvider } from "@/components/quote/QuoteProvider";
+import { Reveal } from "@/components/ui/Reveal";
 import { site } from "@/config/site";
 import "./globals.css";
 
-const archivo = Archivo({ subsets: ["latin"], axes: ["wdth"], variable: "--font", display: "swap" });
-
-const title = "Mobile Car Detailing Hertfordshire & Essex | Detail Circuit";
-const description =
-  "Mobile car detailing, ceramic coating and paint enhancement across Hertfordshire and Essex. Clear guide prices from £44. Build your quote online.";
-const image = { url: "/images/og.jpg", width: 1200, height: 630, alt: "Detail Circuit automotive detailing" };
+const display = Space_Grotesk({ subsets: ["latin"], weight: "600", variable: "--font-display", display: "swap" });
+const body = IBM_Plex_Sans({ subsets: ["latin"], weight: ["400", "500", "600"], variable: "--font-body", display: "swap" });
+const mono = IBM_Plex_Mono({ subsets: ["latin"], weight: "500", variable: "--font-mono", display: "swap", preload: false });
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
-  title,
-  description,
+  title: "Mobile Car Detailing Hertfordshire & Essex | Detail Circuit",
   applicationName: site.name,
-  alternates: { canonical: "/" },
   formatDetection: { telephone: false },
-  openGraph: { type: "website", locale: "en_GB", siteName: site.name, url: "/", title, description, images: [image] },
-  twitter: { card: "summary_large_image", title, description, images: [image] },
   robots: { index: true, follow: true, "max-image-preview": "large" },
 };
 
-export const viewport: Viewport = { themeColor: "#050d1d", colorScheme: "dark" };
+export const viewport: Viewport = { themeColor: "#ffffff", colorScheme: "light" };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en-GB" className={archivo.variable} data-scroll-behavior="smooth">
-      <body>{children}</body>
+    <html lang="en-GB" className={`${display.variable} ${body.variable} ${mono.variable}`} data-scroll-behavior="smooth">
+      <body>
+        <QuoteProvider>
+          <a href="#main" className="skip">Skip to content</a>
+          <Header />
+          <main id="main">{children}</main>
+          <Footer />
+          <QuoteBar />
+          <Reveal />
+        </QuoteProvider>
+      </body>
     </html>
   );
 }

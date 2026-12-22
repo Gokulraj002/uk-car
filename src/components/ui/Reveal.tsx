@@ -1,5 +1,6 @@
 "use client";
 
+import { usePathname } from "next/navigation";
 import { useEffect } from "react";
 
 /**
@@ -7,6 +8,7 @@ import { useEffect } from "react";
  * state only applies once this has run, so content never depends on scripts.
  */
 export function Reveal() {
+  const path = usePathname();
   useEffect(() => {
     const items = [...document.querySelectorAll<HTMLElement>("[data-reveal]")];
     const io = new IntersectionObserver(
@@ -28,6 +30,6 @@ export function Reveal() {
       io.disconnect();
       for (const el of items) el.dataset.reveal = "in";
     };
-  }, []);
+  }, [path]);
   return null;
 }

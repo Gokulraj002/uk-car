@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useCallback, useRef, type ReactNode } from "react";
 import { useScrollFrames } from "@/hooks/useScrollFrames";
 import styles from "./Hero.module.css";
@@ -15,8 +16,8 @@ const chapters: { end: number; content: ReactNode }[] = [
           <span>Mobile car detailing and ceramic coating across Hertfordshire and Essex.</span>
         </h1>
         <div className={styles.actions}>
-          <a href="#book" className="btn">Get a quote</a>
-          <a href="#packages" className="link">See packages and prices</a>
+          <Link href="/quote" className="btn">Get a quote</Link>
+          <Link href="/services" className="btn btn-quiet">See all services</Link>
         </div>
       </>
     ),
@@ -55,7 +56,7 @@ const chapters: { end: number; content: ReactNode }[] = [
         <h2>All of it at your home or workplace.</h2>
         <p>Guide prices start from £44, and we agree the final price before any work begins.</p>
         <div className={styles.actions}>
-          <a href="#packages" className="btn">Choose a package</a>
+          <Link href="/prices" className="btn">See prices</Link>
         </div>
       </>
     ),
@@ -90,8 +91,9 @@ export function Hero() {
   useScrollFrames({ track, canvas, name: "hero", count: 162, onProgress });
 
   return (
-    <section id="top" ref={track} className={styles.track} aria-label="Introduction">
+    <section id="top" data-hides-quote ref={track} className={styles.track} aria-label="Introduction">
       <div className={styles.stage}>
+        <div className={styles.screen}>
         <picture>
           <source media="(max-width: 760px)" srcSet="/frames/hero-sm/001.webp" />
           <img
@@ -105,6 +107,7 @@ export function Hero() {
         </picture>
         <canvas ref={canvas} className={`${styles.film} ${styles.canvas}`} aria-hidden="true" />
         <div className={styles.scrim} />
+        </div>
         {chapters.map((c, i) => (
           <div
             key={c.end}

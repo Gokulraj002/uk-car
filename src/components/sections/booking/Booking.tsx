@@ -76,21 +76,16 @@ export function Booking() {
   const error = (key: keyof Enquiry) => errors[key] && <p id={`${key}-error`} className={styles.error}>{errors[key]}</p>;
 
   return (
-    <section id="book" className="section" aria-labelledby="book-title">
-      <div className="section-head">
-        <h2 id="book-title" data-reveal>Get your quote</h2>
-        <p data-reveal>Send us the details and a preferred date. We will check availability and confirm the price before anything is booked.</p>
-      </div>
-
+    <section id="book" className={`section ${styles.booking}`} aria-label="Quote form">
       {status === "sent" && sent ? (
         <div ref={result} tabIndex={-1} className={styles.done} role="status">
-          <h3>Thanks, {sent.name}. Your enquiry is on its way.</h3>
+          <h2>Thanks, {sent.name}. Your enquiry is on its way.</h2>
           <p>We will reply to {sent.email} or call {sent.phone} to confirm availability and your final price.</p>
           <button type="button" className="btn" onClick={() => setStatus("idle")}>Send another enquiry</button>
         </div>
       ) : (
         <form ref={form} className={styles.layout} onSubmit={submit} noValidate>
-          <div className={styles.fields}>
+          <div className={`card ${styles.fields}`}>
             <div className={styles.wide}>
               <label htmlFor="service">Service</label>
               <select id="service" name="service" value={service} {...describe("service")} onChange={(e) => { setService(e.target.value); clear("service"); }}>
@@ -123,8 +118,8 @@ export function Booking() {
             </div>
           </div>
 
-          <aside className={styles.summary} aria-label="Your quote">
-            <h3>Your quote</h3>
+          <aside className={`card ${styles.summary}`} aria-label="Your quote">
+            <h2>Your quote</h2>
             {hasItems ? (
               <ul>
                 {service && (

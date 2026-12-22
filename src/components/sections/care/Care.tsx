@@ -42,9 +42,10 @@ export function Care() {
   useScrollFrames({ track, canvas, name: "care", count: 112, onProgress });
 
   return (
-    <section id="ceramic" ref={track} className={styles.track} aria-labelledby="ceramic-title">
+    <section id="ceramic" data-hides-quote ref={track} className={styles.track} aria-labelledby="ceramic-title">
       <div className={styles.stage}>
         <div className={styles.text}>
+          <p className="eyebrow">Step by step</p>
           <h2 id="ceramic-title">How a ceramic coating goes on</h2>
           <ol className={styles.steps}>
             {steps.map((s, i) => (

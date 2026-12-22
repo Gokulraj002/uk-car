@@ -4,7 +4,7 @@ export const faqs = [
     a: "Yes. Detail Circuit is a mobile service covering Hertfordshire, Essex and surrounding areas, subject to availability. We can work at your home or workplace where conditions are suitable. Travel charges may apply outside our standard service area.",
   },
   {
-    q: "Are the prices on this page final?",
+    q: "Are your prices final?",
     a: "They are guide prices based on vehicle size. Condition, contamination, access and the work required can change the figure, and heavily contaminated or neglected vehicles may cost more. We agree the final price with you before any work begins.",
   },
   {

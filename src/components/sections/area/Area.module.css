@@ -1,12 +1,7 @@
-.area { background: linear-gradient(var(--navy), var(--navy-2) 30%, var(--navy-2) 70%, var(--navy)); }
-.layout { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 9fr); gap: 3rem var(--gap); align-items: center; }
-.layout h2 { font-size: var(--h2-sm); }
-.layout p { margin-top: 1.25rem; color: var(--muted); max-width: 32rem; }
-.layout :global(.btn) { margin-top: 2rem; }
-.layout svg { width: 100%; overflow: visible; }
-.county { fill: #10233f; stroke: #5c7596; stroke-width: 1.2; stroke-linejoin: round; }
-.pin { fill: var(--cyan); }
-.layout text { fill: #fff; font-size: 13.5px; font-weight: 550; paint-order: stroke; stroke: #10233f; stroke-width: 3px; }
-.layout figcaption { margin-top: 1rem; font-size: .8125rem; color: #93a2b8; }
-@media (max-width: 1000px) { .layout { grid-template-columns: minmax(0, 1fr); } }
-@media (max-width: 640px) { .minor { display: none; } .layout text { font-size: 25px; } }
+.map svg { width: 100%; overflow: visible; }
+.county { fill: var(--tint); stroke: var(--line-strong); stroke-width: 1.2; stroke-linejoin: round; }
+.county[data-on="true"] { fill: var(--accent-soft); stroke: var(--accent); }
+.pin { fill: var(--accent); }
+.map text { fill: var(--ink); font-size: 13.5px; font-weight: 500; paint-order: stroke; stroke: var(--accent-soft); stroke-width: 3px; }
+.map figcaption { margin-top: 1rem; font-size: var(--text-xs); color: var(--faint); }
+@media (max-width: 640px) { .minor { display: none; } .map text { font-size: 25px; } .pin { r: 6px; } }

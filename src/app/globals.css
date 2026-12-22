@@ -1,84 +1,111 @@
 :root {
-  /* Brand: exact values sampled from the Detail Circuit logo files.
-     Navy leads, cyan is kept for actions and progress, silver carries secondary text. */
-  --navy: #050d1d;
-  --navy-2: #0a1830;
-  --navy-3: #10233f;
-  --cyan: #00f2e2;
-  --silver: #ced8e2;
+  /* Clean light surfaces, green-black ink and one green accent.
+     Change --accent and --accent-soft to re-theme every button, link and mark. */
+  --bg: #fbfdfc;
+  --surface: #ffffff;
+  --tint: #f3f7f4;
+  --ink: #0e1a14;
+  --muted: #46584e;
+  --faint: #5b6d63;
+  --line: #e0e8e3;
+  --line-strong: #c3d0c8;
+  --accent: #06853e;
+  --accent-hover: #046a31;
+  --accent-soft: #e6f3ec;
+  --accent-bright: #3ddc84; /* on dark only */
+  --dark: #0e1a14;
+  --on-dark: #c3cfc8;
+  --focus: var(--accent);
 
-  /* Dark surface (default) */
-  --bg: var(--navy);
-  --fg: #ffffff;
-  --muted: #aebccb;
-  --line: rgb(206 216 226 / .2);
-  --line-strong: rgb(206 216 226 / .42);
-  --focus: var(--cyan);
-
-  /* Type: one family. Archivo's width axis echoes the extended logo lettering. */
+  /* Type: Space Grotesk headings, IBM Plex Sans text, IBM Plex Mono labels */
+  --display: var(--font-display), system-ui, sans-serif;
+  --mono: var(--font-mono), ui-monospace, monospace;
+  --text-xs: .8125rem;
   --text-sm: .9375rem;
   --text-base: 1.0625rem;
-  --text-lg: clamp(1.1875rem, .6vw + 1.05rem, 1.4375rem);
-  --h3: clamp(1.25rem, .8vw + 1.05rem, 1.625rem);
-  --h2-sm: clamp(2.125rem, 3vw + .9rem, 3.75rem);
-  --h2: clamp(2.375rem, 4.8vw + .7rem, 5.5rem);
-  --h1: clamp(2.875rem, 7.4vw + .6rem, 7.75rem);
+  --text-lg: clamp(1.125rem, .4vw + 1.02rem, 1.3125rem);
+  --h3: 1.25rem;
+  --h2: clamp(1.875rem, 2vw + 1.2rem, 3rem);
+  --h1: clamp(2.375rem, 3.6vw + 1.1rem, 4.25rem);
 
   /* Space */
-  --gutter: clamp(1.25rem, 5vw, 5.5rem);
-  --section: clamp(5.5rem, 11vw, 11rem);
+  --gutter: clamp(1.25rem, 4vw, 3rem);
+  --width: 78rem;
+  --section: clamp(4rem, 7vw, 7rem);
   --gap: clamp(2rem, 5vw, 5rem);
-  --header: 4.75rem;
+  --header: 4.5rem;
+  --radius: 10px;
+  --radius-sm: 6px;
 
   --ease: cubic-bezier(.22, 1, .36, 1);
-  /* The logo's cut angle: 25 degrees off vertical */
-  --cut: .466;
+  --tick: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m3 8.5 3.2 3.2L13 5'/%3E%3C/svg%3E");
 }
 
 *, *::before, *::after { box-sizing: border-box; }
 * { margin: 0; }
-html { scroll-behavior: smooth; scroll-padding-top: calc(var(--header) + 1rem); -webkit-text-size-adjust: 100%; background: var(--navy); }
-body { font-family: var(--font), system-ui, sans-serif; font-size: var(--text-base); line-height: 1.6; color: var(--fg); background: var(--navy); -webkit-font-smoothing: antialiased; }
+html { scroll-behavior: smooth; scroll-padding-top: calc(var(--header) + 1.5rem); -webkit-text-size-adjust: 100%; background: var(--bg); }
+body { font-family: var(--font-body), system-ui, sans-serif; font-size: var(--text-base); line-height: 1.6; color: var(--ink); background: var(--bg); -webkit-font-smoothing: antialiased; }
+main { padding-top: var(--header); }
 img, svg, canvas { display: block; max-width: 100%; }
 img { height: auto; }
 button, input, select, textarea { font: inherit; color: inherit; }
 button { cursor: pointer; }
 ul, ol { list-style: none; padding: 0; }
 a { color: inherit; }
-h1, h2, h3 { text-wrap: balance; }
+h1, h2, h3, h4 { font-family: var(--display); font-weight: 600; text-wrap: balance; }
+h1 { font-size: var(--h1); line-height: 1.04; letter-spacing: -.03em; }
+h2, .h2 { font-size: var(--h2); line-height: 1.08; letter-spacing: -.025em; }
+h3 { font-size: var(--h3); line-height: 1.25; letter-spacing: -.01em; }
 p { text-wrap: pretty; }
 :focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
-::selection { background: var(--cyan); color: var(--navy); }
+::selection { background: var(--accent); color: #fff; }
 
-.section { background: var(--bg); color: var(--fg); padding: var(--section) var(--gutter); }
-.section > * { max-width: 84rem; margin-inline: auto; }
-.section-head { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 1.5rem var(--gap); align-items: end; margin-bottom: clamp(2.5rem, 5vw, 4.5rem); }
-.section-head p { color: var(--muted); font-size: var(--text-lg); line-height: 1.5; max-width: 34rem; }
-h2, .h2 { font-size: var(--h2); font-stretch: 120%; font-weight: 560; line-height: 1; letter-spacing: -.032em; }
-h3 { font-size: var(--h3); font-stretch: 112%; font-weight: 560; line-height: 1.2; letter-spacing: -.01em; }
+/* Sections alternate between the page tone and white */
+.section { padding: var(--section) var(--gutter); }
+.section > * { max-width: var(--width); margin-inline: auto; }
+.section.white { background: var(--surface); border-block: 1px solid var(--line); }
+.section.tight { padding-block: clamp(2rem, 3.5vw, 3.5rem); }
+.section-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 1rem var(--gap); margin-bottom: clamp(1.75rem, 3vw, 2.75rem); }
+.section-head > div { max-width: 46rem; }
+.section-head p:not(.eyebrow) { margin-top: .9rem; color: var(--muted); font-size: var(--text-lg); line-height: 1.55; }
+.eyebrow { font-family: var(--mono); font-size: var(--text-xs); font-weight: 500; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); margin-bottom: .85rem; }
+.lead { color: var(--muted); font-size: var(--text-lg); line-height: 1.55; }
+.note { margin-top: 1.25rem; font-size: var(--text-sm); color: var(--faint); max-width: 52rem; }
+.section > .note { max-width: var(--width); }
 
-/* Buttons carry the slanted cut of the logo. The shape sits on ::before so focus rings stay whole. */
-.btn { position: relative; isolation: isolate; display: inline-flex; align-items: center; justify-content: center; min-height: 3.375rem; padding: 0 2.1rem; border: 0; background: none; color: var(--navy); font-weight: 650; font-stretch: 106%; text-decoration: none; white-space: nowrap; }
-.btn::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--cyan); transform: skewX(-25deg); margin-inline: .75rem; transition: background-color .25s, margin .35s var(--ease); }
-.btn:hover::before { margin-inline: .4rem; background: #7dfff6; }
-.btn:active::before { margin-inline: .9rem; }
-.btn-sm { min-height: 2.75rem; padding: 0 1.6rem; font-size: var(--text-sm); }
-.btn-sm::before { margin-inline: .6rem; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
+.grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; }
+.grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; }
+.split { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 2.5rem var(--gap); align-items: start; }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 3.25rem; padding: 0 1.6rem; border: 1px solid var(--accent); border-radius: var(--radius-sm); background: var(--accent); color: #fff; font-weight: 600; text-decoration: none; text-align: center; transition: background-color .2s, border-color .2s, color .2s; }
+.btn:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
+.btn-quiet { background: var(--surface); color: var(--ink); border-color: var(--line-strong); }
+.btn-quiet:hover { background: var(--surface); color: var(--accent); border-color: var(--accent); }
+.btn-sm { min-height: 2.75rem; padding: 0 1.15rem; font-size: var(--text-sm); }
 .btn[disabled] { opacity: .6; cursor: progress; }
-.link { display: inline-flex; align-items: center; min-height: 2.75rem; font-weight: 600; text-underline-offset: .35em; text-decoration-thickness: 1px; }
-.link:hover { text-decoration-thickness: 2px; }
+.actions { display: flex; flex-wrap: wrap; gap: .75rem; }
+.link { display: inline-flex; align-items: center; min-height: 2.75rem; font-weight: 600; color: var(--accent); text-decoration: none; }
+.link:hover { text-decoration: underline; text-underline-offset: .3em; }
+
+.ticks li { position: relative; padding: .4rem 0 .4rem 1.9rem; color: var(--muted); }
+.ticks li::before { content: ""; position: absolute; left: 0; top: .72rem; width: 1.15rem; height: 1.15rem; background: var(--accent); mask: var(--tick) center / contain no-repeat; -webkit-mask: var(--tick) center / contain no-repeat; }
+.chips { display: flex; flex-wrap: wrap; gap: .5rem; }
+.chips li, .chips a { display: inline-flex; align-items: center; min-height: 2.125rem; padding: .2rem .85rem; border: 1px solid var(--line-strong); border-radius: 99px; background: var(--surface); font-size: var(--text-sm); font-weight: 500; }
 
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-.skip { position: fixed; z-index: 100; top: .75rem; left: .75rem; padding: .75rem 1.25rem; background: var(--cyan); color: var(--navy); font-weight: 600; transform: translateY(-200%); }
+.skip { position: fixed; z-index: 100; top: .75rem; left: .75rem; padding: .75rem 1.25rem; background: var(--accent); color: #fff; font-weight: 600; border-radius: var(--radius-sm); transform: translateY(-200%); }
 .skip:focus { transform: none; }
 
 @media (prefers-reduced-motion: no-preference) {
-  [data-reveal="wait"] { opacity: 0; transform: translateY(28px); }
-  [data-reveal="in"] { transition: opacity .9s var(--ease), transform .9s var(--ease); }
+  [data-reveal="wait"] { opacity: 0; transform: translateY(20px); }
+  [data-reveal="in"] { transition: opacity .7s var(--ease), transform .7s var(--ease); }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
 }
-@media (max-width: 900px) { .section-head { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 1000px) { .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); } .split { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 680px) { .grid-3, .grid-2 { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 760px) { :root { --header: 4rem; } }
+@media (max-width: 480px) { .actions .btn { flex: 1 1 100%; } }

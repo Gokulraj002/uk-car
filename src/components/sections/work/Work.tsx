@@ -9,8 +9,10 @@ export function Work() {
       {gallery.length > 0 && (
         <section id="work" className="section" aria-labelledby="work-title">
           <div className="section-head">
-            <h2 id="work-title">Before and after</h2>
-            <p>Drag across each photo to compare.</p>
+            <div>
+              <h2 id="work-title">Before and after</h2>
+              <p>Drag across each photo to compare.</p>
+            </div>
           </div>
           <div className={styles.gallery}>
             {gallery.map((g) => <BeforeAfter key={g.title} {...g} />)}
@@ -22,7 +24,7 @@ export function Work() {
           <div className="section-head"><h2 id="reviews-title">What customers say</h2></div>
           <ul className={styles.reviews}>
             {reviews.map((r) => (
-              <li key={r.name + r.text}>
+              <li key={r.name + r.text} className="card">
                 <figure>
                   <blockquote><p>{r.text}</p></blockquote>
                   <figcaption><strong>{r.name}</strong>{[r.vehicle, r.source].filter(Boolean).map((x) => `, ${x}`)}</figcaption>

@@ -25,12 +25,10 @@ export const site = {
 };
 
 export const nav = [
-  { href: "#packages", label: "Packages" },
-  { href: "#ceramic", label: "Ceramic coating" },
-  { href: "#extras", label: "Extras" },
-  { href: "#specialist", label: "Specialist" },
-  { href: "#area", label: "Area" },
-  { href: "#faqs", label: "FAQs" },
+  { href: "/ceramic-coating", label: "Ceramic coating" },
+  { href: "/prices", label: "Prices" },
+  { href: "/areas", label: "Areas" },
+  { href: "/faqs", label: "FAQs" },
 ];
 
 export const telHref = (phone: string) => `tel:${phone.replace(/^0/, "+44").replace(/\s+/g, "")}`;
