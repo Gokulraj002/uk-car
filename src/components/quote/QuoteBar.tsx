@@ -29,7 +29,7 @@ export function QuoteBar() {
   const quote = getQuote(service, size, extras);
 
   return (
-    <div className={styles.bar} data-visible={visible} inert={!visible}>
+    <div className={`dark ${styles.bar}`} data-visible={visible} inert={!visible}>
       <div className={styles.text}>
         <span className={styles.name}>{serviceName(service) ?? "Extras only"}</span>
         <span className={styles.meta}>

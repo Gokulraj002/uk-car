@@ -9,7 +9,7 @@
 .options input:focus-visible + span { outline: 2px solid var(--focus); outline-offset: 3px; }
 .examples { margin-top: .75rem; color: var(--faint); font-size: var(--text-sm); line-height: 1.5; min-height: 3em; }
 .picker { container-type: inline-size; }
-.options input:checked + span { background: var(--silver); border-color: var(--silver); color: var(--black); font-weight: 600; }
+.options input:checked + span { background: var(--cyan); border-color: var(--cyan); color: var(--navy); font-weight: 600; }
 .options span { padding: .75rem .2rem; text-align: center; gap: .25rem; }
 .options svg { width: 3.5rem; }
 @container (min-width: 560px) {

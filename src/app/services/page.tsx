@@ -19,7 +19,7 @@ const groups = [
 export default function Services() {
   return (
     <>
-      <PageHead title="Detailing services" image="/images/mono/pavilion.webp" alt="Sports car with a polished finish in a studio"
+      <PageHead title="Detailing services" image="/images/photo/pavilion.webp" alt="Sports car with a polished finish in a studio"
         trail={[{ href: "/services", label: "Services" }]}>
         <p>Browse packages for regular care and ceramic protection, or choose a specialist treatment for a particular surface.</p>
         <Link className="link" href="/prices">Compare guide prices</Link>
@@ -29,7 +29,7 @@ export default function Services() {
           {groups.map(group => (
             <article id={group.id} key={group.id}>
               <Link className="category" href={`/services/${group.id}`}>
-                <Image src={`/images/mono/page-${group.id}.webp`} width={760} height={504} alt="" />
+                <Image src={`/images/photo/page-${group.id}.webp`} width={760} height={504} alt="" />
                 <h2>{group.title} <span aria-hidden>↗</span></h2>
               </Link>
               <ServiceLinks pages={group.pages} />

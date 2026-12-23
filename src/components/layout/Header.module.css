@@ -1,19 +1,19 @@
-.header { position: fixed; z-index: 50; inset: 0 0 auto; height: var(--header); padding: 0 var(--gutter); background: var(--black); border-bottom: 1px solid var(--line); }
+.header { position: fixed; z-index: 50; inset: 0 0 auto; height: var(--header); padding: 0 var(--gutter); background: var(--bg); border-bottom: 1px solid var(--line); }
 .inner { display: flex; align-items: center; gap: 1.5rem; height: 100%; max-width: var(--width); margin-inline: auto; }
 .logo { display: flex; align-items: center; gap: .8rem; min-height: 2.75rem; margin-right: auto; }
 .mark { width: 3.6rem; }
 .word { width: 9rem; }
 .nav { display: flex; align-items: center; gap: clamp(1.1rem, 2vw, 2rem); }
-.nav > a, .services > button { display: flex; align-items: center; min-height: 2.75rem; padding: 0; border: 0; background: none; font-family: var(--display); font-size: 1.0625rem; font-weight: 500; letter-spacing: .07em; text-transform: uppercase; color: var(--muted); text-decoration: none; white-space: nowrap; }
+.nav > a, .services > button { display: flex; align-items: center; min-height: 2.75rem; padding: 0; border: 0; background: none; font-family: var(--display); font-size: 1.0625rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); text-decoration: none; white-space: nowrap; }
 .nav > a:hover, .services > button:hover, .nav > a[aria-current], .services > button[data-current="true"], .services > button[aria-expanded="true"] { color: var(--ink); }
-.nav > a[aria-current], .services > button[data-current="true"] { box-shadow: inset 0 -2px var(--cyan); }
+.nav > a[aria-current], .services > button[data-current="true"] { box-shadow: inset 0 -3px var(--cyan); }
 .services > button::after { content: ""; width: .42rem; height: .42rem; margin: -.2rem 0 0 .5rem; border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); transition: transform .3s var(--ease); }
 .services > button[aria-expanded="true"]::after { transform: translateY(.2rem) rotate(225deg); }
 .menu { display: none; }
 .menu[data-open="true"] { display: grid; }
 .menu p { font-family: var(--mono); font-size: var(--text-xs); letter-spacing: .06em; color: var(--faint); }
 .menu li a { display: flex; align-items: center; min-height: 2.75rem; font-weight: 500; text-decoration: none; }
-.menu a:hover, .menu a[aria-current] { text-decoration: underline; text-decoration-color: var(--silver); text-decoration-thickness: 1px; text-underline-offset: .35em; }
+.menu a:hover, .menu a[aria-current] { text-decoration: underline; text-decoration-color: var(--ink); text-decoration-thickness: 1px; text-underline-offset: .35em; }
 .all { display: flex; align-items: center; min-height: 2.75rem; font-weight: 600; text-decoration: none; }
 .toggle { display: none; position: relative; width: 2.75rem; height: 2.75rem; border: 0; background: none; margin-right: -.6rem; }
 .toggle span { position: absolute; left: .6rem; right: .6rem; top: 50%; height: 2px; background: var(--ink); transition: transform .35s var(--ease); }
@@ -24,13 +24,13 @@
 
 @media (min-width: 1001px) {
   .services { position: relative; }
-  .menu { position: absolute; top: calc(100% + .9rem); left: -1.5rem; grid-template-columns: repeat(2, 16rem); gap: .5rem 1.5rem; padding: 1.4rem 1.5rem .75rem; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: 0 24px 60px rgb(0 0 0 / .6); }
+  .menu { position: absolute; top: calc(100% + .9rem); left: -1.5rem; grid-template-columns: repeat(2, 16rem); gap: .5rem 1.5rem; padding: 1.4rem 1.5rem .75rem; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: 0 24px 60px rgb(5 13 29 / .16); }
   .all { grid-column: 1 / -1; border-top: 1px solid var(--line); padding-top: .4rem; }
 }
 @media (max-width: 1000px) {
   .inner { gap: .75rem; }
   .toggle { display: block; }
-  .nav { position: fixed; inset: var(--header) 0 0; flex-direction: column; align-items: stretch; gap: 0; padding: .5rem var(--gutter) 3rem; background: var(--black); overflow-y: auto; visibility: hidden; opacity: 0; transition: opacity .25s, visibility 0s .25s; }
+  .nav { position: fixed; inset: var(--header) 0 0; flex-direction: column; align-items: stretch; gap: 0; padding: .5rem var(--gutter) 3rem; background: var(--bg); overflow-y: auto; visibility: hidden; opacity: 0; transition: opacity .25s, visibility 0s .25s; }
   .nav[data-open="true"] { visibility: visible; opacity: 1; transition: opacity .25s; }
   .nav > a, .services > button { width: 100%; min-height: 3.75rem; font-size: 1.5rem; color: var(--ink); }
   .nav > a, .services { border-bottom: 1px solid var(--line); }

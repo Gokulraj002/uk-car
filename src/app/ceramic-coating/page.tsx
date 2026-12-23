@@ -5,6 +5,7 @@ import { CtaBand } from "@/components/ui/CtaBand";
 import { FaqList } from "@/components/ui/FaqList";
 import { PageHead } from "@/components/ui/PageHead";
 import { pageById, type Faq } from "@/content/pages";
+import { compare } from "@/content/ceramic";
 import { extras } from "@/content/services";
 import { pageMetadata } from "@/lib/metadata";
 import { range } from "@/lib/quote";
@@ -15,18 +16,8 @@ export const metadata = pageMetadata({
   title: "Mobile Ceramic Coating Hertfordshire & Essex",
   description:
     "Compare 3-year and 7-year 10H ceramic coatings for paint, wheels and glass, applied at your home or workplace in Herts and Essex. From £400.",
-  image: "/images/mono/water-beading.webp",
+  image: "/images/photo/water-beading.webp",
 });
-
-const compare = [
-  ["Paint coating", "3-year ceramic", "7-year, 10H ceramic"],
-  ["Machine polish first", "Single stage", "Single stage"],
-  ["Wheels coated", "Optional extra", "Included"],
-  ["Exterior glass coated", "Optional extra", "Included"],
-  ["Engine bay cleaned", "Optional extra", "Included"],
-  ["Leather, fabric and Alcantara protection", "Optional extra", "Included"],
-  ["Guide price", "From £400", "From £592"],
-];
 
 const faqs: Faq[] = [
   { q: "What do both ceramic packages include?", a: "Both combine single-stage machine polishing with a ceramic coating and a full interior and exterior detail. The Signature uses a 3-year coating. The Ultimate uses a 7-year, 10H system." },
@@ -38,7 +29,7 @@ const faqs: Faq[] = [
 export default function CeramicCoating() {
   return (
     <>
-      <PageHead image="/images/mono/page-ceramic-coating.webp" alt="Water droplets beading on coated silver paint" trail={[{ href: "/ceramic-coating", label: "Ceramic coating" }]} title="Ceramic coating">
+      <PageHead image="/images/photo/page-ceramic-coating.webp" alt="Water droplets beading on coated silver paint" trail={[{ href: "/ceramic-coating", label: "Ceramic coating" }]} title="Ceramic coating">
         <p>Durable protection that is easier to maintain. Choose a 3-year coating or a 7-year, 10H system, both combined with single-stage machine polishing.</p>
         <div className="actions" style={{ marginTop: "1.75rem" }}>
           <Link href="/quote" className="btn">Get a quote</Link>

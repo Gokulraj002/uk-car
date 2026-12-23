@@ -16,7 +16,7 @@ export const metadata = pageMetadata({
 export default function Prices() {
   return (
     <>
-      <PageHead image="/images/mono/page-prices.webp" alt="A hatchback, saloon and SUV side by side" compact trail={[{ href: "/prices", label: "Prices" }]} title="Car detailing prices">
+      <PageHead image="/images/photo/page-prices.webp" alt="A hatchback, saloon and SUV side by side" compact trail={[{ href: "/prices", label: "Prices" }]} title="Car detailing prices">
         <p>Choose your vehicle size, add a package and any extras, and your quote totals up as you go.</p>
       </PageHead>
       <section className="section" aria-label="Package prices">

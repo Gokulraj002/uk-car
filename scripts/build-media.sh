@@ -17,7 +17,7 @@ hero() { # out quality cropA cropB cropC cropD
     [d]trim=10.04:15,setpts=PTS-STARTPTS,$6,settb=1/24,fps=24[d1];
     [a1][b1]xfade=duration=0.4:offset=3.3[x1];
     [x1][c1]xfade=duration=0.4:offset=6.75[x2];
-    [x2][d1]xfade=duration=0.4:offset=8.55,fps=12,hue=s=0,eq=contrast=1.06" "$TMP/$1/%03d.png"
+    [x2][d1]xfade=duration=0.4:offset=8.55,fps=12" "$TMP/$1/%03d.png"
   pack "$1" "$2"
 }
 pack() {
@@ -27,8 +27,8 @@ pack() {
 }
 W="scale=1280:720"
 p() { echo "crop=540:720:$1:0"; }        # portrait crop for phones, x offset per shot
-hero mono 68 $W $W $W $W
-hero mono-sm 62 "$(p 470)" "$(p 600)" "$(p 400)" "$(p 370)"
+hero hero 66 $W $W $W $W
+hero hero-sm 60 "$(p 470)" "$(p 600)" "$(p 400)" "$(p 370)"
 still() { ffmpeg -v error -y -ss "$2" -i "$1" -frames:v 1 -vf "$3" "$TMP/s.png"; cwebp -quiet -q 80 "$TMP/s.png" -o "source-assets/photos/$4.webp"; }
 still "$HERO" 0.6  "scale=1280:720" headlight
 still "$HERO" 14.6 "scale=1280:720" studio-front
@@ -45,5 +45,5 @@ still "$CARE" 6.7  "scale=1280:716" side-glass
 still "$CARE" 9.3  "scale=1280:716" foam-side
 still "$CARE" 14.2 "scale=1280:716" gloss-panel
 
-# Grade every photo into the dark black-and-silver set
+# Copy the colour photos and make the navy ones
 python3 scripts/grade-photos.py

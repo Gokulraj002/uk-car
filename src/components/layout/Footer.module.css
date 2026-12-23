@@ -1,4 +1,4 @@
-.footer { border-top: 1px solid var(--line); background: var(--surface); color: var(--ink); padding-block: clamp(3rem, 5vw, 4.5rem) 6rem; }
+.footer { background: var(--navy); padding-block: clamp(3rem, 5vw, 4.5rem) 6rem; }
 .top { display: grid; grid-template-columns: 4fr 3fr 3fr 3fr; gap: 2.5rem clamp(1.5rem, 3vw, 3rem); }
 .logo { width: 13rem; margin-bottom: 1.5rem; }
 .brand p { max-width: 20rem; color: var(--muted); margin-bottom: .5rem; }

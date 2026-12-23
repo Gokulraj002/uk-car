@@ -15,7 +15,7 @@ export const metadata = pageMetadata({
 export default function About() {
   return (
     <>
-      <PageHead image="/images/mono/page-about.webp" alt="A detailer brushing a chrome grille" trail={[{ href: "/about", label: "About" }]} title="Precision in every detail">
+      <PageHead image="/images/photo/page-about.webp" alt="A detailer brushing a chrome grille" trail={[{ href: "/about", label: "About" }]} title="Precision in every detail">
         <p>
           Detail Circuit is a professional vehicle detailing and automotive protection company specialising in premium
           car care, paint enhancement, ceramic coatings and vehicle restoration.
@@ -23,7 +23,7 @@ export default function About() {
       </PageHead>
       <section className="section" aria-label="Our approach">
         <div className={styles.feature}>
-          <div className={`wipe ${styles.picture}`} data-reveal><Image src="/images/mono/detail-old-paint.webp" alt="Finishing silver paint with a microfibre cloth" fill sizes="(max-width: 1000px) 100vw, 640px" /></div>
+          <div className={`wipe ${styles.picture}`} data-reveal><Image src="/images/photo/detail-old-paint.webp" alt="Finishing silver paint with a microfibre cloth" fill sizes="(max-width: 1000px) 100vw, 640px" /></div>
           <div>
             <h2>Our <em>aim.</em></h2>
             <p>

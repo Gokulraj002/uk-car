@@ -4,10 +4,10 @@ import { pageById, serviceHref } from "@/content/pages";
 import styles from "./Home.module.css";
 
 const panels = [
-  { title: "Enhance", image: "/images/mono/detail-enhancement.webp", ids: ["enhancement", "tinting"] },
-  { title: "Protect", image: "/images/mono/water-beading.webp", ids: ["signature", "ultimate", "ppf-front", "ppf-interior"] },
-  { title: "Maintain", image: "/images/mono/foam-side.webp", ids: ["mini-valet", "deep-clean", "coating-maintenance"] },
-  { title: "Restore", image: "/images/mono/headlight.webp", ids: ["headlights", "old-paint", "classic"] },
+  { title: "Enhance", image: "/images/navy/detail-enhancement.webp", ids: ["enhancement", "tinting"] },
+  { title: "Protect", image: "/images/navy/water-beading.webp", ids: ["signature", "ultimate", "ppf-front", "ppf-interior"] },
+  { title: "Maintain", image: "/images/navy/foam-side.webp", ids: ["mini-valet", "deep-clean", "coating-maintenance"] },
+  { title: "Restore", image: "/images/navy/headlight.webp", ids: ["headlights", "old-paint", "classic"] },
 ];
 
 /** Four tall picture panels. The one you point at, or tab into, opens up. */
@@ -20,7 +20,7 @@ export function ServicePanels() {
       </div>
       <div className={styles.panels}>
         {panels.map((p) => (
-          <article key={p.title} className={styles.panel}>
+          <article key={p.title} className={`dark ${styles.panel}`}>
             <Image src={p.image} alt="" fill sizes="(max-width: 1000px) 100vw, 45vw" />
             <div>
               <h3>{p.title}</h3>

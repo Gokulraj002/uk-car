@@ -1,26 +1,31 @@
-"""Turns source-assets/photos into the black-and-silver set in public/images/mono.
+"""Copies source-assets/photos to public/images/photo in full colour, and makes
+the dark navy versions used behind white text in public/images/navy.
 
 Run from the project root with Python, Pillow and NumPy.
 """
 from pathlib import Path
+from shutil import copy
 
 import numpy as np
 from PIL import Image
 
-OUT = Path("public/images/mono")
+SOURCE = Path("source-assets/photos")
+PHOTO = Path("public/images/photo")
+NAVY = Path("public/images/navy")
+# Pictures that sit behind white text
+DARK = ["detail-enhancement", "water-beading", "foam-side", "headlight", "gloss-panel", "droplet", "studio-front"]
 
-for path in sorted(Path("source-assets/photos").glob("*.webp")):
-    grey = np.asarray(Image.open(path).convert("L"), dtype=float) / 255
-    # Bright studio shots come down to the same exposure as the film stills.
-    target = 0.26
-    mean = grey.mean()
-    if mean > target:
-        grey = grey ** (np.log(target) / np.log(mean) * 0.92)
-    grey = np.clip((grey - 0.5) * 1.08 + 0.49, 0, 1)
-    height, width = grey.shape
-    y, x = np.mgrid[-1:1:height * 1j, -1:1:width * 1j]
-    grey *= 1 - 0.34 * np.clip((x**2 + y**2) / 2, 0, 1)
-    # Black in the shadows, a trace of the logo's silver in the highlights
-    tint = np.array([0.965, 0.985, 1.0])
-    rgb = grey[..., None] * (1 - (1 - tint) * grey[..., None])
-    Image.fromarray((rgb * 255).astype("uint8")).save(OUT / path.name, quality=82, method=6)
+for folder in (PHOTO, NAVY):
+    folder.mkdir(parents=True, exist_ok=True)
+for path in SOURCE.glob("*.webp"):
+    copy(path, PHOTO / path.name)
+
+shadow, light = np.array([5, 13, 29]) / 255, np.array([222, 232, 241]) / 255
+for name in DARK:
+    colour = np.asarray(Image.open(SOURCE / f"{name}.webp").convert("RGB"), dtype=float) / 255
+    grey = colour @ [0.299, 0.587, 0.114]
+    # Bright studio shots come down to the exposure of the film stills
+    if grey.mean() > 0.26:
+        grey = grey ** (np.log(0.26) / np.log(grey.mean()))
+    toned = shadow + (light - shadow) * grey[..., None]
+    Image.fromarray((np.clip(toned, 0, 1) * 255).astype("uint8")).save(NAVY / f"{name}.webp", quality=84, method=6)

@@ -62,16 +62,16 @@ export function Hero() {
     });
   }, []);
 
-  useScrollFrames({ track, canvas, name: "mono", count: 162, onProgress });
+  useScrollFrames({ track, canvas, name: "hero", count: 162, onProgress });
 
   return (
-    <section id="top" data-hides-quote ref={track} className={styles.track} aria-label="Introduction">
+    <section id="top" data-hides-quote ref={track} className={`dark ${styles.track}`} aria-label="Introduction">
       <div className={styles.stage}>
         <div className={styles.screen}>
           <picture>
-            <source media="(max-width: 760px)" srcSet="/frames/mono-sm/001.webp" />
+            <source media="(max-width: 760px)" srcSet="/frames/hero-sm/001.webp" />
             <img
-              src="/frames/mono/001.webp"
+              src="/frames/hero/001.webp"
               alt="Black supercar with water beading across its freshly detailed paint"
               width={1280}
               height={720}

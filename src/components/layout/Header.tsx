@@ -62,8 +62,8 @@ export function Header() {
     <header className={styles.header}>
       <div className={styles.inner}>
         <Link href="/" className={styles.logo} aria-label="Detail Circuit, home" onClick={close}>
-          <Image src="/brand/mark.webp" alt="" width={562} height={240} className={styles.mark} loading="eager" unoptimized />
-          <Image src="/brand/wordmark.webp" alt="" width={1092} height={80} className={styles.word} loading="eager" unoptimized />
+          <Image src="/brand/mark-dark.webp" alt="" width={562} height={240} className={styles.mark} loading="eager" unoptimized />
+          <Image src="/brand/wordmark-dark.webp" alt="" width={1092} height={80} className={styles.word} loading="eager" unoptimized />
         </Link>
         <nav id="site-nav" className={styles.nav} data-open={open} aria-label="Main">
           <div ref={servicesItem} className={styles.services} onBlur={(e) => {

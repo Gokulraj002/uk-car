@@ -9,7 +9,7 @@ export const metadata = pageMetadata({
   path: "/services/packages",
   title: "Mobile detailing packages | Detail Circuit",
   description: "Compare a mini valet, deep clean, paint enhancement and ceramic detailing packages across Hertfordshire and Essex.",
-  image: "/images/mono/page-packages.webp",
+  image: "/images/photo/page-packages.webp",
 });
 
 const groups = [
@@ -20,7 +20,7 @@ const groups = [
 export default function Packages() {
   return (
     <>
-      <PageHead title="Detailing packages" image="/images/mono/page-packages.webp" alt="A silver sports car covered in snow foam"
+      <PageHead title="Detailing packages" image="/images/photo/page-packages.webp" alt="A silver sports car covered in snow foam"
         trail={[{ href: "/services", label: "Services" }, { href: "/services/packages", label: "Packages" }]}>
         <p>Choose a clean for everyday use, a polish for tired paint or a ceramic coating for longer protection.</p>
         <Link className="link" href="/prices">Compare prices by vehicle size</Link>

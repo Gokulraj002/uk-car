@@ -9,13 +9,13 @@ export const metadata = pageMetadata({
   path: "/services/specialist",
   title: "Paint protection film, window tint and restoration | Detail Circuit",
   description: "Explore specialist treatments for glass, interior trim, headlights, paintwork and classic cars. Each job is assessed individually.",
-  image: "/images/mono/page-specialist.webp",
+  image: "/images/photo/page-specialist.webp",
 });
 
 export default function Specialist() {
   return (
     <>
-      <PageHead title="Specialist services" image="/images/mono/page-specialist.webp" alt="A detailer fitting transparent paint protection film"
+      <PageHead title="Specialist services" image="/images/photo/page-specialist.webp" alt="A detailer fitting transparent paint protection film"
         trail={[{ href: "/services", label: "Services" }, { href: "/services/specialist", label: "Specialist services" }]}>
         <p>Protect vulnerable surfaces or restore a worn finish. We quote each job individually based on the condition of your car and the materials needed.</p>
         <Link className="link" href="#restoration">Explore restoration</Link>

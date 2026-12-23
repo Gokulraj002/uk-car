@@ -11,7 +11,7 @@ import { CtaBand } from "@/components/ui/CtaBand";
 import { FaqList } from "@/components/ui/FaqList";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { bookingSteps, pageById, pageBySlug, priceLabel, serviceHref, servicePages } from "@/content/pages";
-import { services } from "@/content/services";
+import { services, specialist } from "@/content/services";
 import { pageMetadata } from "@/lib/metadata";
 import { serviceSchema } from "@/lib/schema";
 
@@ -49,23 +49,43 @@ export default async function ServiceLanding({ params }: Props) {
         </div>
       </section>
 
+      <section className="section raised" aria-labelledby="about-title">
+        <div className="split">
+          <div>
+            <p className="eyebrow">The service</p>
+            <h2 id="about-title">About {page.label === "Interior PPF" ? page.label : page.label.toLowerCase()}</h2>
+          </div>
+          <div>
+            <div className={styles.about}>
+              <p>{service?.description ?? specialist.find((s) => s.id === page.id)?.text}</p>
+              <p>{page.more}</p>
+            </div>
+            <dl className={styles.facts}>
+              <div><dt>Suited to</dt><dd>{page.suits}</dd></div>
+              <div><dt>Guide price</dt><dd>{priceLabel(page.id)}</dd></div>
+              <div><dt>Where</dt><dd>At your home or workplace, where suitable working conditions are available.</dd></div>
+              <div><dt>Final price</dt><dd>Agreed with you before work begins.</dd></div>
+            </dl>
+          </div>
+        </div>
+      </section>
+
       {service ? (
         <>
-          <section id="included" className="section raised" aria-labelledby="included-title">
+          <section id="included" className="section" aria-labelledby="included-title">
             <div className="section-head">
               <div>
                 <p className="eyebrow">Included</p>
                 <h2 id="included-title">Everything in this package</h2>
-                <p>{service.description}</p>
               </div>
             </div>
-            <div className="grid-2">
-              <div className={`card ${styles.list}`}><h3>Exterior</h3><ul className="ticks">{service.exterior.map((x) => <li key={x}>{x}</li>)}</ul></div>
-              <div className={`card ${styles.list}`}><h3>Interior</h3><ul className="ticks">{service.interior.map((x) => <li key={x}>{x}</li>)}</ul></div>
+            <div className={styles.lists}>
+              <div><h3>Exterior</h3><ul className="ticks">{service.exterior.map((x) => <li key={x}>{x}</li>)}</ul></div>
+              <div><h3>Interior</h3><ul className="ticks">{service.interior.map((x) => <li key={x}>{x}</li>)}</ul></div>
             </div>
           </section>
           {service.prices && (
-            <section className="section" aria-labelledby="prices-title">
+            <section className="section raised" aria-labelledby="prices-title">
               <div className="split">
                 <div>
                   <p className="eyebrow">Prices</p>
@@ -78,10 +98,10 @@ export default async function ServiceLanding({ params }: Props) {
           )}
         </>
       ) : (
-        <section id="included" className="section raised" aria-labelledby="covers-title">
+        <section id="included" className="section" aria-labelledby="covers-title">
           <div className="split">
             <h2 id="covers-title">{page.covers?.title}</h2>
-            <div className={`card ${styles.list}`}><ul className="ticks">{page.covers?.items.map((x) => <li key={x}>{x}</li>)}</ul></div>
+            <div className={styles.lists} data-single><ul className="ticks">{page.covers?.items.map((x) => <li key={x}>{x}</li>)}</ul></div>
           </div>
         </section>
       )}

@@ -13,7 +13,7 @@ export const metadata = pageMetadata({
 export default function Quote() {
   return (
     <>
-      <PageHead image="/images/mono/page-quote.webp" alt="Car key on a leather seat" compact trail={[{ href: "/quote", label: "Get a quote" }]} title="Get your quote">
+      <PageHead image="/images/photo/page-quote.webp" alt="Car key on a leather seat" compact trail={[{ href: "/quote", label: "Get a quote" }]} title="Get your quote">
         <p>Send us the details and a preferred date. We will check availability and confirm the price before anything is booked.</p>
       </PageHead>
       <Booking />

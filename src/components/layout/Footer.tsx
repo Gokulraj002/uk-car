@@ -25,7 +25,7 @@ export function Footer() {
   ];
 
   return (
-    <footer className={`section ${styles.footer}`}>
+    <footer className={`section dark ${styles.footer}`}>
       <div className={styles.top}>
         <div className={styles.brand}>
           <Image src="/brand/logo.webp" alt="Detail Circuit Automotive Detailing" width={974} height={430} className={styles.logo} unoptimized />
