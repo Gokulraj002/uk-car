@@ -13,7 +13,7 @@ export const metadata = pageMetadata({
 export default function Areas() {
   return (
     <>
-      <PageHead image="/images/page-areas.webp" alt="A silver car travelling through an English village" trail={[{ href: "/areas", label: "Areas" }]} title="Where we travel">
+      <PageHead image="/images/mono/page-areas.webp" alt="A silver car travelling through an English village" trail={[{ href: "/areas", label: "Areas" }]} title="Where we travel">
         <p>We cover Hertfordshire, Essex and surrounding areas, subject to availability.</p>
       </PageHead>
       <section className="section" aria-labelledby="where-title">

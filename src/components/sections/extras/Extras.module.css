@@ -6,14 +6,14 @@
 .group label { position: relative; display: grid; grid-template-columns: 1.375rem minmax(0, 1fr) auto; gap: 1rem; align-items: center; min-height: 3.75rem; padding: .6rem 0; cursor: pointer; line-height: 1.4; }
 .group label[data-covered="true"] { cursor: default; color: var(--faint); }
 .group input { position: absolute; opacity: 0; width: 1.375rem; height: 1.375rem; margin: 0; }
-.box { width: 1.375rem; height: 1.375rem; border: 1.5px solid var(--faint); border-radius: 4px; background: #fff; display: grid; place-items: center; transition: background-color .2s, border-color .2s; }
-.box::after { content: ""; width: 1rem; height: 1rem; background: var(--cyan); mask: var(--tick) center / contain no-repeat; -webkit-mask: var(--tick) center / contain no-repeat; transform: scale(0); transition: transform .25s var(--ease); }
+.box { width: 1.375rem; height: 1.375rem; border: 1.5px solid var(--faint); background: none; display: grid; place-items: center; transition: background-color .2s, border-color .2s; }
+.box::after { content: ""; width: 1rem; height: 1rem; background: var(--black); mask: var(--tick) center / contain no-repeat; -webkit-mask: var(--tick) center / contain no-repeat; transform: scale(0); transition: transform .25s var(--ease); }
 .group label:hover .box { border-color: var(--ink); }
-.group input:checked + .box { background: var(--navy); border-color: var(--navy); }
+.group input:checked + .box { background: var(--silver); border-color: var(--silver); }
 .group input:checked + .box::after { transform: none; }
 .group input:disabled + .box { opacity: .5; }
 .group input:focus-visible + .box { outline: 2px solid var(--focus); outline-offset: 3px; }
-.price { font-family: var(--display); font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.price { font-family: var(--display); font-size: 1.1875rem; font-weight: 500; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .groups :global(.note) { grid-column: 1 / -1; margin-top: 0; }
 @media (max-width: 900px) { .groups { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 480px) {

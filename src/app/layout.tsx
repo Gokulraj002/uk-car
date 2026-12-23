@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Manrope, Instrument_Serif } from "next/font/google";
+import { Barlow, Barlow_Condensed } from "next/font/google";
 import type { ReactNode } from "react";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
@@ -9,8 +9,8 @@ import { Reveal } from "@/components/ui/Reveal";
 import { site } from "@/config/site";
 import "./globals.css";
 
-const body = Manrope({ subsets: ["latin"], variable: "--font-body", display: "swap" });
-const accent = Instrument_Serif({ subsets: ["latin"], weight: "400", style: "italic", variable: "--font-accent", display: "swap" });
+const body = Barlow({ subsets: ["latin"], weight: ["400", "500", "600"], variable: "--font-body", display: "swap" });
+const display = Barlow_Condensed({ subsets: ["latin"], weight: ["500", "600"], variable: "--font-display", display: "swap" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -20,11 +20,11 @@ export const metadata: Metadata = {
   robots: { index: true, follow: true, "max-image-preview": "large" },
 };
 
-export const viewport: Viewport = { themeColor: "#ffffff", colorScheme: "light" };
+export const viewport: Viewport = { themeColor: "#0a0a0b", colorScheme: "dark" };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en-GB" className={`${body.variable} ${accent.variable}`} data-scroll-behavior="smooth">
+    <html lang="en-GB" className={`${body.variable} ${display.variable}`} data-scroll-behavior="smooth">
       <body>
         <QuoteProvider>
           <a href="#main" className="skip">Skip to content</a>

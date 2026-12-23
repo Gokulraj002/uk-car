@@ -15,7 +15,7 @@ export const metadata = pageMetadata({
   title: "Mobile Ceramic Coating Hertfordshire & Essex",
   description:
     "Compare 3-year and 7-year 10H ceramic coatings for paint, wheels and glass, applied at your home or workplace in Herts and Essex. From £400.",
-  image: "/images/water-beading.webp",
+  image: "/images/mono/water-beading.webp",
 });
 
 const compare = [
@@ -38,7 +38,7 @@ const faqs: Faq[] = [
 export default function CeramicCoating() {
   return (
     <>
-      <PageHead image="/images/page-ceramic-coating.webp" alt="Water droplets beading on coated silver paint" trail={[{ href: "/ceramic-coating", label: "Ceramic coating" }]} title="Ceramic coating">
+      <PageHead image="/images/mono/page-ceramic-coating.webp" alt="Water droplets beading on coated silver paint" trail={[{ href: "/ceramic-coating", label: "Ceramic coating" }]} title="Ceramic coating">
         <p>Durable protection that is easier to maintain. Choose a 3-year coating or a 7-year, 10H system, both combined with single-stage machine polishing.</p>
         <div className="actions" style={{ marginTop: "1.75rem" }}>
           <Link href="/quote" className="btn">Get a quote</Link>
@@ -61,7 +61,7 @@ export default function CeramicCoating() {
         </p>
       </section>
 
-      <section className="section white" aria-labelledby="options-title">
+      <section className="section raised" aria-labelledby="options-title">
         <div className="section-head"><div><h2 id="options-title">Ceramic packages and maintenance</h2></div></div>
         <div className="grid-3">{["signature", "ultimate", "coating-maintenance"].map((id) => <ServiceCard key={id} page={pageById(id)} />)}</div>
       </section>

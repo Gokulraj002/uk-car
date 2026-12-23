@@ -24,8 +24,8 @@ export function SizePicker({ name, legend }: { name: string; legend: string }) {
             <span>
               <svg viewBox="0 0 64 30" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round" aria-hidden="true">
                 <path d={profiles[s.id] + " Z"} />
-                <circle cx="18" cy="22" r="4" fill="white" />
-                <circle cx="46" cy="22" r="4" fill="white" />
+                <circle cx="18" cy="22" r="4" fill="var(--surface)" />
+                <circle cx="46" cy="22" r="4" fill="var(--surface)" />
               </svg>
               {s.label}
             </span>

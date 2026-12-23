@@ -23,7 +23,7 @@ export function PageHead({ trail, title, image, alt, compact, children }: Props)
           <h1>{words.join(" ")} <em>{last}.</em></h1>
           <div className="lead">{children}</div>
         </div>
-        <div className={styles.cover}>
+        <div className={`wipe ${styles.cover}`}>
           <Image src={image} alt={alt} fill preload sizes="(max-width: 800px) 94vw, (max-width: 1360px) 46vw, 600px" />
         </div>
       </div>

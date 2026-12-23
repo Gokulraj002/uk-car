@@ -1,21 +1,22 @@
 # Detail Circuit website: design and SEO plan
 
-Direction: the clean, light style of sazup.com (white pages, Space Grotesk and IBM Plex), with Detail Circuit's own logo colours, film, wording and layouts.
+Direction: a premium look close in structure to topazdetailing.com (dark picture panels, slash headings, an About / Questions / Booking row), in black and silver with Detail Circuit's own logo, film, wording and layouts.
 
 ## Design system (`src/app/globals.css`)
 | Token | Value | Use |
 |---|---|---|
-| Cyan `#00F2E2` | logo "C" | buttons, progress lines, link underlines, label marks |
-| Navy `#050D1D` | logo background | headings, text, prices, footer, ticks |
-| White | logo "D" and name | page and card surfaces, text on navy |
-| Silver `#CED8E2` | logo tagline | borders, text on navy |
+| Black `#0A0A0B`, charcoal `#131416`, `#1B1D20` | surfaces | page, raised sections, menus |
+| Silver `#CED8E2`, white | from the logo | buttons, selected states, headings, text |
+| Cyan `#00F2E2` | logo "C" | slash marks, current menu item, film progress. Nothing larger |
 
-- Quieter text, lines and backgrounds are tints of navy, silver and cyan. No other hue is used, apart from red for form errors.
-- Cyan is never used for text on white, because it cannot be read there. Buttons are cyan with navy text.
-- **Type:** Space Grotesk 600 for headings and prices, IBM Plex Sans for text, IBM Plex Mono for small labels.
-- **Scale:** h1 38 to 68px, h2 30 to 48px, h3 20px, body 17px / 1.6.
-- **Space:** section padding 64 to 112px, 1248px content width, 6 to 10px corners.
-- The light-background logo files (`mark-dark`, `wordmark-dark`) turn the white parts to navy. The cyan is unchanged.
+- **Type:** Barlow Condensed in capitals for headings, buttons and menus. Barlow for text.
+- **Shape:** square corners, and the logo's 25 degree slant in the shutters, picture wipes, light sweep and progress marks.
+- **Pictures:** `npm run media` rebuilds the film frames. `python3 scripts/grade-photos.py` turns `source-assets/photos` into the black-and-silver set in `public/images/mono`.
+
+## Home page
+Scroll film with headlines (opens through slanted shutters) → four service panels → About, Questions, Request a booking → ceramic coating → how to book → service area.
+
+The short booking form is step one. Its answers carry to `/quote` in memory and are never stored.
 
 ## Content rule
 The site states only what is in the business content PDF. Do not add claims, promises, towns or technical advice the business has not supplied.
@@ -35,7 +36,7 @@ The site states only what is in the business content PDF. Do not add claims, pro
 The quote (service, size, extras) follows the visitor between pages and lasts until the tab closes.
 
 ## Scroll film
-`npm run media` turns the two films into WebP frames, dissolving the hard cuts. Desktop gets 1280px frames, phones get their own portrait crop. Frames decode off the main thread in a small window around the scroll position. Visitors who prefer reduced motion get stills and plain text.
+`npm run media` turns the main film into black-and-white WebP frames, dissolving the hard cuts. Desktop gets 1280px frames, phones get their own portrait crop. Frames decode off the main thread in a small window around the scroll position. Visitors who prefer reduced motion get stills and plain text.
 
 ## On-page SEO (UK)
 - Unique title (under 60 characters), description (under 155), canonical and share card on every page, one h1 each.

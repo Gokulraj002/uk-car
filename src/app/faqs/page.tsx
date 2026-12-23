@@ -14,8 +14,8 @@ export const metadata = pageMetadata({
 export default function Faqs() {
   return (
     <>
-      <PageHead image="/images/page-faqs.webp" alt="Microfibre towels and brushes prepared for detailing" trail={[{ href: "/faqs", label: "FAQs" }]} title="Your questions">
-        <p>Find out how we price your car, what to expect on the day and how to care for the finish.</p>
+      <PageHead image="/images/mono/page-faqs.webp" alt="Microfibre towels and brushes prepared for detailing" trail={[{ href: "/faqs", label: "FAQs" }]} title="Your questions">
+        <p>How we price your car, how booking works and how to look after the finish.</p>
       </PageHead>
       <section className="section" aria-label="Questions and answers">
         <div className="split">

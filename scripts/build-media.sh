@@ -17,18 +17,7 @@ hero() { # out quality cropA cropB cropC cropD
     [d]trim=10.04:15,setpts=PTS-STARTPTS,$6,settb=1/24,fps=24[d1];
     [a1][b1]xfade=duration=0.4:offset=3.3[x1];
     [x1][c1]xfade=duration=0.4:offset=6.75[x2];
-    [x2][d1]xfade=duration=0.4:offset=8.55,fps=12" "$TMP/$1/%03d.png"
-  pack "$1" "$2"
-}
-care() { # out quality cropA cropB cropC — reordered: foam, coating, beading
-  mkdir -p "$TMP/$1"
-  ffmpeg -v error -i "$CARE" -filter_complex "
-    [0:v]split=3[a][b][c];
-    [a]trim=5.96:10.42,setpts=PTS-STARTPTS,$3,settb=1/24,fps=24[a1];
-    [b]trim=10.5:14.95,setpts=PTS-STARTPTS,$4,settb=1/24,fps=24[b1];
-    [c]trim=2.67:5.87,setpts=PTS-STARTPTS,$5,settb=1/24,fps=24[c1];
-    [a1][b1]xfade=duration=0.4:offset=4[x1];
-    [x1][c1]xfade=duration=0.4:offset=8,fps=10" "$TMP/$1/%03d.png"
+    [x2][d1]xfade=duration=0.4:offset=8.55,fps=12,hue=s=0,eq=contrast=1.06" "$TMP/$1/%03d.png"
   pack "$1" "$2"
 }
 pack() {
@@ -38,14 +27,9 @@ pack() {
 }
 W="scale=1280:720"
 p() { echo "crop=540:720:$1:0"; }        # portrait crop for phones, x offset per shot
-hero hero 66 $W $W $W $W
-hero hero-sm 60 "$(p 470)" "$(p 600)" "$(p 400)" "$(p 370)"
-C="crop=1146:716,scale=1100:-2"
-care care 64 $C $C $C
-q() { echo "crop=800:600:$1:60,scale=640:480"; }
-care care-sm 58 "$(q 260)" "$(q 140)" "$(q 240)"
-
-still() { ffmpeg -v error -y -ss "$2" -i "$1" -frames:v 1 -vf "$3" "$TMP/s.png"; cwebp -quiet -q 80 "$TMP/s.png" -o "public/images/$4.webp"; }
+hero mono 68 $W $W $W $W
+hero mono-sm 62 "$(p 470)" "$(p 600)" "$(p 400)" "$(p 370)"
+still() { ffmpeg -v error -y -ss "$2" -i "$1" -frames:v 1 -vf "$3" "$TMP/s.png"; cwebp -quiet -q 80 "$TMP/s.png" -o "source-assets/photos/$4.webp"; }
 still "$HERO" 0.6  "scale=1280:720" headlight
 still "$HERO" 14.6 "scale=1280:720" studio-front
 still "$CARE" 13.5 "scale=1280:716" coating-application
@@ -60,3 +44,6 @@ still "$HERO" 12.2 "scale=1280:720" three-quarter
 still "$CARE" 6.7  "scale=1280:716" side-glass
 still "$CARE" 9.3  "scale=1280:716" foam-side
 still "$CARE" 14.2 "scale=1280:716" gloss-panel
+
+# Grade every photo into the dark black-and-silver set
+python3 scripts/grade-photos.py

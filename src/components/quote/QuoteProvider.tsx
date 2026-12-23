@@ -4,7 +4,12 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useState, t
 import { serviceName } from "@/lib/quote";
 import { extras as allExtras, sizes, type SizeId } from "@/content/services";
 
+/** Contact details typed on the home page. Kept in memory only, never stored. */
+export type Draft = { name?: string; phone?: string; email?: string };
+
 type QuoteState = {
+  draft: Draft;
+  setDraft: (draft: Draft) => void;
   service: string;
   size: SizeId;
   extras: string[];
@@ -23,6 +28,7 @@ export function QuoteProvider({ children }: { children: ReactNode }) {
   const [size, setSize] = useState<SizeId>("small");
   const [extras, setExtras] = useState<string[]>([]);
 
+  const [draft, setDraft] = useState<Draft>({});
   const [restored, setRestored] = useState(false);
 
   // Read after mount, so the first render matches the prerendered page.
@@ -57,8 +63,8 @@ export function QuoteProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const value = useMemo(
-    () => ({ service, size, extras, setService, setSize, toggleExtra }),
-    [service, size, extras, toggleExtra],
+    () => ({ draft, setDraft, service, size, extras, setService, setSize, toggleExtra }),
+    [draft, service, size, extras, toggleExtra],
   );
   return <QuoteContext value={value}>{children}</QuoteContext>;
 }

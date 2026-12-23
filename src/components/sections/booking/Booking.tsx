@@ -20,7 +20,7 @@ const fields = [
 ] as const;
 
 export function Booking() {
-  const { service, setService, size, extras, toggleExtra } = useQuote();
+  const { service, setService, size, extras, toggleExtra, draft } = useQuote();
   const [status, setStatus] = useState<Status>("idle");
   const [errors, setErrors] = useState<EnquiryErrors>({});
   const [sent, setSent] = useState<Enquiry | null>(null);
@@ -101,7 +101,7 @@ export function Booking() {
             {fields.map((f) => (
               <div key={f.name} className={f.name === "address" ? styles.wide : undefined}>
                 <label htmlFor={f.name}>{f.label}</label>
-                <input id={f.name} name={f.name} type={f.type} autoComplete={f.autoComplete} required onChange={() => clear(f.name)} {...describe(f.name)} />
+                <input id={f.name} name={f.name} type={f.type} autoComplete={f.autoComplete} defaultValue={draft[f.name as keyof typeof draft]} required onChange={() => clear(f.name)} {...describe(f.name)} />
                 {error(f.name)}
               </div>
             ))}

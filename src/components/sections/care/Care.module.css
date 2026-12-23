@@ -1,7 +1,7 @@
 .steps { margin-top: 2rem; }
 .steps li { border-block-end: 1px solid var(--line-strong); }
 .steps button { display: flex; gap: 1rem; text-align: left; width: 100%; padding: 1.25rem 0; border: none; background: none; align-items: center; }
-.steps span { background: white; border-radius: 50%; flex: 0 0 2.5rem; line-height: 2.5rem; text-align: center; font: 500 .9rem/2.5rem var(--mono); }
-.steps button:hover span, .steps button[aria-expanded="true"] span { background: var(--cyan); }
+.steps span { border: 1px solid var(--line-strong); flex: 0 0 2.5rem; line-height: 2.5rem; text-align: center; font: 500 .9rem/2.5rem var(--mono); }
+.steps button:hover span, .steps button[aria-expanded="true"] span { background: var(--silver); color: var(--black); }
 .steps p { margin: 0 0 1.5rem 3.5rem; color: var(--muted); }
 .photo { width: 100%; border-radius: var(--radius); align-self: center; }

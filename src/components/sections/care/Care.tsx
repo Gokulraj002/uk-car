@@ -43,7 +43,7 @@ export function Care() {
             ))}
           </ol>
         </div>
-        <img className={styles.photo} src={`/images/detail-${steps[active].photo}.webp`} width={615} height={405} alt="" />
+        <img className={styles.photo} src={`/images/mono/detail-${steps[active].photo}.webp`} width={615} height={405} alt="" />
       </div>
     </section>
   );

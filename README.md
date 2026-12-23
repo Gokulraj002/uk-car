@@ -24,6 +24,6 @@ src/content      all page content
 src/hooks        scroll film playback
 src/lib          quote maths, validation, structured data
 public/frames    scroll film frames (built by scripts/build-media.sh)
-source-assets    original films, logos and brief
+source-assets    original films, photos, logos and brief
 docs/PLAN.md     design system and SEO plan
 ```

@@ -4,13 +4,12 @@
 .options label { position: relative; cursor: pointer; grid-column: span 2; }
 .options label:nth-child(n + 4) { grid-column: span 3; }
 .options input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
-.options span { display: grid; place-items: center; min-height: 3rem; padding: 0 .5rem; border: 1px solid var(--line-strong); border-radius: var(--radius-sm); background: var(--surface); font-weight: 500; font-size: var(--text-sm); transition: background-color .2s, color .2s, border-color .2s; }
+.options span { display: grid; place-items: center; min-height: 3rem; padding: 0 .5rem; border: 1px solid var(--line-strong); border-radius: var(--radius-sm); background: none; font-weight: 500; font-size: var(--text-sm); transition: background-color .2s, color .2s, border-color .2s; }
 .options label:hover span { border-color: var(--ink); }
-.options input:checked + span { background: var(--cyan-soft); border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); font-weight: 600; }
 .options input:focus-visible + span { outline: 2px solid var(--focus); outline-offset: 3px; }
 .examples { margin-top: .75rem; color: var(--faint); font-size: var(--text-sm); line-height: 1.5; min-height: 3em; }
 .picker { container-type: inline-size; }
-.options input:checked + span { background: var(--cyan-soft); border-color: #00847b; box-shadow: inset 0 -3px var(--cyan); }
+.options input:checked + span { background: var(--silver); border-color: var(--silver); color: var(--black); font-weight: 600; }
 .options span { padding: .75rem .2rem; text-align: center; gap: .25rem; }
 .options svg { width: 3.5rem; }
 @container (min-width: 560px) {

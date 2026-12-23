@@ -51,7 +51,7 @@ export default async function ServiceLanding({ params }: Props) {
 
       {service ? (
         <>
-          <section id="included" className="section white" aria-labelledby="included-title">
+          <section id="included" className="section raised" aria-labelledby="included-title">
             <div className="section-head">
               <div>
                 <p className="eyebrow">Included</p>
@@ -78,7 +78,7 @@ export default async function ServiceLanding({ params }: Props) {
           )}
         </>
       ) : (
-        <section id="included" className="section white" aria-labelledby="covers-title">
+        <section id="included" className="section raised" aria-labelledby="covers-title">
           <div className="split">
             <h2 id="covers-title">{page.covers?.title}</h2>
             <div className={`card ${styles.list}`}><ul className="ticks">{page.covers?.items.map((x) => <li key={x}>{x}</li>)}</ul></div>
@@ -100,7 +100,7 @@ export default async function ServiceLanding({ params }: Props) {
         </div>
       </section>
 
-      <section className="section white" aria-labelledby="faqs-title">
+      <section className="section raised" aria-labelledby="faqs-title">
         <div className="split">
           <div>
             <p className="eyebrow">Questions</p>
