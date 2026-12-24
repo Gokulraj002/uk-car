@@ -1,23 +1,10 @@
+// The build writes a complete site to out/: HTML, the PHP form handler and the admin panel.
+// Headers, HTTPS and the 404 page are set in public/.htaccess, because no Node server runs on the host.
 const config = {
-  poweredByHeader: false,
+  output: "export",
+  trailingSlash: true,
+  images: { unoptimized: true },
   turbopack: { root: import.meta.dirname },
-  async headers() {
-    return [
-      {
-        // Scroll frames: change the folder name if the film ever changes.
-        source: "/frames/:path*",
-        headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }],
-      },
-      {
-        source: "/:path*",
-        headers: [
-          { key: "X-Content-Type-Options", value: "nosniff" },
-          { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
-          { key: "X-Frame-Options", value: "SAMEORIGIN" },
-        ],
-      },
-    ];
-  },
 };
 
 export default config;

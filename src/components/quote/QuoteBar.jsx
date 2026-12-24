@@ -3,14 +3,17 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
+import { useLive } from "@/lib/live";
 import { formatQuote, getQuote, serviceName, sizeLabel } from "@/lib/quote";
 import { useQuote } from "./QuoteProvider";
 import styles from "./QuoteBar.module.css";
 
 /** Running total, shown once a package is picked and hidden on the quote page and near the footer. */
 export function QuoteBar() {
-  const { service, size, extras } = useQuote();
-  const path = usePathname();
+  const { service, size, extras: picked } = useQuote();
+  const live = useLive();
+  const path = usePathname().replace(/(.)\/$/, "$1");
+  const extras = picked.filter((id) => live.extras.some((e) => e.id === id && !e.hidden));
   const [covered, setCovered] = useState(false);
 
   // Steps aside where the page already shows the price, and for the footer.
@@ -26,7 +29,7 @@ export function QuoteBar() {
   }, [path]);
 
   const visible = (service !== "" || extras.length > 0) && !covered && path !== "/quote";
-  const quote = getQuote(service, size, extras);
+  const quote = getQuote(live, service, size, extras);
 
   return (
     <div className={`dark ${styles.bar}`} data-visible={visible} inert={!visible}>

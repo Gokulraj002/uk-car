@@ -25,7 +25,7 @@ export const servicePages = [
     tag: "3-year coating",
     h1: "Signature detail with 3-year ceramic coating",
     title: "3-Year Ceramic Coating & Full Detail, Herts & Essex",
-    description: "Full interior and exterior detail, single-stage machine polish and a 3-year ceramic coating. From £400 across Hertfordshire and Essex.",
+    description: "Full interior and exterior detail, single-stage machine polish and a 3-year ceramic coating. From {signature} across Hertfordshire and Essex.",
     intro: "A comprehensive interior and exterior detail, combining single-stage machine polishing with a 3-year ceramic coating.",
     suits: "Cars that need more gloss and lasting protection.",
     more: "The work covers the whole car, from wheels, arches and brake calipers to the dashboard, seats and glass. Tar, insect residue and other contaminants are removed, with clay bar treatment where required, before the coating is prepared and applied.",
@@ -36,7 +36,7 @@ export const servicePages = [
     faqs: [
       { q: "Can I upgrade to the 7-year coating?", a: "Yes. A 7-year coating upgrade is available. Choose it as an extra and we will confirm the price." },
       { q: "What does the polishing do?", a: "Single-stage machine polishing enhances gloss and reduces the appearance of light swirl marks." },
-      { q: "How much is it for my car?", a: "Guide prices are £400 for a small car, £416 for medium, £432 for large and £448 for extra large. Vans are priced on application." },
+      { q: "How much is it for my car?", a: "{signature.all}" },
     ],
     related: ["ultimate", "enhancement", "coating-maintenance"],
   },
@@ -48,7 +48,7 @@ export const servicePages = [
     tag: "7-year coating",
     h1: "Ultimate detail with 7-year 10H ceramic coating",
     title: "7-Year 10H Ceramic Coating, Herts & Essex",
-    description: "7-year 10H ceramic coating on paint, ceramic for wheels and glass, single-stage polishing and interior protection. From £592 in Herts and Essex.",
+    description: "7-year 10H ceramic coating on paint, ceramic for wheels and glass, single-stage polishing and interior protection. From {ultimate} in Herts and Essex.",
     intro: "A premium package for an exceptional finish and extended protection, with a 7-year, 10H ceramic coating and added protection for wheels, glass and selected interior surfaces.",
     suits: "Owners who want an exceptional finish and extended protection.",
     more: "Inside, leather, fabric and Alcantara are cleaned and protected, with stain resistance and UV protection. Engine bay cleaning and dressing, odour treatment and exhaust tip polishing are part of the package too.",
@@ -59,7 +59,7 @@ export const servicePages = [
     faqs: [
       { q: "What does the Ultimate add over the Signature?", a: "A 7-year, 10H coating in place of the 3-year coating, ceramic coating for wheels and exterior glass, engine bay cleaning and dressing, odour treatment, and protection for leather, fabric and Alcantara." },
       { q: "Is machine polishing included?", a: "Yes. Single-stage machine polishing is part of the package." },
-      { q: "How much is it for my car?", a: "Guide prices are £592 for a small car, £608 for medium, £624 for large and £640 for extra large. Vans are priced on application." },
+      { q: "How much is it for my car?", a: "{ultimate.all}" },
     ],
     related: ["signature", "coating-maintenance", "ppf-front"],
   },
@@ -71,7 +71,7 @@ export const servicePages = [
     tag: "Machine polish",
     h1: "Single-stage paint enhancement",
     title: "Paint Enhancement & Machine Polishing, Herts & Essex",
-    description: "Single-stage machine polishing that improves clarity, restores gloss and reduces light swirl marks, with premium wax. From £224 in Herts and Essex.",
+    description: "Single-stage machine polishing that improves clarity, restores gloss and reduces light swirl marks, with premium wax. From {enhancement} in Herts and Essex.",
     intro: "Machine polishing designed to improve paint clarity, restore gloss and reduce the appearance of light swirl marks and minor surface imperfections.",
     suits: "Cars that need more than a standard clean, but not extensive multi-stage correction.",
     more: "Before polishing, the car has a snow foam pre-wash and a safe hand wash, and surface contaminants are removed, with clay bar treatment where required. It is finished with premium wax, or you can upgrade to a ceramic coating.",
@@ -81,8 +81,8 @@ export const servicePages = [
     extras: ["ceramic-1", "ceramic-3", "ceramic-7", "ceramic-wheel"],
     faqs: [
       { q: "Is this multi-stage paint correction?", a: "No. It is a single-stage package, ideal for vehicles that need more than a standard clean but not extensive multi-stage correction." },
-      { q: "Can I add a ceramic coating?", a: "Yes. A ceramic upgrade is available. Coatings are £80 for one year, £200 for three years and £280 for the 7-year 10H coating." },
-      { q: "How much is it for my car?", a: "Guide prices are £224 for a small car, £240 for medium, £256 for large and £272 for extra large. Vans are priced on application." },
+      { q: "Can I add a ceramic coating?", a: "Yes. A ceramic upgrade is available. Coatings are {extra:ceramic-1} for one year, {extra:ceramic-3} for three years and {extra:ceramic-7} for the 7-year 10H coating." },
+      { q: "How much is it for my car?", a: "{enhancement.all}" },
     ],
     related: ["signature", "old-paint", "deep-clean"],
   },
@@ -104,7 +104,7 @@ export const servicePages = [
     extras: ["wet-vac", "ozone", "air-con", "leather-fabric"],
     faqs: [
       { q: "Who is the deep clean for?", a: "It suits vehicles that need more attention than a standard maintenance valet." },
-      { q: "Can I add stain or odour treatment?", a: "Yes. Wet vacuum extraction for stains and odours is £32 to £40, and ozone odour treatment is £40." },
+      { q: "Can I add stain or odour treatment?", a: "Yes. Wet vacuum extraction for stains and odours is {extra:wet-vac}, and ozone odour treatment is {extra:ozone}." },
       { q: "How much does it cost?", a: "The price is on request. Send us your vehicle details and we will confirm it with you before work begins." },
     ],
     related: ["mini-valet", "enhancement", "signature"],
@@ -117,7 +117,7 @@ export const servicePages = [
     tag: "Regular care",
     h1: "Maintenance mini valet",
     title: "Mobile Mini Valet, Hertfordshire & Essex",
-    description: "A mobile mini valet inside and out: snow foam, safe hand wash, wheels, vacuum and interior surfaces. From £52 in Hertfordshire and Essex.",
+    description: "A mobile mini valet inside and out: snow foam, safe hand wash, wheels, vacuum and interior surfaces. From {mini-valet} in Hertfordshire and Essex.",
     intro: "A convenient clean that maintains your vehicle between more comprehensive detailing appointments.",
     suits: "Keeping a car clean between more comprehensive details.",
     more: "Outside, it covers wheels, tyres and arches, a snow foam pre-wash, a safe hand wash and professional drying. Inside, the car is vacuumed, and surfaces, pedals, controls and glass are cleaned.",
@@ -127,8 +127,8 @@ export const servicePages = [
     extras: ["sealant", "hard-wax", "rain-repellent", "air-con"],
     faqs: [
       { q: "Is the interior included?", a: "Yes. It covers vacuuming, dashboard and surface cleaning, pedals and controls, leather and fabric surfaces, interior glass and a fresh fragrance." },
-      { q: "My car has a ceramic coating. Is there a package for it?", a: "Yes. The Ceramic Coating Maintenance Detail is for vehicles with existing ceramic protection and starts from £44." },
-      { q: "How much is it for my car?", a: "Guide prices are £52 for a small car, £56 for medium, £60 for large and £64 for extra large. Vans are priced on application." },
+      { q: "My car has a ceramic coating. Is there a package for it?", a: "Yes. The Ceramic Coating Maintenance Detail is for vehicles with existing ceramic protection and starts from {coating-maintenance}." },
+      { q: "How much is it for my car?", a: "{mini-valet.all}" },
     ],
     related: ["deep-clean", "coating-maintenance", "enhancement"],
   },
@@ -140,7 +140,7 @@ export const servicePages = [
     tag: "For coated cars",
     h1: "Ceramic coating maintenance detail",
     title: "Ceramic Coating Maintenance, Herts & Essex",
-    description: "Maintenance for cars with ceramic protection: pH-neutral products, safe washing, interior care and a visual coating check. From £44 in Herts and Essex.",
+    description: "Maintenance for cars with ceramic protection: pH-neutral products, safe washing, interior care and a visual coating check. From {coating-maintenance} in Herts and Essex.",
     intro: "A specialist maintenance service for vehicles with existing ceramic protection, using suitable pH-neutral products and safe washing techniques.",
     suits: "Cars with existing ceramic protection.",
     more: "The wash uses a snow foam pre-wash and a ceramic-safe contact wash. We also check the condition of the coating by eye, maintain the glass, door shuts and exhaust tips, and clean the interior.",
@@ -151,7 +151,7 @@ export const servicePages = [
     faqs: [
       { q: "Why maintain a ceramic coating?", a: "Regular maintenance helps preserve coating performance, maintain gloss and keep the vehicle clean." },
       { q: "Do you check the coating?", a: "Yes. A visual check of the ceramic coating's condition is included, along with an interior protection check." },
-      { q: "How much is it for my car?", a: "Guide prices are £44 for a small car, £48 for medium, £52 for large and £56 for extra large. Vans are priced on application." },
+      { q: "How much is it for my car?", a: "{coating-maintenance.all}" },
     ],
     related: ["signature", "ultimate", "mini-valet"],
   },
@@ -296,7 +296,7 @@ export const pageBySlug = (slug) => servicePages.find((p) => p.slug === slug);
 export const serviceHref = (p) => `/services/${p.slug}`;
 
 /** "From £44", or the wording used for work that is quoted individually. */
-export function priceLabel(id) {
-  const prices = services.find((s) => s.id === id)?.prices;
-  return prices ? `From £${prices.small}` : (specialist.find((s) => s.id === id)?.price ?? "Price on request");
+export function priceLabel(id, from = services) {
+  const prices = from.find((s) => s.id === id)?.prices;
+  return prices ? `From £${Math.min(...Object.values(prices)).toLocaleString("en-GB")}` : (specialist.find((s) => s.id === id)?.price ?? "Price on request");
 }

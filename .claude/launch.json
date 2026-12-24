@@ -12,13 +12,17 @@
     },
     {
       "name": "site-3100",
-      "runtimeExecutable": "npm",
+      "runtimeExecutable": "php",
       "runtimeArgs": [
-        "run",
-        "start",
-        "--",
-        "-p",
-        "3100"
+        "-d",
+        "upload_max_filesize=12M",
+        "-d",
+        "post_max_size=30M",
+        "-S",
+        "localhost:3100",
+        "-t",
+        "out",
+        "scripts/local-server.php"
       ],
       "port": 3100
     }

@@ -3,8 +3,9 @@
 import { useEffect, useRef, useState } from "react";
 import { SizePicker } from "@/components/quote/SizePicker";
 import { useQuote } from "@/components/quote/QuoteProvider";
-import { site, telHref } from "@/config/site";
-import { extras as allExtras, services, specialist } from "@/content/services";
+import { telHref } from "@/config/site";
+import { specialist } from "@/content/services";
+import { useLive } from "@/lib/live";
 import { enquiryText, parseEnquiry } from "@/lib/enquiry";
 import { formatQuote, getQuote, isCovered, range } from "@/lib/quote";
 import styles from "./Booking.module.css";
@@ -19,6 +20,8 @@ const fields = [
 
 export function Booking() {
   const { service, setService, size, extras, toggleExtra, draft } = useQuote();
+  const live = useLive();
+  const { site, services, extras: allExtras } = live;
   const [status, setStatus] = useState("idle");
   const [errors, setErrors] = useState({});
   const [sent, setSent] = useState(null);
@@ -34,8 +37,8 @@ export function Booking() {
   }, [status]);
 
   const chosen = services.find((s) => s.id === service);
-  const quote = getQuote(service, size, extras);
-  const picked = allExtras.filter((e) => extras.includes(e.id) && !isCovered(chosen, e));
+  const quote = getQuote(live, service, size, extras);
+  const picked = allExtras.filter((e) => !e.hidden && extras.includes(e.id) && !isCovered(chosen, e));
   const hasItems = service !== "" || picked.length > 0;
 
   async function submit(event) {
@@ -43,7 +46,7 @@ export function Booking() {
     if (status === "sending") return;
     const values = Object.fromEntries(new FormData(event.currentTarget));
     const payload = { ...values, service, size, extras: picked.map((e) => e.id) };
-    const { data, errors: found } = parseEnquiry(payload);
+    const { data, errors: found } = parseEnquiry(payload, live);
     setErrors(found);
     const first = Object.keys(found)[0];
     if (first) {
@@ -54,7 +57,7 @@ export function Booking() {
     setCopied(false);
     setStatus("sending");
     try {
-      const res = await fetch("/api/enquiry", {
+      const res = await fetch("/api/enquiry.php", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),
@@ -161,10 +164,10 @@ export function Booking() {
               <div ref={result} tabIndex={-1} className={styles.failed} role="alert">
                 <p><strong>Your enquiry was not sent.</strong> Your details are still here, so you can try again{site.phone || site.email || site.whatsapp ? " or contact us directly" : " or keep a copy"}.</p>
                 <div>
-                  {site.whatsapp && <a className="link" href={`https://wa.me/${site.whatsapp}?text=${encodeURIComponent(enquiryText(sent))}`}>Send on WhatsApp</a>}
+                  {site.whatsapp && <a className="link" href={`https://wa.me/${site.whatsapp}?text=${encodeURIComponent(enquiryText(sent, live))}`}>Send on WhatsApp</a>}
                   {site.phone && <a className="link" href={telHref(site.phone)}>Call {site.phone}</a>}
-                  {site.email && <a className="link" href={`mailto:${site.email}?subject=${encodeURIComponent("Detailing enquiry")}&body=${encodeURIComponent(enquiryText(sent))}`}>Email us</a>}
-                  <button type="button" onClick={() => navigator.clipboard.writeText(enquiryText(sent)).then(() => setCopied(true), () => {})}>
+                  {site.email && <a className="link" href={`mailto:${site.email}?subject=${encodeURIComponent("Detailing enquiry")}&body=${encodeURIComponent(enquiryText(sent, live))}`}>Email us</a>}
+                  <button type="button" onClick={() => navigator.clipboard.writeText(enquiryText(sent, live)).then(() => setCopied(true), () => {})}>
                     {copied ? "Copied" : "Copy my enquiry"}
                   </button>
                 </div>

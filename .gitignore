@@ -6,3 +6,6 @@ out
 *.tsbuildinfo
 next-env.d.ts
 .DS_Store
+detail-circuit-config.php
+public/uploads/*
+!public/uploads/.htaccess

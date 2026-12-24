@@ -10,8 +10,9 @@ import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { CtaBand } from "@/components/ui/CtaBand";
 import { FaqList } from "@/components/ui/FaqList";
 import { JsonLd } from "@/components/ui/JsonLd";
-import { bookingSteps, pageById, pageBySlug, priceLabel, serviceHref, servicePages } from "@/content/pages";
+import { bookingSteps, pageById, pageBySlug, serviceHref, servicePages } from "@/content/pages";
 import { services, specialist } from "@/content/services";
+import { PriceLabel } from "@/lib/live";
 import { pageMetadata } from "@/lib/metadata";
 import { serviceSchema } from "@/lib/schema";
 
@@ -42,7 +43,7 @@ export default async function ServiceLanding({ params }) {
             <h1>{page.h1.replace(/(\d)-year/g, "$1\u2011year")}</h1>
             <p className="lead">{page.intro}</p>
             <ul className="chips">{page.points.map((p) => <li key={p}>{p}</li>)}</ul>
-            <PriceCard id={page.id} service={service} fallback={priceLabel(page.id)} />
+            <PriceCard id={page.id} />
           </div>
         </div>
       </section>
@@ -60,7 +61,7 @@ export default async function ServiceLanding({ params }) {
             </div>
             <dl className={styles.facts}>
               <div><dt>Suited to</dt><dd>{page.suits}</dd></div>
-              <div><dt>Guide price</dt><dd>{priceLabel(page.id)}</dd></div>
+              <div><dt>Guide price</dt><dd><PriceLabel id={page.id} /></dd></div>
               <div><dt>Where</dt><dd>At your home or workplace, where suitable working conditions are available.</dd></div>
               <div><dt>Final price</dt><dd>Agreed with you before work begins.</dd></div>
             </dl>
@@ -82,18 +83,7 @@ export default async function ServiceLanding({ params }) {
               <div><h3>Interior</h3><ul className="ticks">{service.interior.map((x) => <li key={x}>{x}</li>)}</ul></div>
             </div>
           </section>
-          {service.prices && (
-            <section className="section raised" aria-labelledby="prices-title">
-              <div className="split">
-                <div>
-                  <p className="eyebrow">Prices</p>
-                  <h2 id="prices-title">Guide prices by vehicle size</h2>
-                  <p className="note">Heavily contaminated or neglected vehicles may cost more, and travel charges may apply outside our standard service area.</p>
-                </div>
-                <div className={`card ${styles.table}`}><PriceRows service={service} /></div>
-              </div>
-            </section>
-          )}
+          <PriceRows id={page.id} />
         </>
       ) : (
         <section id="included" className="section" aria-labelledby="covers-title">

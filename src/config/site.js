@@ -1,6 +1,6 @@
 /**
- * Business details. Anything still `null` was marked "to be provided" in the
- * brief and stays hidden on the site until it is filled in here.
+ * Business details. The `null` ones are filled in on the admin panel's Contact
+ * details page, and stay hidden on the site until then.
  */
 export const site = {
   name: "Detail Circuit",

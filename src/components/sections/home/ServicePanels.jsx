@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { pageById, serviceHref } from "@/content/pages";
+import { LiveText } from "@/lib/live";
 import styles from "./Home.module.css";
 
 const panels = [
@@ -16,7 +17,7 @@ export function ServicePanels() {
     <section id="services" className={styles.services} aria-labelledby="services-title">
       <div className={styles.servicesHead}>
         <h2 id="services-title">Enhance, protect, maintain, <em>restore.</em></h2>
-        <Link href="/prices" className="link">Guide prices from £44</Link>
+        <Link href="/prices" className="link"><LiveText text="Guide prices from {coating-maintenance}" /></Link>
       </div>
       <div className={styles.panels}>
         {panels.map((p) => (

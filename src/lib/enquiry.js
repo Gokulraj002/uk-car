@@ -1,10 +1,9 @@
-import { extras, services } from "@/content/services";
 import { formatQuote, getQuote, isCovered, serviceName, sizeLabel } from "./quote";
 
 const MAX = { name: 100, phone: 30, email: 200, vehicle: 120, address: 300, date: 10, notes: 2000 };
 
-/** Shared by the form and the API so both agree on what is valid. */
-export function parseEnquiry(input) {
+/** Checks the form before it is sent. api/enquiry.php repeats these checks. */
+export function parseEnquiry(input, { extras }) {
   const raw = input && typeof input === "object" ? input : {};
   const text = (key) => (typeof raw[key] === "string" ? raw[key].trim().slice(0, MAX[key]) : "");
 
@@ -34,8 +33,9 @@ export function parseEnquiry(input) {
   return { data, errors };
 }
 
-export function enquiryText(d) {
-  const quote = getQuote(d.service, d.size, d.extras);
+export function enquiryText(d, live) {
+  const { extras, services } = live;
+  const quote = getQuote(live, d.service, d.size, d.extras);
   const service = services.find((s) => s.id === d.service);
   const picked = extras.filter((e) => d.extras.includes(e.id) && !isCovered(service, e)).map((e) => e.name);
   const date = d.date

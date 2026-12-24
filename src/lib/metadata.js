@@ -1,7 +1,9 @@
 import { site } from "@/config/site";
+import { fillPrices } from "./quote";
 
 /** Title, description, canonical and share cards for one page. */
 export function pageMetadata({ path, title, description, image }) {
+  description = fillPrices(description);
   const images = image ? [{ url: image, alt: title }] : [{ url: "/images/og.jpg", width: 1200, height: 630, alt: "Detail Circuit automotive detailing" }];
   return {
     title,

@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { HomeExtras } from "@/components/sections/home/HomeExtras";
 import { QuickBooking } from "@/components/sections/home/QuickBooking";
 import { ServicePanels } from "@/components/sections/home/ServicePanels";
 import { SizeGuide } from "@/components/sections/home/SizeGuide";
@@ -14,16 +15,16 @@ import { JsonLd } from "@/components/ui/JsonLd";
 import { compare } from "@/content/ceramic";
 import { faqs } from "@/content/faqs";
 import { bookingSteps, pageById, serviceHref, specialistPages } from "@/content/pages";
-import { extras, services } from "@/content/services";
+import { services } from "@/content/services";
 import { pageMetadata } from "@/lib/metadata";
-import { range } from "@/lib/quote";
+import { LiveText } from "@/lib/live";
 import { businessSchema } from "@/lib/schema";
 
 export const metadata = pageMetadata({
   path: "/",
   title: "Mobile Car Detailing Hertfordshire & Essex | Detail Circuit",
   description:
-    "Mobile car detailing, ceramic coating and paint enhancement across Hertfordshire and Essex. Clear guide prices from £44. Build your quote online.",
+    "Mobile car detailing, ceramic coating and paint enhancement across Hertfordshire and Essex. Clear guide prices from {coating-maintenance}. Build your quote online.",
 });
 
 const approach = [
@@ -50,8 +51,6 @@ const pricing = [
   "Your vehicle size may be adjusted after inspection.",
   "We agree the final price with you before work begins.",
 ];
-
-const homeExtras = ["ceramic-wheel", "ceramic-glass", "leather-fabric", "engine-bay", "wet-vac", "ozone"].map((id) => extras.find((e) => e.id === id));
 
 export default function Home() {
   return (
@@ -124,7 +123,7 @@ export default function Home() {
           {ceramic.map(({ id, name, column }) => (
             <article key={id} className={column === 2 ? "dark" : undefined} data-reveal>
               <h3>{name}</h3>
-              <p className={styles.versusPrice}>{compare[compare.length - 1][column]}</p>
+              <p className={styles.versusPrice}><LiveText text={compare[compare.length - 1][column]} /></p>
               <dl>
                 {compare.slice(0, -1).map((row) => (
                   <div key={row[0]}><dt>{row[0]}</dt><dd data-extra={row[column] === "Optional extra"}>{row[column]}</dd></div>
@@ -175,11 +174,9 @@ export default function Home() {
             <p className="eyebrow">Extras</p>
             <h2 id="extras-title">Add a little <em>more.</em></h2>
             <p>Add any of these treatments to a detailing package.</p>
-            <dl className={styles.extras}>
-              {homeExtras.map((e) => <div key={e.id}><dt>{e.name}</dt><dd>{range(...e.price)}</dd></div>)}
-            </dl>
+            <HomeExtras />
             <p className="note">Guide prices, which may depend on vehicle size and condition.</p>
-            <div className="actions"><Link href="/prices#extras" className="btn btn-quiet">See all {extras.length} extras</Link></div>
+            <div className="actions"><Link href="/prices#extras" className="btn btn-quiet">See all extras</Link></div>
           </div>
           <div className={`wipe ${styles.picture} ${styles.tall}`} data-reveal><Image src="/images/photo/page-ceramic-coating.webp" alt="Water droplets beading on coated silver paint" fill sizes="(max-width: 1000px) 100vw, 600px" /></div>
         </div>

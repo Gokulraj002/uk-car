@@ -1,9 +1,12 @@
-import { gallery, reviews } from "@/content/work";
+"use client";
+
+import { useLive } from "@/lib/live";
 import { BeforeAfter } from "./BeforeAfter";
 import styles from "./Work.module.css";
 
 /** Before-and-after gallery and reviews. Each part appears once it has real content. */
 export function Work() {
+  const { gallery, reviews } = useLive();
   return (
     <>
       {gallery.length > 0 && (
@@ -15,7 +18,7 @@ export function Work() {
             </div>
           </div>
           <div className={styles.gallery}>
-            {gallery.map((g) => <BeforeAfter key={g.title} {...g} />)}
+            {gallery.map((g) => <BeforeAfter key={g.before} {...g} />)}
           </div>
         </section>
       )}

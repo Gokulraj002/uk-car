@@ -18,7 +18,7 @@ export function Breadcrumbs({ trail }) {
       <JsonLd data={{
         "@context": "https://schema.org",
         "@type": "BreadcrumbList",
-        itemListElement: all.map((c, i) => ({ "@type": "ListItem", position: i + 1, name: c.label, item: `${site.url}${c.href}` })),
+        itemListElement: all.map((c, i) => ({ "@type": "ListItem", position: i + 1, name: c.label, item: `${site.url}${c.href}`.replace(/\/?$/, "/") })),
       }} />
     </nav>
   );

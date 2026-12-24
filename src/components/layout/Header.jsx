@@ -14,7 +14,7 @@ const groups = [
 ];
 
 export function Header() {
-  const path = usePathname();
+  const path = usePathname().replace(/(.)\/$/, "$1");
   const [open, setOpen] = useState(false);
   const [services, setServices] = useState(false);
   const toggle = useRef(null);

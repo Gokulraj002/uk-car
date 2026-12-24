@@ -10,7 +10,7 @@ export const metadata = pageMetadata({
   path: "/prices",
   title: "Car Detailing Prices, Herts & Essex | Detail Circuit",
   description:
-    "Guide prices for mobile car detailing by vehicle size. Mini valet from £52, paint enhancement from £224, ceramic packages from £400. Build your quote.",
+    "Guide prices for mobile car detailing by vehicle size. Mini valet from {mini-valet}, paint enhancement from {enhancement}, ceramic packages from {signature}. Build your quote.",
 });
 
 export default function Prices() {

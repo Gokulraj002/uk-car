@@ -1,4 +1,4 @@
-import { extras, services, sizes, specialist } from "@/content/services";
+import { extras as builtExtras, services as builtServices, sizes, specialist } from "@/content/services";
 
 export const isCovered = (service, extra) => {
   if (!service?.covers) return false;
@@ -12,7 +12,8 @@ export const isCovered = (service, extra) => {
 export const isUpgrade = (service, extra) =>
   !!extra.coating && !isCovered(service, extra) && !!service?.covers?.some((c) => /^ceramic-\d$/.test(c));
 
-export function getQuote(serviceId, sizeId, extraIds) {
+/** `live` holds the current services and extras (see lib/live). api/lib/quote.php does the same sum. */
+export function getQuote({ services, extras }, serviceId, sizeId, extraIds) {
   const service = services.find((s) => s.id === serviceId);
   const quote = { min: 0, max: 0, unpriced: [] };
 
@@ -29,7 +30,7 @@ export function getQuote(serviceId, sizeId, extraIds) {
   }
 
   for (const extra of extras) {
-    if (!extraIds.includes(extra.id) || isCovered(service, extra)) continue;
+    if (extra.hidden || !extraIds.includes(extra.id) || isCovered(service, extra)) continue;
     const upgrade = isUpgrade(service, extra);
     if (!extra.price || upgrade) quote.unpriced.push(upgrade ? `Upgrade to ${extra.name}` : extra.name);
     else {
@@ -47,6 +48,24 @@ export const range = (min, max) => (min === max ? money(min) : `${money(min)} to
 export const formatQuote = (q) => (q.max === 0 ? "Price on request" : range(q.min, q.max));
 
 export const serviceName = (id) =>
-  services.find((s) => s.id === id)?.name ?? specialist.find((s) => s.id === id)?.name;
+  builtServices.find((s) => s.id === id)?.name ?? specialist.find((s) => s.id === id)?.name;
 
 export const sizeLabel = (id) => sizes.find((s) => s.id === id)?.label;
+
+export const extraPrice = (extra) => (extra?.price ? range(...extra.price) : "price on request");
+
+/**
+ * Puts current prices into text, so wording never disagrees with the price list.
+ * {signature} is the lowest price of a package, {signature.all} a sentence with
+ * every size, and {extra:ozone} the price of an extra.
+ */
+export function fillPrices(text, { services, extras } = { services: builtServices, extras: builtExtras }) {
+  return text.replace(/\{(extra:)?([a-z0-9-]+)(\.all)?\}/g, (_, isExtra, id, all) => {
+    if (isExtra) return extraPrice(extras.find((e) => e.id === id));
+    const p = services.find((s) => s.id === id)?.prices;
+    if (!all) return p ? money(Math.min(...Object.values(p))) : "a price we confirm on request";
+    return p
+      ? `Guide prices are ${money(p.small)} for a small car, ${money(p.medium)} for medium, ${money(p.large)} for large and ${money(p.xl)} for extra large. Vans are priced on application.`
+      : "This package is priced on request.";
+  });
+}

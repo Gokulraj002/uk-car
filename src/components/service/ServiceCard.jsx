@@ -1,7 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
-import { priceLabel, serviceHref } from "@/content/pages";
+import { serviceHref } from "@/content/pages";
 import { services } from "@/content/services";
+import { PriceLabel } from "@/lib/live";
 import styles from "./service.module.css";
 
 export function ServiceCard({ page: p }) {
@@ -15,7 +16,7 @@ export function ServiceCard({ page: p }) {
         <h3><Link href={serviceHref(p)}>{p.label}</Link></h3>
         <p>{services.find((s) => s.id === p.id)?.summary ?? p.intro}</p>
         <div className={styles.cardFoot}>
-          <strong>{priceLabel(p.id)}</strong>
+          <strong><PriceLabel id={p.id} /></strong>
           <span aria-hidden="true">↗</span>
         </div>
       </div>

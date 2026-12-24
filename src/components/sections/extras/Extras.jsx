@@ -1,7 +1,7 @@
 "use client";
 
 import { useQuote } from "@/components/quote/QuoteProvider";
-import { extras, services } from "@/content/services";
+import { useLive } from "@/lib/live";
 import { isCovered, isUpgrade, range } from "@/lib/quote";
 import styles from "./Extras.module.css";
 
@@ -12,6 +12,8 @@ const groups = [
 
 export function Extras({ title, text, only, forService }) {
   const { service, setService, extras: picked, toggleExtra } = useQuote();
+  const { services, extras: all } = useLive();
+  const extras = all.filter((e) => !e.hidden);
   const chosen = services.find((s) => s.id === (forService ?? service));
   const lists = only
     ? [{ id: "picked", title: null, items: extras.filter((e) => only.includes(e.id)) }]

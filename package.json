@@ -4,8 +4,9 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
-    "start": "next start",
+    "build": "next build && node scripts/after-build.mjs",
+    "start": "php -d upload_max_filesize=12M -d post_max_size=30M -S localhost:3000 -t out scripts/local-server.php",
+    "database": "node scripts/make-database.mjs",
     "media": "bash scripts/build-media.sh"
   },
   "dependencies": {

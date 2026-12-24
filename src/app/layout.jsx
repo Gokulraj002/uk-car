@@ -4,6 +4,7 @@ import { Header } from "@/components/layout/Header";
 import { QuoteBar } from "@/components/quote/QuoteBar";
 import { QuoteProvider } from "@/components/quote/QuoteProvider";
 import { Reveal } from "@/components/ui/Reveal";
+import { LiveProvider } from "@/lib/live";
 import { site } from "@/config/site";
 import "./globals.css";
 
@@ -24,14 +25,14 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en-GB" className={`${body.variable} ${display.variable}`} data-scroll-behavior="smooth">
       <body>
-        <QuoteProvider>
+        <LiveProvider><QuoteProvider>
           <a href="#main" className="skip">Skip to content</a>
           <Header />
           <main id="main">{children}</main>
           <Footer />
           <QuoteBar />
           <Reveal />
-        </QuoteProvider>
+        </QuoteProvider></LiveProvider>
       </body>
     </html>
   );

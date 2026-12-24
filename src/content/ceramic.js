@@ -6,5 +6,5 @@ export const compare = [
   ["Exterior glass coated", "Optional extra", "Included"],
   ["Engine bay cleaned", "Optional extra", "Included"],
   ["Leather, fabric and Alcantara protection", "Optional extra", "Included"],
-  ["Guide price", "From £400", "From £592"],
+  ["Guide price", "From {signature}", "From {ultimate}"],
 ];

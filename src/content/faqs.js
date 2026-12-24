@@ -21,7 +21,7 @@ export const faqs = [
   },
   {
     q: "How do I look after a ceramic coating?",
-    a: "Regular maintenance helps preserve its performance and gloss. Our Ceramic Coating Maintenance Detail uses pH-neutral products, includes a visual check of the coating and starts from £44.",
+    a: "Regular maintenance helps preserve its performance and gloss. Our Ceramic Coating Maintenance Detail uses pH-neutral products, includes a visual check of the coating and starts from {coating-maintenance}.",
   },
   {
     q: "Is my booking confirmed when I send the form?",

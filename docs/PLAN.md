@@ -53,3 +53,7 @@ The quote (service, size, extras) follows the visitor between pages and lasts un
 2. Create a Google Business Profile as a service-area business. For local searches this matters more than any on-page change.
 3. Keep name and phone identical everywhere they are listed.
 4. Replace film stills with real photos of each service.
+
+## Hosting and admin
+
+Static export (`out/`) on PHP hosting. Pages are prerendered with the prices in `src/content/services.js`, then `src/lib/live.jsx` loads the current prices, extras, contact details, photos and reviews from `/api/site.php`. If PHP or the database is down, the built-in content stays. Text uses price tokens such as `{signature}` and `{extra:ozone}` (see `fillPrices`), so wording follows the admin panel. Page addresses end in a slash.

@@ -1,7 +1,9 @@
 import { site } from "@/config/site";
 import { serviceHref, servicePages } from "@/content/pages";
 import { services } from "@/content/services";
+import { range } from "@/lib/quote";
 
+const packagePrices = services.flatMap((s) => Object.values(s.prices ?? {}));
 const businessId = `${site.url}/#business`;
 const county = (name) => ({
   "@type": "AdministrativeArea",
@@ -26,7 +28,7 @@ export function businessSchema() {
         url: `${site.url}/`,
         logo: `${site.url}/brand/icon-512.png`,
         image: `${site.url}/images/og.jpg`,
-        priceRange: "£44 to £640",
+        priceRange: range(Math.min(...packagePrices), Math.max(...packagePrices)),
         currenciesAccepted: "GBP",
         areaServed: site.counties.map(county),
         ...(site.phone && { telephone: site.phone }),
@@ -37,8 +39,8 @@ export function businessSchema() {
           name: "Car detailing services",
           itemListElement: servicePages.map((p) => ({
             "@type": "Offer",
-            url: `${site.url}${serviceHref(p)}`,
-            itemOffered: { "@type": "Service", "@id": `${site.url}${serviceHref(p)}#service`, name: p.h1 },
+            url: `${site.url}${serviceHref(p)}/`,
+            itemOffered: { "@type": "Service", "@id": `${site.url}${serviceHref(p)}/#service`, name: p.h1 },
           })),
         },
       },
@@ -50,7 +52,7 @@ export function businessSchema() {
 const provider = { "@type": "AutomotiveBusiness", "@id": businessId, name: site.name, url: `${site.url}/` };
 
 export function serviceSchema(p) {
-  const url = `${site.url}${serviceHref(p)}`;
+  const url = `${site.url}${serviceHref(p)}/`;
   const prices = services.find((s) => s.id === p.id)?.prices;
   return {
     "@context": "https://schema.org",

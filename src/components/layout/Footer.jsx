@@ -1,10 +1,14 @@
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
-import { nav, site, telHref } from "@/config/site";
+import { nav, telHref } from "@/config/site";
 import { packagePages, serviceHref, specialistPages } from "@/content/pages";
+import { useLive } from "@/lib/live";
 import styles from "./Footer.module.css";
 
 export function Footer() {
+  const { site } = useLive();
   const contact = [
     site.phone && { href: telHref(site.phone), label: site.phone },
     site.email && { href: `mailto:${site.email}`, label: site.email },
