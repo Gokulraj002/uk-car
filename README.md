@@ -1,6 +1,6 @@
 # Detail Circuit
 
-Next.js (App Router), React, TypeScript, CSS Modules. No animation libraries.
+Next.js (App Router), React, JavaScript, CSS Modules. No animation libraries.
 
 ```bash
 npm install
@@ -9,12 +9,12 @@ npm run dev
 
 | To change | Edit |
 |---|---|
-| Phone, email, WhatsApp, Instagram, hours, registered office | `src/config/site.ts` |
-| Packages, prices, extras, specialist services | `src/content/services.ts` |
-| Text, pictures and FAQs on each service page | `src/content/pages.ts` |
-| Main colour and fonts | `src/app/globals.css` (top of file), `src/app/layout.tsx` |
-| Before-and-after photos, reviews | `src/content/work.ts` |
-| General FAQs | `src/content/faqs.ts` |
+| Phone, email, WhatsApp, Instagram, hours, registered office | `src/config/site.js` |
+| Packages, prices, extras, specialist services | `src/content/services.js` |
+| Text, pictures and FAQs on each service page | `src/content/pages.js` |
+| Main colour and fonts | `src/app/globals.css` (top of file), `src/app/layout.jsx` |
+| Before-and-after photos, reviews | `src/content/work.js` |
+| General FAQs | `src/content/faqs.js` |
 | Live address, enquiry email | `.env.local` (copy `.env.example`) |
 
 ```

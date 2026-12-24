@@ -1,0 +1,29 @@
+"use client";
+
+import { QuoteLink } from "@/components/quote/QuoteLink";
+import { useQuote } from "@/components/quote/QuoteProvider";
+import { SizePicker } from "@/components/quote/SizePicker";
+import { money, sizeLabel } from "@/lib/quote";
+import styles from "./service.module.css";
+
+/** Vehicle size, price and the way to book, at the top of each service page. */
+export function PriceCard({ id, service, fallback }) {
+  const { size } = useQuote();
+  const prices = service?.prices;
+  const price = prices && size !== "van" ? money(prices[size]) : null;
+
+  return (
+    <div className={`card ${styles.price}`} data-hides-quote>
+      {prices && <SizePicker name="page-size" legend="Your vehicle size" />}
+      <p className={styles.figure} aria-live="polite">
+        <span>{price ? `Guide price, ${sizeLabel(size)?.toLowerCase()}` : "Guide price"}</span>
+        <strong data-text={!price}>{price ?? (prices ? "Quoted for your van" : fallback)}</strong>
+      </p>
+      <div className="actions">
+        <QuoteLink service={id}>{price ? "Get this quote" : "Ask for a price"}</QuoteLink>
+        <a href="#included" className="btn btn-quiet">{service ? "What is included" : "What it covers"}</a>
+      </div>
+      <p className={styles.small}>We confirm the final price with you before any work begins.</p>
+    </div>
+  );
+}

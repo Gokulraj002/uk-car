@@ -1,0 +1,35 @@
+/**
+ * Business details. Anything still `null` was marked "to be provided" in the
+ * brief and stays hidden on the site until it is filled in here.
+ */
+export const site = {
+  name: "Detail Circuit",
+  legalName: "Detail Circuit Ltd",
+  companyNumber: "16570428",
+  tagline: "Precision in every detail.",
+  url: (process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000").replace(/\/$/, ""),
+
+  /** Display format, e.g. "01992 000000" */
+  phone: null,
+  email: null,
+  /** International digits only, e.g. "447700900000" */
+  whatsapp: null,
+  /** Handle without the @ */
+  instagram: null,
+  /** e.g. "Monday to Saturday, 8am to 6pm" */
+  hours: null,
+  /** A limited company must show this on its website (UK trading disclosures). */
+  registeredOffice: null,
+
+  counties: ["Hertfordshire", "Essex"],
+};
+
+export const nav = [
+  { href: "/ceramic-coating", label: "Ceramic coating" },
+  { href: "/prices", label: "Prices" },
+  { href: "/areas", label: "Areas" },
+  { href: "/about", label: "About" },
+  { href: "/faqs", label: "FAQs" },
+];
+
+export const telHref = (phone) => `tel:${phone.replace(/^0/, "+44").replace(/\s+/g, "")}`;
