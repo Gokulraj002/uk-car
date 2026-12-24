@@ -26,7 +26,9 @@ def teal_to_orange(image):
     props = teal * np.clip((strength - 0.28) / 0.14, 0, 1)
     # Reflections are paler and bluer than the props. Strong blues, such as the sky, stay.
     cast = np.clip((degrees - 150) / 8, 0, 1) * np.clip((214 - degrees) / 8, 0, 1) * np.clip((0.5 - strength) / 0.12, 0, 1)
-    grey = Image.fromarray(np.uint8(np.clip(s * (1 - 0.8 * np.maximum(teal, cast)), 0, 255)))
+    # Faint blue on silver paint and walls becomes neutral.
+    blue = 0.75 * np.clip((degrees - 180) / 15, 0, 1) * np.clip((265 - degrees) / 15, 0, 1) * np.clip((0.4 - strength) / 0.12, 0, 1)
+    grey = Image.fromarray(np.uint8(np.clip(s * (1 - np.maximum(0.8 * np.maximum(teal, cast), blue)), 0, 255)))
     calm = Image.merge("HSV", (Image.fromarray(np.uint8(h)), grey, Image.fromarray(np.uint8(v)))).convert("RGB")
     orange = Image.merge("HSV", (Image.new("L", image.size, ORANGE_HUE), Image.fromarray(np.uint8(np.clip(s * 1.08, 0, 255))), Image.fromarray(np.uint8(v)))).convert("RGB")
     mix = props[..., None]

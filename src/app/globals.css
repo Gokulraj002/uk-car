@@ -1,5 +1,8 @@
 :root {
-  /* Orange from the paint of the van, with black and white. Everything else is a neutral grey. */
+  /* Orange from the paint of the van, with black and white. Each has one job:
+     orange  things to press, progress, the slash, and the closing band
+     black   the frame (header, page tops, booking steps, footer) and whatever is chosen
+     white   reading, with light grey to separate sections. Greys are neutral. */
   --black: #0b0b0c;
   --pale: #dcdcde;
   --orange: #f2500f;
@@ -8,12 +11,12 @@
   --surface: #ffffff;
   --raised: #f5f5f5;
   --tint: #ebebec;
-  --soft: #ffe9df;
+  --accent: var(--quiet);
   --ink: var(--black);
   --muted: #4b4b4f;
   --faint: #626267;
   --quiet: #77777c;
-  --mark: var(--orange);
+  --mark: var(--black);
   --line: rgb(11 11 12 / .13);
   --line-strong: rgb(11 11 12 / .3);
   --focus: var(--black);
@@ -47,7 +50,7 @@
   --surface: #161618;
   --raised: #161618;
   --tint: #232326;
-  --soft: #232326;
+  --accent: var(--orange);
   --ink: #ffffff;
   --muted: #c6c6c9;
   --faint: #a2a2a6;
@@ -73,7 +76,7 @@ a { color: inherit; }
 h1, h2, h3, h4 { font-family: var(--display); font-weight: 600; text-transform: uppercase; text-wrap: balance; color: var(--ink); }
 h1 { font-size: var(--h1); line-height: 1; letter-spacing: -.005em; }
 h2, .h2 { font-size: var(--h2); line-height: 1.04; }
-h1 em, h2 em { font-style: normal; color: var(--orange); }
+h1 em, h2 em { font-style: normal; color: var(--accent); }
 h3 { font-size: var(--h3); line-height: 1.2; letter-spacing: .01em; }
 p { text-wrap: pretty; }
 :focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
@@ -83,6 +86,7 @@ p { text-wrap: pretty; }
 .section { padding: var(--section) var(--gutter); }
 .section > * { max-width: var(--width); margin-inline: auto; }
 .section.raised { background: var(--raised); }
+.section.dark { background: var(--black); }
 .section.tight { padding-block: clamp(2rem, 3.5vw, 3.5rem); }
 .section-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 1rem var(--gap); margin-bottom: clamp(1.75rem, 3vw, 2.75rem); }
 .section-head > div { max-width: 46rem; }
@@ -102,6 +106,7 @@ p { text-wrap: pretty; }
 .btn:hover { background: var(--ink); border-color: var(--ink); color: var(--bg); }
 .btn-quiet { background: none; color: var(--ink); border-color: var(--line-strong); }
 .btn-quiet:hover { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.btn[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--bg); }
 .btn-sm { min-height: 2.75rem; padding: 0 1.25rem; font-size: 1rem; }
 .btn[disabled] { opacity: .6; cursor: progress; }
 .actions { display: flex; flex-wrap: wrap; gap: .75rem; }

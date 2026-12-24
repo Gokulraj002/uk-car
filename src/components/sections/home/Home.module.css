@@ -64,9 +64,10 @@
 .approachPhoto { position: relative; isolation: isolate; aspect-ratio: 2.5; max-height: 52rem; min-height: 30rem; width: 100%; overflow: hidden; background: var(--tint); }
 .approachPhoto img { z-index: -1; object-fit: cover; object-position: 100% 60%; }
 .approachPhoto > div { position: absolute; top: clamp(3rem, 6vw, 6.5rem); left: max(var(--gutter), (100% - var(--width)) / 2); max-width: min(38rem, 44vw); }
+.approachPhoto { --accent: var(--orange); }
 .approachPhoto h2 { font-size: clamp(2.5rem, 4vw + .5rem, 5.25rem); line-height: .96; }
 .approach > ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem clamp(2rem, 4vw, 4rem); max-width: calc(var(--width) + 2 * var(--gutter)); margin-inline: auto; padding: clamp(2.5rem, 4.5vw, 4.5rem) var(--gutter); }
-.approach li { border-top: 3px solid var(--orange); padding-top: 1.25rem; }
+.approach li { border-top: 3px solid var(--ink); padding-top: 1.25rem; }
 .approach li p { margin-top: .6rem; color: var(--muted); }
 
 /* ---- Signature and Ultimate ---- */
@@ -94,7 +95,7 @@
 .pricing h3 { margin: 2rem 0 .75rem; }
 .pricing > div:first-child li { padding: .7rem 0; border-top: 1px solid var(--line); color: var(--muted); }
 .pricing :global(.link) { margin-top: .75rem; }
-.sizes ul { margin-top: 1rem; border-top: 3px solid var(--orange); }
+.sizes ul { margin-top: 1rem; border-top: 3px solid var(--ink); }
 .sizes li { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 4.5rem; border-bottom: 1px solid var(--line); }
 .sizes li a { font-family: var(--display); font-size: 1.5rem; font-weight: 600; text-transform: uppercase; text-decoration: none; line-height: 1.15; }
 .sizes li a::after { content: ""; position: absolute; inset: 0; }

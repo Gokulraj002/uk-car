@@ -34,6 +34,6 @@
 .summary h2 { font-size: 1.75rem; }
 .fields h2 { font-size: 1.75rem; padding-bottom: 1rem; border-bottom: 1px solid var(--line); }
 .fields h2:not(:first-child) { margin-top: 1rem; }
-.summary { border-top: 3px solid var(--orange); }
+.summary { border-top: 3px solid var(--ink); }
 .fields > div { min-width: 0; }
 .fields > div > input, .fields select, .fields textarea { border-color: #6f6f74; }

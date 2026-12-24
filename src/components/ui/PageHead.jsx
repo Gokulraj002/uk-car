@@ -6,7 +6,7 @@ export function PageHead({ trail, title, image, alt, compact, children }) {
   const words = title.split(" ");
   const last = words.pop();
   return (
-    <section className={`section ${styles.head}`} data-compact={compact}>
+    <section className={`section dark ${styles.head}`} data-compact={compact}>
       <Breadcrumbs trail={trail} />
       <div>
         <div>

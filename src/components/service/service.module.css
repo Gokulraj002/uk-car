@@ -21,7 +21,7 @@
 .photo img { object-fit: cover; }
 .heroGrid h1 { font-size: clamp(2.375rem, 2.8vw + 1.2rem, 4rem); }
 .heroGrid h1 + p { margin: 1.1rem 0 1.4rem; }
-.price { border-top: 3px solid var(--orange); margin-top: 1.75rem; padding: clamp(1.15rem, 2vw, 1.6rem); }
+.price { border-top: 3px solid var(--ink); margin-top: 1.75rem; padding: clamp(1.15rem, 2vw, 1.6rem); }
 .figure { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 1rem; margin: 1rem 0 1.15rem; padding-top: 1rem; border-top: 1px solid var(--line); }
 .price > .figure:first-child { margin-top: 0; padding-top: 0; border-top: 0; }
 .figure span { color: var(--muted); }
@@ -38,7 +38,7 @@
 
 .lists { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.5rem clamp(1.5rem, 4vw, 4rem); }
 .lists[data-single] { grid-template-columns: minmax(0, 1fr); }
-.lists h3 { padding-bottom: 1rem; border-bottom: 3px solid var(--orange); font-size: 2rem; }
+.lists h3 { padding-bottom: 1rem; border-bottom: 3px solid var(--ink); font-size: 2rem; }
 .lists li { padding-block: .8rem; border-bottom: 1px solid var(--line); }
 .lists li::before { top: 1.1rem; }
 
@@ -49,7 +49,8 @@
 .rows tbody th { font-weight: 600; }
 .rows small { display: block; font-size: var(--text-sm); font-weight: 400; color: var(--faint); line-height: 1.45; }
 .rows td { font-family: var(--display); font-size: 1.125rem; font-weight: 600; }
-.rows tr[data-current="true"] > * { background: var(--soft); }
+.rows tr[data-current="true"] > * { background: var(--raised); }
+.rows tr[data-current="true"] > th { box-shadow: inset 4px 0 var(--black); }
 .rows tr[data-current="true"] td { color: var(--ink); }
 .rows tr[data-current="true"] small { color: var(--muted); }
 .table { overflow: hidden; }

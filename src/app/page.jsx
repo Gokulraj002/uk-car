@@ -196,7 +196,7 @@ export default function Home() {
 
       <Work />
 
-      <section className="section raised" aria-labelledby="how-title">
+      <section className="section dark" aria-labelledby="how-title">
         <div className="split">
           <div>
             <p className="eyebrow">Booking</p>

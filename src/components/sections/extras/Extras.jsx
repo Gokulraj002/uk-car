@@ -20,7 +20,7 @@ export function Extras({ title, text, only, forService }) {
     : groups.map((g) => ({ ...g, items: extras.filter((e) => e.group === g.id) }));
 
   return (
-    <section id="extras" className="section raised" aria-labelledby="extras-title">
+    <section id="extras" className={only ? "section" : "section raised"} aria-labelledby="extras-title">
       <div className="section-head">
         <div>
           <p className="eyebrow">Extras</p>

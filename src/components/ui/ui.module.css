@@ -5,7 +5,7 @@
 .crumbs a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: .3em; }
 .crumbs span { display: inline-block; padding: .3rem 0; color: var(--ink); }
 
-.head { background: var(--raised); padding-block: clamp(1.5rem, 2.5vw, 2.25rem) clamp(2.5rem, 4.5vw, 4.5rem); }
+.head { padding-block: clamp(1.5rem, 2.5vw, 2.25rem) clamp(2.5rem, 4.5vw, 4.5rem); }
 .head > div { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem var(--gap); align-items: center; }
 .head h1 + div { margin-top: 1.1rem; max-width: 42rem; }
 .cover { position: relative; aspect-ratio: 3 / 2; overflow: hidden; background: var(--tint); }
@@ -21,14 +21,18 @@
 .faqs summary:hover h3 { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .3em; }
 .faqs summary span { flex: none; display: grid; place-items: center; width: 2.25rem; height: 2.25rem; border: 1px solid var(--line-strong); transition: transform .3s var(--ease), background-color .2s, color .2s; }
 .faqs summary span::before { content: "+"; font-size: 1.3rem; line-height: 1; }
-.faqs details[open] summary span { background: var(--orange); color: var(--black); transform: rotate(45deg); }
+.faqs details[open] summary span { background: var(--ink); color: var(--bg); transform: rotate(45deg); }
 .faqs p { padding-bottom: 1.5rem; max-width: 46rem; color: var(--muted); }
 
-.cta { position: relative; isolation: isolate; overflow: hidden; display: flex; align-items: center; min-height: clamp(20rem, 30vw, 27rem); padding: clamp(1.75rem, 4vw, 4rem); background: var(--surface); }
-.cta img { z-index: -2; object-fit: cover; object-position: 50% 55%; }
-.cta::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, var(--black) 8%, rgb(11 11 12 / .82) 42%, rgb(11 11 12 / .1) 90%); }
-.cta > div { max-width: 34rem; }
-.cta p { margin: 1rem 0 1.75rem; font-size: var(--text-lg); line-height: 1.5; color: var(--muted); }
+/* Closing band: the van's orange, with the car behind the logo's slanted cut */
+.cta { --focus: var(--black); position: relative; isolation: isolate; overflow: hidden; padding: clamp(3.5rem, 7vw, 7rem) var(--gutter); background: var(--orange); color: var(--black); }
+.cta > div:first-child { position: absolute; z-index: -1; inset: 0 0 0 48%; clip-path: polygon(24% 0, 100% 0, 100% 100%, 0 100%); }
+.cta img { object-fit: cover; object-position: 50% 60%; }
+.cta > div:last-child { max-width: var(--width); margin-inline: auto; }
+.cta h2, .cta p { max-width: min(34rem, 46vw); }
+.cta p { margin: 1rem 0 1.75rem; font-size: var(--text-lg); line-height: 1.5; }
+.cta :global(.btn) { background: var(--black); border-color: var(--black); color: #fff; }
+.cta :global(.btn):hover { background: #fff; border-color: #fff; color: var(--black); }
 
 @media (max-width: 800px) {
   .head > div { display: block; }
@@ -37,7 +41,7 @@
   .head[data-compact] .cover { aspect-ratio: 3; }
 }
 @media (max-width: 680px) {
-  .cta { align-items: flex-end; min-height: 29rem; }
-  .cta img { height: 62% !important; }
-  .cta::before { background: linear-gradient(to top, var(--black) 42%, rgb(11 11 12 / 0) 80%); }
+  .cta { padding-block: 3.5rem calc(56vw + 2.5rem); }
+  .cta > div:first-child { inset: auto 0 0; height: 56vw; clip-path: polygon(0 18%, 100% 0, 100% 100%, 0 100%); }
+  .cta h2, .cta p { max-width: none; }
 }

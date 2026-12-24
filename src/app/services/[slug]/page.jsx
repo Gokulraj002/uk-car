@@ -98,7 +98,7 @@ export default async function ServiceLanding({ params }) {
         <Extras title="Optional extras" text="Tick any to add them to your quote. The full list is on the prices page." only={page.extras} forService={page.id} />
       )}
 
-      <section className="section" aria-labelledby="booking-title">
+      <section className="section dark" aria-labelledby="booking-title">
         <div className="split">
           <div>
             <p className="eyebrow">Booking</p>
