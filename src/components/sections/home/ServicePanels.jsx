@@ -5,10 +5,10 @@ import { LiveText } from "@/lib/live";
 import styles from "./Home.module.css";
 
 const panels = [
-  { title: "Enhance", image: "/images/navy/detail-enhancement.webp", ids: ["enhancement", "tinting"] },
-  { title: "Protect", image: "/images/navy/water-beading.webp", ids: ["signature", "ultimate", "ppf-front", "ppf-interior"] },
-  { title: "Maintain", image: "/images/navy/foam-side.webp", ids: ["mini-valet", "deep-clean", "coating-maintenance"] },
-  { title: "Restore", image: "/images/navy/headlight.webp", ids: ["headlights", "old-paint", "classic"] },
+  { title: "Enhance", image: "/images/dark/detail-enhancement.webp", ids: ["enhancement", "tinting"] },
+  { title: "Protect", image: "/images/dark/water-beading.webp", ids: ["signature", "ultimate", "ppf-front", "ppf-interior"] },
+  { title: "Maintain", image: "/images/dark/foam-side.webp", ids: ["mini-valet", "deep-clean", "coating-maintenance"] },
+  { title: "Restore", image: "/images/dark/headlight.webp", ids: ["headlights", "old-paint", "classic"] },
 ];
 
 /** Four tall picture panels. The one you point at, or tab into, opens up. */

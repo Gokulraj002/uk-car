@@ -1,4 +1,4 @@
-.bar { position: fixed; z-index: 40; right: var(--gutter); bottom: 1.25rem; display: flex; align-items: center; gap: 1.5rem; padding: .7rem .7rem .7rem 1.25rem; background: var(--navy); border: 1px solid var(--line-strong); border-radius: var(--radius); box-shadow: 0 18px 50px rgb(5 13 29 / .3); transform: translateY(calc(100% + 2rem)); visibility: hidden; transition: transform .45s var(--ease), visibility 0s .45s; }
+.bar { position: fixed; z-index: 40; right: var(--gutter); bottom: 1.25rem; display: flex; align-items: center; gap: 1.5rem; padding: .7rem .7rem .7rem 1.25rem; background: var(--black); border: 1px solid var(--line-strong); border-radius: var(--radius); box-shadow: 0 18px 50px rgb(11 11 12 / .3); transform: translateY(calc(100% + 2rem)); visibility: hidden; transition: transform .45s var(--ease), visibility 0s .45s; }
 .bar[data-visible="true"] { transform: none; visibility: visible; transition: transform .45s var(--ease); }
 .text { display: grid; line-height: 1.35; min-width: 0; }
 .name { font-weight: 600; font-size: var(--text-sm); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }

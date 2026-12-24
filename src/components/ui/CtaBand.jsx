@@ -7,7 +7,7 @@ export function CtaBand({ title, text, service }) {
   return (
     <section className="section" aria-labelledby="cta-title">
       <div className={`dark ${styles.cta}`}>
-        <Image src="/images/navy/studio-front.webp" alt="" fill sizes="(max-width: 1312px) 100vw, 1312px" />
+        <Image src="/images/dark/studio-front.webp" alt="" fill sizes="(max-width: 1312px) 100vw, 1312px" />
         <div>
           <h2 id="cta-title">{title}</h2>
           <p>{text}</p>

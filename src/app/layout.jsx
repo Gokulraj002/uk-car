@@ -19,7 +19,7 @@ export const metadata = {
   robots: { index: true, follow: true, "max-image-preview": "large" },
 };
 
-export const viewport = { themeColor: "#ffffff", colorScheme: "light" };
+export const viewport = { themeColor: "#0b0b0c", colorScheme: "light" };
 
 export default function RootLayout({ children }) {
   return (

@@ -5,16 +5,17 @@ Direction: a premium look close in structure to topazdetailing.com (white pages,
 ## Design system (`src/app/globals.css`)
 | Token | Value | Use |
 |---|---|---|
-| White, light silver `#F2F5F8` | backgrounds | pages, alternating sections |
-| Navy `#050D1D` | logo background | text, and `.dark` areas: film, picture panels, closing banner, footer |
-| Cyan `#00F2E2` | logo "C" | buttons with navy text, booking box, chosen options, rules. Never as text on white |
-| Silver `#CED8E2` | from the logo | text on navy, map |
+| White, light grey `#F5F5F5` | the third colour | pages, alternating sections |
+| Black `#0B0B0C` | the van's roof and trim | text, and `.dark` areas: header, film, picture panels, closing banner, footer |
+| Orange `#F2500F` | the van's paint | buttons with black text, booking box, chosen options, ticks, one phrase in large headings. Never as small text on white |
+| Pale grey `#DCDCDE` | neutral | text on black |
 
-Put `className="dark"` on an area and its text, lines and marks switch to the navy set.
+Put `className="dark"` on an area and its text, lines and marks switch to the black set.
 
 - **Type:** Barlow Condensed in capitals for headings, buttons and menus. Barlow for text.
 - **Shape:** square corners, and the logo's 25 degree slant in the shutters, picture wipes, light sweep and progress marks.
-- **Pictures:** `npm run media` rebuilds the film frames. `python3 scripts/grade-photos.py` copies `source-assets/photos` to `public/images/photo` in colour, and makes the navy versions used behind white text in `public/images/navy`.
+- **Logo:** the files in `public/brand` use orange in place of the original cyan. The original logo is untouched in `source-assets`.
+- **Pictures:** `npm run media` rebuilds the film frames. `python3 scripts/grade-photos.py` copies `source-assets/photos` to `public/images/photo` in colour, and turns teal props orange, and makes the black-and-white versions used behind white text in `public/images/dark`.
 
 ## Home page
 Scroll film with headlines (opens through slanted shutters) → four service panels → About, Questions, Request a booking → our approach → ceramic coating → Signature or Ultimate → what a full detail covers → vehicle size and prices → extras → specialist services → how to book → service area.

@@ -4,7 +4,7 @@
 .wide { grid-column: 1 / -1; }
 .fields > div > label { display: block; margin-bottom: .5rem; font-weight: 600; }
 .fields > div > label span { font-weight: 400; color: var(--muted); }
-.fields > div > input, .fields select, .fields textarea { width: 100%; min-height: 3.5rem; padding: .7rem 1.1rem; border: 1px solid #828690; border-radius: var(--radius-sm); background: #fff; transition: border-color .2s; }
+.fields > div > input, .fields select, .fields textarea { width: 100%; min-height: 3.5rem; padding: .7rem 1.1rem; border: 1px solid #85858a; border-radius: var(--radius-sm); background: #fff; transition: border-color .2s; }
 .fields > div > input:hover, .fields select:hover, .fields textarea:hover { border-color: var(--ink); }
 .fields select { appearance: none; padding-right: 3rem; text-overflow: ellipsis; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' fill='none' stroke='%23050d1d' stroke-width='2'%3E%3Cpath d='m1 1 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 1.1rem center; }
 .fields textarea { resize: vertical; }
@@ -34,6 +34,6 @@
 .summary h2 { font-size: 1.75rem; }
 .fields h2 { font-size: 1.75rem; padding-bottom: 1rem; border-bottom: 1px solid var(--line); }
 .fields h2:not(:first-child) { margin-top: 1rem; }
-.summary { border-top: 3px solid var(--cyan); }
+.summary { border-top: 3px solid var(--orange); }
 .fields > div { min-width: 0; }
-.fields > div > input, .fields select, .fields textarea { border-color: #6d757e; }
+.fields > div > input, .fields select, .fields textarea { border-color: #6f6f74; }

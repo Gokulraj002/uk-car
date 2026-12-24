@@ -21,12 +21,12 @@
 .faqs summary:hover h3 { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .3em; }
 .faqs summary span { flex: none; display: grid; place-items: center; width: 2.25rem; height: 2.25rem; border: 1px solid var(--line-strong); transition: transform .3s var(--ease), background-color .2s, color .2s; }
 .faqs summary span::before { content: "+"; font-size: 1.3rem; line-height: 1; }
-.faqs details[open] summary span { background: var(--cyan); color: var(--navy); transform: rotate(45deg); }
+.faqs details[open] summary span { background: var(--orange); color: var(--black); transform: rotate(45deg); }
 .faqs p { padding-bottom: 1.5rem; max-width: 46rem; color: var(--muted); }
 
 .cta { position: relative; isolation: isolate; overflow: hidden; display: flex; align-items: center; min-height: clamp(20rem, 30vw, 27rem); padding: clamp(1.75rem, 4vw, 4rem); background: var(--surface); }
 .cta img { z-index: -2; object-fit: cover; object-position: 50% 55%; }
-.cta::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, var(--navy) 8%, rgb(5 13 29 / .82) 42%, rgb(5 13 29 / .1) 90%); }
+.cta::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, var(--black) 8%, rgb(11 11 12 / .82) 42%, rgb(11 11 12 / .1) 90%); }
 .cta > div { max-width: 34rem; }
 .cta p { margin: 1rem 0 1.75rem; font-size: var(--text-lg); line-height: 1.5; color: var(--muted); }
 
@@ -39,5 +39,5 @@
 @media (max-width: 680px) {
   .cta { align-items: flex-end; min-height: 29rem; }
   .cta img { height: 62% !important; }
-  .cta::before { background: linear-gradient(to top, var(--navy) 42%, rgb(5 13 29 / 0) 80%); }
+  .cta::before { background: linear-gradient(to top, var(--black) 42%, rgb(11 11 12 / 0) 80%); }
 }

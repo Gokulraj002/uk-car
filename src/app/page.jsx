@@ -74,7 +74,7 @@ export default function Home() {
           <Link href="/about" className="btn btn-quiet">Read more</Link>
         </div>
         <div className={`dark ${styles.questions}`}>
-          <Image src="/images/navy/gloss-panel.webp" alt="" fill sizes="(max-width: 640px) 100vw, 50vw" />
+          <Image src="/images/dark/gloss-panel.webp" alt="" fill sizes="(max-width: 640px) 100vw, 50vw" />
           <h2>Questions</h2>
           <ul>{faqs.slice(0, 5).map((f) => <li key={f.q}><Link href="/faqs">{f.q}</Link></li>)}</ul>
           <Link href="/faqs" className="btn btn-quiet">See the answers</Link>
@@ -99,7 +99,7 @@ export default function Home() {
       </section>
 
       <section className={`dark ${styles.wide}`} aria-labelledby="ceramic-title">
-        <div className="wipe" data-reveal><Image src="/images/navy/droplet.webp" alt="Single water droplet on a gloss-black surface" fill sizes="100vw" /></div>
+        <div className="wipe" data-reveal><Image src="/images/dark/droplet.webp" alt="Single water droplet on a gloss-black surface" fill sizes="100vw" /></div>
         <div>
           <p className="eyebrow">Ceramic coating</p>
           <h2 id="ceramic-title">Three years or <em>seven.</em></h2>
