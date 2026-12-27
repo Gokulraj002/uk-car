@@ -2,6 +2,7 @@ import { AreaMap } from "@/components/sections/area/Area";
 import { CtaBand } from "@/components/ui/CtaBand";
 import { PageHead } from "@/components/ui/PageHead";
 import { pageMetadata } from "@/lib/metadata";
+import { TextList } from "@/lib/text";
 
 export const metadata = pageMetadata({
   path: "/areas",
@@ -13,18 +14,12 @@ export const metadata = pageMetadata({
 export default function Areas() {
   return (
     <>
-      <PageHead image="/images/photo/page-areas.webp" alt="A silver car travelling through an English village" trail={[{ href: "/areas", label: "Areas" }]} title="Where we travel">
-        <p>We cover Hertfordshire, Essex and surrounding areas, subject to availability.</p>
-      </PageHead>
+      <PageHead k="areas" trail={[{ href: "/areas", label: "Areas" }]} />
       <section className="section" aria-labelledby="where-title">
         <div className="split">
           <div>
             <h2 id="where-title">Planning <em>your visit.</em></h2>
-            <ul className="ticks" style={{ marginTop: "1.25rem" }}>
-              <li>At your home or workplace, where suitable working conditions are available</li>
-              <li>Travel charges may apply outside the standard service area</li>
-              <li>Give us the service address with your enquiry and we will confirm availability</li>
-            </ul>
+            <TextList k="areas.points" className="ticks" style={{ marginTop: "1.25rem" }} />
           </div>
           <AreaMap />
         </div>

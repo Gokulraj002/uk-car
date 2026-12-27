@@ -8,8 +8,8 @@ export function pageMetadata({ path, title, description, image }) {
   return {
     title,
     description,
-    alternates: { canonical: path },
-    openGraph: { type: "website", locale: "en_GB", siteName: site.name, url: path, title, description, images },
-    twitter: { card: "summary_large_image", title, description, images },
+    ...(site.url && { alternates: { canonical: path } }),
+    openGraph: { type: "website", locale: "en_GB", siteName: site.name, ...(site.url && { url: path }), title, description, ...(site.url && { images }) },
+    twitter: { card: "summary_large_image", title, description, ...(site.url && { images }) },
   };
 }

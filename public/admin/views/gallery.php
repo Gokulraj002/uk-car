@@ -1,5 +1,5 @@
 <?php $list = query('SELECT * FROM gallery ORDER BY id DESC')->fetchAll() ?>
-<p>Photos of your own work. The section appears on the home page once there is at least one pair.</p>
+<p class="hint lead">Photos of your own work. The section appears on the home page once there is at least one pair.</p>
 <form method="post" action="/admin/?page=gallery" enctype="multipart/form-data" class="card grid">
   <?= csrf() ?>
   <h2 class="wide">Add a pair</h2>

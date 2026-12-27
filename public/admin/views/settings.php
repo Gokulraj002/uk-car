@@ -1,5 +1,5 @@
 <?php $s = settings(); $v = fn($key) => 'name="' . $key . '" value="' . h($s[$key] ?? '') . '"' ?>
-<p>Anything left empty stays hidden on the website.</p>
+<p class="hint lead">Anything left empty stays hidden on the website.</p>
 <form method="post" action="/admin/?page=settings" class="card grid">
   <?= csrf() ?>
   <h2 class="wide">Shown on the website</h2>

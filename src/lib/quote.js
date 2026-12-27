@@ -1,4 +1,4 @@
-import { extras as builtExtras, services as builtServices, sizes, specialist } from "@/content/services";
+import { extras as builtExtras, services as builtServices, sizes } from "@/content/services";
 
 export const isCovered = (service, extra) => {
   if (!service?.covers) return false;
@@ -13,7 +13,7 @@ export const isUpgrade = (service, extra) =>
   !!extra.coating && !isCovered(service, extra) && !!service?.covers?.some((c) => /^ceramic-\d$/.test(c));
 
 /** `live` holds the current services and extras (see lib/live). api/lib/quote.php does the same sum. */
-export function getQuote({ services, extras }, serviceId, sizeId, extraIds) {
+export function getQuote({ services, specialist, extras }, serviceId, sizeId, extraIds) {
   const service = services.find((s) => s.id === serviceId);
   const quote = { min: 0, max: 0, unpriced: [] };
 
@@ -47,8 +47,8 @@ export const range = (min, max) => (min === max ? money(min) : `${money(min)} to
 
 export const formatQuote = (q) => (q.max === 0 ? "Price on request" : range(q.min, q.max));
 
-export const serviceName = (id) =>
-  builtServices.find((s) => s.id === id)?.name ?? specialist.find((s) => s.id === id)?.name;
+/** Undefined when the service is hidden or does not exist. */
+export const serviceName = (id, { services, specialist }) => [...services, ...specialist].find((s) => s.id === id)?.name;
 
 export const sizeLabel = (id) => sizes.find((s) => s.id === id)?.label;
 

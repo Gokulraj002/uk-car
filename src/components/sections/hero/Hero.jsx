@@ -2,18 +2,19 @@
 
 import Link from "next/link";
 import { useCallback, useRef } from "react";
+import { Text } from "@/lib/text";
 import { useScrollFrames } from "@/hooks/useScrollFrames";
 import styles from "./Hero.module.css";
 
 /** Chapter ends match the cuts in the film. */
 const chapters = [
   {
-    end: 0.26,
+    end: 0.206,
     content: (
       <>
         <h1>
-          Precision in every detail.{" "}
-          <span>Mobile car detailing and ceramic coating across Hertfordshire and Essex.</span>
+          <Text k="hero.title" />{" "}
+          <span><Text k="hero.text" /></span>
         </h1>
         <div className="actions">
           <Link href="/quote" className="btn">Request a booking</Link>
@@ -22,15 +23,15 @@ const chapters = [
       </>
     ),
   },
-  { end: 0.516, content: <><h2>Maintain</h2><p>Snow foam, a safe hand wash and careful interior cleaning.</p></> },
-  { end: 0.65, content: <><h2>Enhance</h2><p>Detailing and machine polishing to restore gloss and clarity.</p></> },
-  { end: 0.79, content: <><h2>Protect</h2><p>Ceramic coating for up to seven years, with a 10H system.</p></> },
+  { end: 0.423, content: <><h2><Text k="hero.2.title" /></h2><p><Text k="hero.2.text" /></p></> },
+  { end: 0.579, content: <><h2><Text k="hero.3.title" /></h2><p><Text k="hero.3.text" /></p></> },
+  { end: 0.773, content: <><h2><Text k="hero.4.title" /></h2><p><Text k="hero.4.text" /></p></> },
   {
     end: 1,
     content: (
       <>
-        <h2>We come to you</h2>
-        <p>At your home or workplace, where suitable working conditions are available.</p>
+        <h2><Text k="hero.5.title" /></h2>
+        <p><Text k="hero.5.text" /></p>
         <div className="actions"><Link href="/quote" className="btn">Request a booking</Link></div>
       </>
     ),
@@ -62,17 +63,21 @@ export function Hero() {
     });
   }, []);
 
-  useScrollFrames({ track, canvas, name: "hero", count: 162, onProgress });
+  useScrollFrames({ track, canvas, name: "orange", count: 104, onProgress });
 
   return (
+    <>
+      {/* The first part of the film starts downloading with the page, not after the scripts */}
+      <link rel="preload" as="fetch" href="/frames/orange-sm/1.bin" media="(max-width: 760px)" crossOrigin="anonymous" fetchPriority="low" />
+      <link rel="preload" as="fetch" href="/frames/orange/1.bin" media="(min-width: 760.1px)" crossOrigin="anonymous" fetchPriority="low" />
     <section id="top" data-hides-quote ref={track} className={`dark ${styles.track}`} aria-label="Introduction">
       <div className={styles.stage}>
         <div className={styles.screen}>
           <picture>
-            <source media="(max-width: 760px)" srcSet="/frames/hero-sm/001.webp" />
+            <source media="(max-width: 760px)" srcSet="/frames/orange-sm/001.webp" />
             <img
-              src="/frames/hero/001.webp"
-              alt="Black supercar with water beading across its freshly detailed paint"
+              src="/frames/orange/001.webp"
+              alt="Gloved hand polishing the rear wing of an orange sports car under studio lights"
               width={1280}
               height={720}
               fetchPriority="high"
@@ -94,5 +99,6 @@ export function Hero() {
         </div>
       </div>
     </section>
+    </>
   );
 }

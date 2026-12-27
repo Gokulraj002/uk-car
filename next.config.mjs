@@ -3,7 +3,7 @@
 const config = {
   output: "export",
   trailingSlash: true,
-  images: { unoptimized: true },
+  images: { loader: "custom", loaderFile: "./src/lib/image-loader.js", deviceSizes: [480, 828, 1600], imageSizes: [] },
   turbopack: { root: import.meta.dirname },
 };
 

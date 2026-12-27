@@ -1,15 +1,42 @@
 import { useEffect, useRef } from "react";
 
-const PARALLEL_LOADS = 8;
 const PARALLEL_DECODES = 4;
 /** Decoded frames kept ready each side of the current one. */
 const WINDOW = 14;
 
-/** Coarse-to-fine order, so scrubbing works long before every frame arrives. */
-function loadOrder(count) {
-  const seen = new Set([0, count - 1]);
-  for (const step of [16, 8, 4, 2, 1]) for (let i = 0; i < count; i += step) seen.add(i);
-  return [...seen];
+/** The film is split over this many files, coarse to fine. See scripts/pack-frames.mjs. */
+const PACKS = 4;
+
+/** Reads one pack, handing over each frame as soon as it has downloaded. */
+async function readPack(url, signal, onFrame) {
+  const res = await fetch(url, { signal });
+  if (!res.ok || !res.body) return;
+  const reader = res.body.getReader();
+  let held = new Uint8Array(0);
+  let frames;
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) return;
+    const joined = new Uint8Array(held.length + value.length);
+    joined.set(held);
+    joined.set(value, held.length);
+    held = joined;
+
+    if (!frames) {
+      const view = new DataView(held.buffer);
+      if (held.length < 4 || held.length < 4 + view.getUint32(0, true) * 8) continue;
+      frames = Array.from({ length: view.getUint32(0, true) }, (_, k) => ({
+        index: view.getUint32(4 + k * 8, true),
+        size: view.getUint32(8 + k * 8, true),
+      }));
+      held = held.slice(4 + frames.length * 8);
+    }
+    while (frames.length && held.length >= frames[0].size) {
+      const { index, size } = frames.shift();
+      onFrame(index, new Blob([held.slice(0, size)], { type: "image/webp" }));
+      held = held.slice(size);
+    }
+  }
 }
 
 /**
@@ -17,7 +44,8 @@ function loadOrder(count) {
  *
  * Compressed frames are fetched once, then decoded off the main thread shortly
  * before they are needed. Only a small window stays decoded, which keeps
- * scrolling smooth and memory low on phones.
+ * scrolling smooth and memory low on phones. Between two frames it blends them,
+ * so the film moves smoothly with fewer pictures to download.
  */
 export function useScrollFrames({ track, canvas, name, count, onProgress }) {
   const report = useRef(onProgress);
@@ -55,7 +83,7 @@ export function useScrollFrames({ track, canvas, name, count, onProgress }) {
       const here = Math.round(Math.max(0, current) * last);
       const heading = Math.round(goal * last);
       for (const [i, bitmap] of ready) {
-        if (Math.abs(i - here) > WINDOW * 2 && Math.abs(i - heading) > WINDOW * 2 && i !== drawn) {
+        if (Math.abs(i - here) > WINDOW * 2 && Math.abs(i - heading) > WINDOW * 2 ) {
           bitmap.close();
           ready.delete(i);
         }
@@ -85,24 +113,41 @@ export function useScrollFrames({ track, canvas, name, count, onProgress }) {
 
     const draw = () => {
       const want = Math.max(0, current) * last;
-      let best = -1;
-      for (const i of ready.keys()) if (best < 0 || Math.abs(i - want) < Math.abs(best - want)) best = i;
-      if (best < 0 || best === drawn) return;
-      const bitmap = ready.get(best);
-      // Native size: CSS object-fit scales it to the screen on the GPU.
-      if (canvasEl.width !== bitmap.width) {
-        canvasEl.width = bitmap.width;
-        canvasEl.height = bitmap.height;
+      const before = Math.floor(want);
+      const mix = want - before;
+      let first = ready.get(before);
+      let second = mix > 0.02 ? ready.get(before + 1) : undefined;
+      let shown = first ? want : -1;
+      if (!first || (mix > 0.02 && !second)) {
+        // Not here yet: the nearest one we have.
+        let best = -1;
+        for (const i of ready.keys()) if (best < 0 || Math.abs(i - want) < Math.abs(best - want)) best = i;
+        if (best < 0) return;
+        first = ready.get(best);
+        second = undefined;
+        shown = best;
       }
-      ctx.drawImage(bitmap, 0, 0);
+      if (shown === drawn) return;
+      // Native size: CSS object-fit scales it to the screen on the GPU.
+      if (canvasEl.width !== first.width) {
+        canvasEl.width = first.width;
+        canvasEl.height = first.height;
+      }
+      ctx.globalAlpha = 1;
+      ctx.drawImage(first, 0, 0);
+      if (second) {
+        ctx.globalAlpha = mix;
+        ctx.drawImage(second, 0, 0);
+      }
       canvasEl.dataset.ready = "true";
-      drawn = best;
+      drawn = shown;
     };
 
     const tick = (now) => {
       raf = 0;
       const dt = time ? Math.min(64, now - time) : 16;
-      goal = readScroll();
+      // Comes to rest on a whole frame, so a still film is always sharp.
+      goal = Math.round(readScroll() * last) / last;
       const next = current < 0 ? goal : current + (goal - current) * (1 - Math.exp(-dt / 110));
       const settled = Math.abs(goal - next) < 0.0004;
       const moved = current !== (settled ? goal : next);
@@ -122,20 +167,19 @@ export function useScrollFrames({ track, canvas, name, count, onProgress }) {
     const load = () => {
       if (started) return;
       started = true;
-      const queue = loadOrder(count);
-      const worker = async () => {
-        for (let i = queue.shift(); i !== undefined && !abort.signal.aborted; i = queue.shift()) {
-          try {
-            const res = await fetch(`/frames/${folder}/${String(i + 1).padStart(3, "0")}.webp`, { signal: abort.signal });
-            if (!res.ok) continue;
-            blobs[i] = await res.blob();
-            wake();
-          } catch {
-            // A missing frame is skipped; its neighbour is shown instead.
-          }
-        }
+      const keep = (i, blob) => {
+        blobs[i] = blob;
+        wake();
       };
-      for (let n = 0; n < PARALLEL_LOADS; n++) void worker();
+      // On a slow or data-saving connection the first two packs are enough.
+      const net = navigator.connection;
+      const packs = net?.saveData || /2g/.test(net?.effectiveType ?? "") ? 2 : PACKS;
+      void (async () => {
+        for (let n = 1; n <= packs && !abort.signal.aborted; n++) {
+          // A pack that fails is skipped; the frames around its gaps are shown instead.
+          await readPack(`/frames/${folder}/${n}.bin`, abort.signal, keep).catch(() => {});
+        }
+      })();
     };
 
     const near = new IntersectionObserver(([entry]) => entry.isIntersecting && load(), { rootMargin: "120% 0px" });

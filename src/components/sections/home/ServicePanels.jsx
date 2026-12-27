@@ -1,35 +1,37 @@
-import Image from "next/image";
+"use client";
+
 import Link from "next/link";
-import { pageById, serviceHref } from "@/content/pages";
-import { LiveText } from "@/lib/live";
+import { serviceHref } from "@/content/pages";
+import { LiveText, useLive } from "@/lib/live";
+import { Photo, Text } from "@/lib/text";
 import styles from "./Home.module.css";
 
 const panels = [
-  { title: "Enhance", image: "/images/dark/detail-enhancement.webp", ids: ["enhancement", "tinting"] },
-  { title: "Protect", image: "/images/dark/water-beading.webp", ids: ["signature", "ultimate", "ppf-front", "ppf-interior"] },
-  { title: "Maintain", image: "/images/dark/foam-side.webp", ids: ["mini-valet", "deep-clean", "coating-maintenance"] },
-  { title: "Restore", image: "/images/dark/headlight.webp", ids: ["headlights", "old-paint", "classic"] },
+  { id: "enhance", ids: ["enhancement", "tinting"] },
+  { id: "protect", ids: ["signature", "ultimate", "ppf-front", "ppf-interior"] },
+  { id: "maintain", ids: ["mini-valet", "deep-clean", "coating-maintenance"] },
+  { id: "restore", ids: ["headlights", "old-paint", "classic"] },
 ];
 
 /** Four tall picture panels. The one you point at, or tab into, opens up. */
 export function ServicePanels() {
+  const { pages } = useLive();
   return (
     <section id="services" className={styles.services} aria-labelledby="services-title">
       <div className={styles.servicesHead}>
-        <h2 id="services-title">Enhance, protect, maintain, <em>restore.</em></h2>
+        <h2 id="services-title"><Text k="panels.title" /></h2>
         <Link href="/prices" className="link"><LiveText text="Guide prices from {coating-maintenance}" /></Link>
       </div>
       <div className={styles.panels}>
-        {panels.map((p) => (
-          <article key={p.title} className={`dark ${styles.panel}`}>
-            <Image src={p.image} alt="" fill sizes="(max-width: 1000px) 100vw, 45vw" />
+        {panels.map(({ id, ids }) => (
+          <article key={id} className={`dark ${styles.panel}`}>
+            <Photo k={`panel.${id}.photo`} decorative fill sizes="(max-width: 1000px) 100vw, 45vw" />
             <div>
-              <h3>{p.title}</h3>
+              <h3><Text k={`panel.${id}`} /></h3>
               <ul>
-                {p.ids.map((id) => {
-                  const page = pageById(id);
-                  return <li key={id}><Link href={serviceHref(page)}>{page.label}</Link></li>;
-                })}
+                {pages.filter((p) => (p.panel ? p.panel === id : ids.includes(p.id))).map((p) => (
+                  <li key={p.id}><Link href={serviceHref(p)}>{p.label}</Link></li>
+                ))}
               </ul>
             </div>
           </article>

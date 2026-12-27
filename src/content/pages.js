@@ -5,13 +5,6 @@ import { services, specialist } from "./services";
  * content PDF in source-assets. Prices and inclusions stay in services.js.
  */
 
-/** How every booking works, shown on the home page and each service page. */
-export const bookingSteps = [
-  { title: "Choose your service", text: "Pick a service and your vehicle size, and add any optional extras." },
-  { title: "Send your details", text: "Give us your vehicle details, the service address and your preferred date." },
-  { title: "We confirm", text: "Every booking is subject to our confirmation. We agree the final price with you before work begins." },
-];
-
 // id: matches the id in services.js. group: "package" or "specialist".
 // label: short name for menus and cards. suits: one line on which cars or owners it suits.
 // more: second paragraph of "About this service". covers: what specialist work includes.
@@ -52,8 +45,8 @@ export const servicePages = [
     intro: "A premium package for an exceptional finish and extended protection, with a 7-year, 10H ceramic coating and added protection for wheels, glass and selected interior surfaces.",
     suits: "Owners who want an exceptional finish and extended protection.",
     more: "Inside, leather, fabric and Alcantara are cleaned and protected, with stain resistance and UV protection. Engine bay cleaning and dressing, odour treatment and exhaust tip polishing are part of the package too.",
-    image: "/images/photo/detail-ultimate.webp",
-    alt: "Applying ceramic coating with a soft pad",
+    image: "/images/photo/ceramic-application.webp",
+    alt: "Applying ceramic coating to a green Aston Martin bonnet",
     points: ["7-year, 10H ceramic coating", "Wheels and glass coated", "Interior protection included"],
     extras: ["anti-fog", "air-con", "roof", "rain-repellent"],
     faqs: [
@@ -75,8 +68,8 @@ export const servicePages = [
     intro: "Machine polishing designed to improve paint clarity, restore gloss and reduce the appearance of light swirl marks and minor surface imperfections.",
     suits: "Cars that need more than a standard clean, but not extensive multi-stage correction.",
     more: "Before polishing, the car has a snow foam pre-wash and a safe hand wash, and surface contaminants are removed, with clay bar treatment where required. It is finished with premium wax, or you can upgrade to a ceramic coating.",
-    image: "/images/photo/detail-enhancement.webp",
-    alt: "Machine polishing a silver body panel",
+    image: "/images/photo/machine-polish.webp",
+    alt: "Machine polishing a dark blue Porsche bonnet",
     points: ["Single-stage machine polish", "Premium wax protection", "Interior cleaned too"],
     extras: ["ceramic-1", "ceramic-3", "ceramic-7", "ceramic-wheel"],
     faqs: [
@@ -98,8 +91,8 @@ export const servicePages = [
     intro: "A thorough clean to remove built-up dirt, refresh interior surfaces and improve the overall presentation of your vehicle.",
     suits: "Cars that need more attention than a standard maintenance valet.",
     more: "Seats, upholstery, carpets and mats are cleaned along with the dashboard, trim, pedals and controls. Outside, the car has a pre-wash, snow foam and a detailed hand wash, and is finished with tyre dressing and protective wax.",
-    image: "/images/photo/detail-deep-clean.webp",
-    alt: "Rinsing foam off an alloy wheel",
+    image: "/images/photo/bmw-leather-clean.webp",
+    alt: "Deep cleaning a burgundy BMW M5 leather seat with a soft brush",
     points: ["Seats, carpets and mats", "Detailed hand wash", "Protective wax"],
     extras: ["wet-vac", "ozone", "air-con", "leather-fabric"],
     faqs: [
@@ -144,8 +137,8 @@ export const servicePages = [
     intro: "A specialist maintenance service for vehicles with existing ceramic protection, using suitable pH-neutral products and safe washing techniques.",
     suits: "Cars with existing ceramic protection.",
     more: "The wash uses a snow foam pre-wash and a ceramic-safe contact wash. We also check the condition of the coating by eye, maintain the glass, door shuts and exhaust tips, and clean the interior.",
-    image: "/images/photo/detail-coating-maintenance.webp",
-    alt: "Foam on the side mirror and door",
+    image: "/images/photo/maintenance-rinse.webp",
+    alt: "Water beading on a blue Porsche wing mirror during a rinse",
     points: ["pH-neutral products", "Visual coating check", "Interior included"],
     extras: ["rain-repellent", "anti-fog", "air-con", "leather-fabric"],
     faqs: [
@@ -189,8 +182,8 @@ export const servicePages = [
     intro: "Transparent protective film for suitable interior surfaces, helping reduce scratches and scuffs on high-contact areas.",
     suits: "Interior surfaces that are touched often.",
     more: "We assess the surfaces in your vehicle, then quote for the materials and work required.",
-    image: "/images/photo/detail-ppf-interior.webp",
-    alt: "Leather seats and centre console",
+    image: "/images/photo/range-rover-ppf.webp",
+    alt: "Applying clear protective film to the centre console of a right-hand-drive Range Rover",
     points: ["Transparent film", "High-contact areas", "Quoted for your vehicle"],
     covers: { title: "Areas it can cover", items: ["Centre consoles", "Gloss-black trim", "Touch-sensitive surfaces", "Decorative panels"] },
     faqs: [
@@ -255,8 +248,8 @@ export const servicePages = [
     intro: "A service for dull, weathered or oxidised paintwork, planned around the condition of the paint.",
     suits: "Paintwork that is dull, weathered or oxidised.",
     more: "The work is planned around the condition of the paint, so we inspect it before giving you a price.",
-    image: "/images/photo/detail-old-paint.webp",
-    alt: "Buffing paint with a microfibre cloth",
+    image: "/images/photo/jaguar-paint-correction.webp",
+    alt: "Illustration of swirl marks and polished paint side by side on a black Jaguar bonnet",
     points: ["Dull paint", "Weathered paint", "Oxidised paint"],
     covers: { title: "Work may include", items: ["Inspection", "Decontamination", "Machine polishing", "Gloss enhancement", "Protective wax or ceramic coating"] },
     faqs: [
@@ -293,7 +286,8 @@ export const packagePages = servicePages.filter((p) => p.group === "package");
 export const specialistPages = servicePages.filter((p) => p.group === "specialist");
 export const pageById = (id) => servicePages.find((p) => p.id === id);
 export const pageBySlug = (slug) => servicePages.find((p) => p.slug === slug);
-export const serviceHref = (p) => `/services/${p.slug}`;
+/** Services added in the admin panel have no page of their own in the build, so they share one. */
+export const serviceHref = (p) => (p.slug ? `/services/${p.slug}` : `/services/more?service=${p.id}`);
 
 /** "From £44", or the wording used for work that is quoted individually. */
 export function priceLabel(id, from = services) {

@@ -11,9 +11,10 @@ import styles from "./service.module.css";
 /** Vehicle size, price and the way to book, at the top of each service page. */
 export function PriceCard({ id }) {
   const { size } = useQuote();
-  const { services } = useLive();
+  const { services, pages } = useLive();
   const service = services.find((s) => s.id === id);
   const prices = service?.prices;
+  const hasList = service ? service.exterior.length + service.interior.length > 0 : pages.find((p) => p.id === id)?.covers;
   const price = prices && size !== "van" ? money(prices[size]) : null;
 
   return (
@@ -25,7 +26,7 @@ export function PriceCard({ id }) {
       </p>
       <div className="actions">
         <QuoteLink service={id}>{price ? "Get this quote" : "Ask for a price"}</QuoteLink>
-        <a href="#included" className="btn btn-quiet">{service ? "What is included" : "What it covers"}</a>
+        {hasList && <a href="#included" className="btn btn-quiet">{service ? "What is included" : "What it covers"}</a>}
       </div>
       <p className={styles.small}>We confirm the final price with you before any work begins.</p>
     </div>

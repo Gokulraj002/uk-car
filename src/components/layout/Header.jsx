@@ -5,15 +5,15 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { nav } from "@/config/site";
-import { packagePages, serviceHref, specialistPages } from "@/content/pages";
+import { serviceHref } from "@/content/pages";
+import { usePages } from "@/lib/live";
 import styles from "./Header.module.css";
 
-const groups = [
-  { title: "Packages", href: "/services/packages", pages: packagePages },
-  { title: "Specialist services", href: "/services/specialist", pages: specialistPages },
-];
-
 export function Header() {
+  const groups = [
+    { title: "Packages", href: "/services/packages", pages: usePages("package") },
+    { title: "Specialist services", href: "/services/specialist", pages: usePages("specialist") },
+  ];
   const path = usePathname().replace(/(.)\/$/, "$1");
   const [open, setOpen] = useState(false);
   const [services, setServices] = useState(false);
@@ -82,7 +82,7 @@ export function Header() {
             <div id="services-menu" className={styles.menu} data-open={services}>
               {groups.map((g) => (
                 <div key={g.title}>
-                  <p><Link className="link" href={g.href} onClick={close}>{g.title} ↗</Link></p>
+                  <p><Link className="link" href={g.href} onClick={close}>{g.title}</Link></p>
                   <ul>
                     {g.pages.map((p) => (
                       <li key={p.id}><Link href={serviceHref(p)} aria-current={current(serviceHref(p))} onClick={close}>{p.label}</Link></li>

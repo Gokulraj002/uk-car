@@ -1,7 +1,6 @@
 import { CtaBand } from "@/components/ui/CtaBand";
 import { FaqList } from "@/components/ui/FaqList";
 import { PageHead } from "@/components/ui/PageHead";
-import { faqs } from "@/content/faqs";
 import { pageMetadata } from "@/lib/metadata";
 
 export const metadata = pageMetadata({
@@ -14,17 +13,15 @@ export const metadata = pageMetadata({
 export default function Faqs() {
   return (
     <>
-      <PageHead image="/images/photo/page-faqs.webp" alt="Microfibre towels and brushes prepared for detailing" trail={[{ href: "/faqs", label: "FAQs" }]} title="Your questions">
-        <p>How we price your car, how booking works and how to look after the finish.</p>
-      </PageHead>
+      <PageHead k="faqs-page" trail={[{ href: "/faqs", label: "FAQs" }]} />
       <section className="section" aria-label="Questions and answers">
         <div className="split">
           <div><p className="eyebrow">Before your visit</p><h2>Prices &amp; <em>booking.</em></h2></div>
-          <FaqList items={[...faqs.slice(0, 3), faqs[6]]} schema={faqs} />
+          <FaqList k="faqs" group="booking" schema />
         </div>
         <div className="split" style={{ marginTop: "var(--section)" }}>
           <div><p className="eyebrow">Aftercare</p><h2>Paint &amp; <em>protection.</em></h2></div>
-          <FaqList items={faqs.slice(3, 6)} />
+          <FaqList k="faqs" group="care" />
         </div>
       </section>
       <CtaBand title="Ready to book?" text="Send your vehicle details and a preferred date. We agree the final price with you before work begins." />

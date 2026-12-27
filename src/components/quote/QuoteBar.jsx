@@ -34,7 +34,7 @@ export function QuoteBar() {
   return (
     <div className={`dark ${styles.bar}`} data-visible={visible} inert={!visible}>
       <div className={styles.text}>
-        <span className={styles.name}>{serviceName(service) ?? "Extras only"}</span>
+        <span className={styles.name}>{serviceName(service, live) ?? "Extras only"}</span>
         <span className={styles.meta}>
           {sizeLabel(size)}
           {extras.length > 0 && `, ${extras.length} ${extras.length === 1 ? "extra" : "extras"}`}

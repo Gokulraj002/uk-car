@@ -1,5 +1,5 @@
 <?php $list = query('SELECT id, email, created_at FROM admins ORDER BY id')->fetchAll() ?>
-<div class="columns">
+<div class="split even">
   <form method="post" action="/admin/?page=account" class="card stack">
     <?= csrf() ?>
     <h2>Change your password</h2>
@@ -20,7 +20,7 @@
     <button name="do" value="add">Add admin</button>
   </form>
 </div>
-<h2>Admins</h2>
+<h2 class="group">Everyone with access</h2>
 <div class="tiles">
 <?php foreach ($list as $a): ?>
   <article class="card">

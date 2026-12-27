@@ -2,7 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useQuote } from "@/components/quote/QuoteProvider";
-import { packagePages, specialistPages } from "@/content/pages";
+import { usePages } from "@/lib/live";
 import styles from "./Home.module.css";
 
 const fields = [
@@ -14,6 +14,8 @@ const fields = [
 /** First step of a booking. The answers carry over to the full form on /quote. */
 export function QuickBooking() {
   const { service, setService, setDraft } = useQuote();
+  const packages = usePages("package");
+  const specialist = usePages("specialist");
   const router = useRouter();
 
   function next(event) {
@@ -35,12 +37,12 @@ export function QuickBooking() {
         <label htmlFor="quick-service">Service</label>
         <select id="quick-service" value={service} onChange={(e) => setService(e.target.value)}>
           <option value="">Choose a service</option>
-          <optgroup label="Packages">{packagePages.map((p) => <option key={p.id} value={p.id}>{p.label}</option>)}</optgroup>
-          <optgroup label="Specialist services">{specialistPages.map((p) => <option key={p.id} value={p.id}>{p.label}</option>)}</optgroup>
+          <optgroup label="Packages">{packages.map((p) => <option key={p.id} value={p.id}>{p.label}</option>)}</optgroup>
+          <optgroup label="Specialist services">{specialist.map((p) => <option key={p.id} value={p.id}>{p.label}</option>)}</optgroup>
         </select>
       </div>
-      <button type="submit">Continue</button>
-      <p>Next: your vehicle, address and preferred date.</p>
+      <button className="btn" type="submit">Continue to vehicle details</button>
+      <p>Choose your address and preferred date on the next page.</p>
     </form>
   );
 }

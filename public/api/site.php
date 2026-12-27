@@ -1,7 +1,8 @@
 <?php
-// Current prices, extras, contact details, photos and reviews for the public site.
+// Current services, prices, text, photos, extras, contact details and reviews for the public site.
 declare(strict_types=1);
 require __DIR__ . '/lib/app.php';
+require __DIR__ . '/lib/content.php';
 
 try {
     $settings = settings();
@@ -10,12 +11,11 @@ try {
         $contact[$key] = ($settings[$key] ?? '') === '' ? null : $settings[$key];
     }
 
-    $prices = [];
-    foreach (query("SELECT * FROM services WHERE kind = 'package' ORDER BY sort") as $s) {
-        $prices[$s['id']] = $s['price_small'] === null ? null : [
-            'small' => $s['price_small'], 'medium' => $s['price_medium'], 'large' => $s['price_large'], 'xl' => $s['price_xl'],
-        ];
-    }
+    $services = array_map(fn($s) => [
+        'id' => $s['id'], 'kind' => $s['kind'], 'name' => $s['name'], 'covers' => json_decode($s['covers'], true) ?: [],
+        'prices' => $s['price_small'] === null ? null : ['small' => $s['price_small'], 'medium' => $s['price_medium'], 'large' => $s['price_large'], 'xl' => $s['price_xl']],
+    ], query('SELECT * FROM services ORDER BY sort, id')->fetchAll());
+    $text = (object) contents();
 
     $extras = array_map(fn($e) => [
         'id' => $e['id'],
@@ -32,7 +32,7 @@ try {
     );
     $reviews = query('SELECT name, vehicle, body AS text, source FROM reviews WHERE visible = 1 ORDER BY id DESC')->fetchAll();
 
-    send_json(compact('contact', 'prices', 'extras', 'gallery', 'reviews'));
+    send_json(compact('contact', 'services', 'text', 'extras', 'gallery', 'reviews'));
 } catch (Throwable $e) {
     error_log('Detail Circuit site data: ' . $e->getMessage());
     send_json(['error' => 'Site data is not available.'], 503);

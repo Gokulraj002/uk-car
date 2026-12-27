@@ -1,10 +1,13 @@
+"use client";
+
 import Link from "next/link";
 import { serviceHref } from "@/content/pages";
-import { PriceLabel } from "@/lib/live";
+import { PriceLabel, usePages } from "@/lib/live";
 import styles from "./ServiceLinks.module.css";
 
-/** Plain list of services with their price line. */
-export function ServiceLinks({ pages }) {
+/** Plain list of the services of one kind, with their price line. */
+export function ServiceLinks({ group }) {
+  const pages = usePages(group);
   return (
     <ul className={styles.links}>
       {pages.map((p) => (

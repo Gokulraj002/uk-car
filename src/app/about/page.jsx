@@ -1,9 +1,9 @@
-import Image from "next/image";
 import Link from "next/link";
 import styles from "@/components/sections/home/Home.module.css";
 import { CtaBand } from "@/components/ui/CtaBand";
 import { PageHead } from "@/components/ui/PageHead";
 import { pageMetadata } from "@/lib/metadata";
+import { Paragraphs, Photo, Text, TextList } from "@/lib/text";
 
 export const metadata = pageMetadata({
   path: "/about",
@@ -15,42 +15,25 @@ export const metadata = pageMetadata({
 export default function About() {
   return (
     <>
-      <PageHead image="/images/photo/page-about.webp" alt="A detailer brushing a chrome grille" trail={[{ href: "/about", label: "About" }]} title="Precision in every detail">
-        <p>
-          Detail Circuit is a professional vehicle detailing and automotive protection company specialising in premium
-          car care, paint enhancement, ceramic coatings and vehicle restoration.
-        </p>
-      </PageHead>
+      <PageHead k="about" trail={[{ href: "/about", label: "About" }]} />
       <section className="section" aria-label="Our approach">
         <div className={styles.feature}>
-          <div className={`wipe ${styles.picture}`} data-reveal><Image src="/images/photo/detail-old-paint.webp" alt="Finishing silver paint with a microfibre cloth" fill sizes="(max-width: 1000px) 100vw, 640px" /></div>
+          <div className={`wipe ${styles.picture}`} data-reveal><Photo k="about.aim.photo" fill sizes="(max-width: 1000px) 100vw, 640px" /></div>
           <div>
-            <h2>Our <em>aim.</em></h2>
-            <p>
-              To improve and preserve the appearance of vehicles through professional detailing methods, quality products
-              and careful attention to detail. Our services range from routine maintenance valeting to advanced paint
-              enhancement, ceramic protection and specialist restoration.
-            </p>
-            <ul className="ticks">
-              <li>Quality workmanship</li>
-              <li>Professional products</li>
-              <li>Attention to every detail</li>
-            </ul>
+            <h2><Text k="about.aim.title" /></h2>
+            <Paragraphs k="about.aim.text" />
+            <TextList k="about.aim.points" className="ticks" />
             <div className="actions"><Link href="/services" className="btn">See all services</Link></div>
           </div>
         </div>
       </section>
       <section className="section raised" aria-labelledby="mobile-title">
         <div className="split">
-          <h2 id="mobile-title">We come to you</h2>
-          <p className="lead">
-            We provide mobile vehicle detailing across Hertfordshire, Essex and surrounding areas, subject to
-            availability. Work can be carried out at your home or workplace, where suitable working conditions are
-            available. Travel charges may apply outside the standard service area.
-          </p>
+          <h2 id="mobile-title"><Text k="about.mobile.title" /></h2>
+          <div><Paragraphs k="about.mobile.text" className="lead" /></div>
         </div>
       </section>
-      <CtaBand title="Get a price for your car" text="Send your vehicle details and a preferred date. We agree the final price with you before work begins." />
+      <CtaBand />
     </>
   );
 }

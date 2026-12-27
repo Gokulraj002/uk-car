@@ -3,12 +3,14 @@
 import Image from "next/image";
 import Link from "next/link";
 import { nav, telHref } from "@/config/site";
-import { packagePages, serviceHref, specialistPages } from "@/content/pages";
-import { useLive } from "@/lib/live";
+import { serviceHref } from "@/content/pages";
+import { useLive, usePages } from "@/lib/live";
 import styles from "./Footer.module.css";
 
 export function Footer() {
   const { site } = useLive();
+  const packages = usePages("package");
+  const specialist = usePages("specialist");
   const contact = [
     site.phone && { href: telHref(site.phone), label: site.phone },
     site.email && { href: `mailto:${site.email}`, label: site.email },
@@ -17,8 +19,8 @@ export function Footer() {
   ].filter((c) => !!c);
 
   const columns = [
-    { title: "Packages", links: packagePages.map((p) => ({ href: serviceHref(p), label: p.label })) },
-    { title: "Protection and restoration", links: specialistPages.map((p) => ({ href: serviceHref(p), label: p.label })) },
+    { title: "Packages", links: packages.map((p) => ({ href: serviceHref(p), label: p.label })) },
+    { title: "Protection and restoration", links: specialist.map((p) => ({ href: serviceHref(p), label: p.label })) },
     {
       title: "Detail Circuit",
       links: [

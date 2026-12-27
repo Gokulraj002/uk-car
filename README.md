@@ -5,7 +5,7 @@ Next.js (App Router), React, JavaScript, CSS Modules. No animation libraries.
 ```bash
 npm install
 npm run dev      # work on the design (no PHP, so the built-in prices show)
-npm run build    # makes the finished site in out/
+npm run build    # makes the finished site in out/, and the files to upload in hostinger/
 npm run start    # runs out/ with PHP at http://localhost:3000
 ```
 

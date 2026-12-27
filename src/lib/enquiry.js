@@ -3,7 +3,8 @@ import { formatQuote, getQuote, isCovered, serviceName, sizeLabel } from "./quot
 const MAX = { name: 100, phone: 30, email: 200, vehicle: 120, address: 300, date: 10, notes: 2000 };
 
 /** Checks the form before it is sent. api/enquiry.php repeats these checks. */
-export function parseEnquiry(input, { extras }) {
+export function parseEnquiry(input, live) {
+  const { extras } = live;
   const raw = input && typeof input === "object" ? input : {};
   const text = (key) => (typeof raw[key] === "string" ? raw[key].trim().slice(0, MAX[key]) : "");
 
@@ -21,7 +22,7 @@ export function parseEnquiry(input, { extras }) {
   };
 
   const errors = {};
-  if (!serviceName(data.service)) errors.service = "Choose a service.";
+  if (!serviceName(data.service, live)) errors.service = "Choose a service.";
   if (!sizeLabel(data.size)) errors.size = "Choose a vehicle size.";
   if (!data.name) errors.name = "Enter your name.";
   const digits = data.phone.replace(/\D/g, "");
@@ -42,7 +43,7 @@ export function enquiryText(d, live) {
     ? new Date(`${d.date}T12:00:00Z`).toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", year: "numeric" })
     : "Flexible";
   return [
-    `Service: ${serviceName(d.service)}`,
+    `Service: ${serviceName(d.service, live)}`,
     `Vehicle: ${d.vehicle} (${sizeLabel(d.size)})`,
     `Extras: ${picked.join(", ") || "None"}`,
     `Guide price: ${formatQuote(quote)}`,

@@ -1,5 +1,5 @@
 <?php $list = query('SELECT * FROM reviews ORDER BY id DESC')->fetchAll() ?>
-<p>Only add real reviews, with the customer's permission. The section appears on the home page once there is at least one.</p>
+<p class="hint lead">Only add real reviews, with the customer's permission. The section appears on the home page once there is at least one.</p>
 <form method="post" action="/admin/?page=reviews" class="card grid">
   <?= csrf() ?>
   <h2 class="wide">Add a review</h2>

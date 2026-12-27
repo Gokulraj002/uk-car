@@ -3,7 +3,6 @@ import { PriceList } from "@/components/sections/prices/PriceList";
 import { ServiceLinks } from "@/components/sections/prices/ServiceLinks";
 import { CtaBand } from "@/components/ui/CtaBand";
 import { PageHead } from "@/components/ui/PageHead";
-import { specialistPages } from "@/content/pages";
 import { pageMetadata } from "@/lib/metadata";
 
 export const metadata = pageMetadata({
@@ -16,9 +15,7 @@ export const metadata = pageMetadata({
 export default function Prices() {
   return (
     <>
-      <PageHead image="/images/photo/page-prices.webp" alt="A hatchback, saloon and SUV side by side" compact trail={[{ href: "/prices", label: "Prices" }]} title="Car detailing prices">
-        <p>Choose your vehicle size, add a package and any extras, and your quote totals up as you go.</p>
-      </PageHead>
+      <PageHead k="prices" compact trail={[{ href: "/prices", label: "Prices" }]} />
       <section className="section" aria-label="Package prices">
         <PriceList />
         <p className="note">
@@ -30,7 +27,7 @@ export default function Prices() {
       <section className="section" aria-labelledby="specialist-title">
         <div className="split">
           <div><h2 id="specialist-title">Priced for your car</h2><p className="note">Assessed and quoted individually according to the vehicle, materials and work required.</p></div>
-          <div className="card" style={{ padding: ".25rem 1.5rem" }}><ServiceLinks pages={specialistPages} /></div>
+          <div className="card" style={{ padding: ".25rem 1.5rem" }}><ServiceLinks group="specialist" /></div>
         </div>
       </section>
       <CtaBand title="Ready to book?" text="Send your details and we will confirm availability and the final figure." />

@@ -1,5 +1,5 @@
 <p>This page appears once, until the first admin account exists.</p>
-<form method="post" action="/admin/" class="card stack">
+<form method="post" action="/admin/" class="stack">
   <?= csrf() ?>
   <label>Setup key <small>The setup_key you wrote in detail-circuit-config.php</small><input type="password" name="setup_key" autocomplete="off" required></label>
   <label>Your email <input type="email" name="email" autocomplete="username" required></label>

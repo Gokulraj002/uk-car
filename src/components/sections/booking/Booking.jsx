@@ -4,7 +4,6 @@ import { useEffect, useRef, useState } from "react";
 import { SizePicker } from "@/components/quote/SizePicker";
 import { useQuote } from "@/components/quote/QuoteProvider";
 import { telHref } from "@/config/site";
-import { specialist } from "@/content/services";
 import { useLive } from "@/lib/live";
 import { enquiryText, parseEnquiry } from "@/lib/enquiry";
 import { formatQuote, getQuote, isCovered, range } from "@/lib/quote";
@@ -21,7 +20,7 @@ const fields = [
 export function Booking() {
   const { service, setService, size, extras, toggleExtra, draft } = useQuote();
   const live = useLive();
-  const { site, services, extras: allExtras } = live;
+  const { site, services, specialist, extras: allExtras } = live;
   const [status, setStatus] = useState("idle");
   const [errors, setErrors] = useState({});
   const [sent, setSent] = useState(null);

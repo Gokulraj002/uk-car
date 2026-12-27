@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ServiceCard } from "@/components/service/ServiceCard";
+import { AddedServices } from "@/components/service/ServiceGrid";
 import { PageHead } from "@/components/ui/PageHead";
 import { CtaBand } from "@/components/ui/CtaBand";
 import { specialistPages } from "@/content/pages";
@@ -15,19 +16,18 @@ export const metadata = pageMetadata({
 export default function Specialist() {
   return (
     <>
-      <PageHead title="Specialist services" image="/images/photo/page-specialist.webp" alt="A detailer fitting transparent paint protection film"
-        trail={[{ href: "/services", label: "Services" }, { href: "/services/specialist", label: "Specialist services" }]}>
-        <p>Protect vulnerable surfaces or restore a worn finish. We quote each job individually based on the condition of your car and the materials needed.</p>
+      <PageHead k="specialist" trail={[{ href: "/services", label: "Services" }, { href: "/services/specialist", label: "Specialist services" }]}>
         <Link className="link" href="#restoration">Explore restoration</Link>
       </PageHead>
       <section className="section">
         <div className="section-head"><h2>Film and tint</h2></div>
-        <div className="grid-3">{specialistPages.slice(0, 3).map(page => <ServiceCard key={page.id} page={page} />)}</div>
+        <div className="grid-3">{specialistPages.slice(0, 3).map(page => <ServiceCard key={page.id} id={page.id} />)}</div>
       </section>
       <section id="restoration" className="section raised">
         <div className="section-head"><h2>Restoration</h2></div>
-        <div className="grid-3">{specialistPages.slice(3).map(page => <ServiceCard key={page.id} page={page} />)}</div>
+        <div className="grid-3">{specialistPages.slice(3).map(page => <ServiceCard key={page.id} id={page.id} />)}</div>
       </section>
+      <AddedServices group="specialist" title="More services" />
       <CtaBand title="Tell us about your car" text="Include the make, model and the area you’d like us to inspect in your enquiry." />
     </>
   );

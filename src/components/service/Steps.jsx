@@ -1,9 +1,11 @@
+import { Text } from "@/lib/text";
 import styles from "./service.module.css";
 
-export function Steps({ items }) {
+/** How every booking works. */
+export function Steps() {
   return (
     <ol className={styles.steps}>
-      {items.map((s) => <li key={s.title}><h3>{s.title}</h3><p>{s.text}</p></li>)}
+      {[1, 2, 3].map((n) => <li key={n}><h3><Text k={`steps.${n}.title`} /></h3><p><Text k={`steps.${n}.text`} /></p></li>)}
     </ol>
   );
 }

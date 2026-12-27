@@ -2,8 +2,17 @@
 // Admin panel. Every request comes through here: security first, then one view.
 declare(strict_types=1);
 require __DIR__ . '/../api/lib/app.php';
+require __DIR__ . '/../api/lib/content.php';
+require __DIR__ . '/helpers.php';
 
-const PAGES = ['enquiries' => 'Enquiries', 'prices' => 'Prices', 'gallery' => 'Before and after', 'reviews' => 'Reviews', 'settings' => 'Contact details', 'account' => 'Admins'];
+/** The menu: heading, then page => name. */
+const MENU = [
+    '' => ['dashboard' => 'Dashboard', 'enquiries' => 'Enquiries'],
+    'Prices' => ['services' => 'Services', 'extras' => 'Extras'],
+    'Website' => ['content' => 'Text', 'photos' => 'Photos', 'faqs' => 'Questions', 'gallery' => 'Before and after', 'reviews' => 'Reviews'],
+    'Business' => ['settings' => 'Contact details', 'account' => 'Admins'],
+];
+define('PAGES', array_merge(...array_values(MENU)));
 const STATUSES = ['new' => 'New', 'contacted' => 'Contacted', 'booked' => 'Booked', 'completed' => 'Completed', 'cancelled' => 'Cancelled'];
 const IDLE_SECONDS = 7200;
 const MIN_PASSWORD = 12;
@@ -13,7 +22,7 @@ header('Cache-Control: no-store');
 header('X-Frame-Options: DENY');
 header('X-Content-Type-Options: nosniff');
 header('Referrer-Policy: same-origin');
-header("Content-Security-Policy: default-src 'none'; style-src 'self'; img-src 'self'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'");
+header("Content-Security-Policy: default-src 'none'; style-src 'self'; img-src 'self' blob:; script-src 'self'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'");
 
 $https = ($_SERVER['HTTPS'] ?? '') === 'on' || ($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https';
 ini_set('session.use_strict_mode', '1');
@@ -44,7 +53,7 @@ function go(string $query, string $message = '', bool $bad = false): never
 function field(string $name, int $max = 200): string
 {
     $value = $_POST[$name] ?? '';
-    return is_string($value) ? mb_substr(trim(mb_scrub($value, 'UTF-8')), 0, $max) : '';
+    return is_string($value) ? mb_substr(trim(str_replace(["\r\n", "\r"], "\n", mb_scrub($value, 'UTF-8'))), 0, $max) : '';
 }
 
 /** A whole number of pounds, null when empty, or an error message for anything else. */
@@ -86,15 +95,34 @@ function note_failed_try(): void
     query('DELETE FROM login_attempts WHERE attempted_at < UTC_TIMESTAMP() - INTERVAL 1 DAY');
 }
 
+/** Every enquiry as a spreadsheet file. */
+function export_enquiries(): never
+{
+    header('Content-Type: text/csv; charset=utf-8');
+    header('Content-Disposition: attachment; filename="enquiries-' . date('Y-m-d') . '.csv"');
+    $out = fopen('php://output', 'w');
+    fwrite($out, "\xEF\xBB\xBF");
+    // A leading quote stops a spreadsheet from running a customer's text as a formula.
+    $row = fn(array $cells) => fputcsv($out, array_map(fn($c) => preg_match('/^[=+\-@\t\r]/', (string) $c) ? "'$c" : $c, $cells), ',', '"', '');
+    $row(['Received', 'Status', 'Name', 'Phone', 'Email', 'Vehicle', 'Size', 'Address', 'Service', 'Extras', 'Guide price', 'To be priced', 'Preferred date', 'Customer notes', 'Your notes']);
+    foreach (query('SELECT * FROM enquiries ORDER BY id DESC') as $e) {
+        $row([when($e['created_at'], 'Y-m-d H:i'), STATUSES[$e['status']], $e['name'], $e['phone'], $e['email'], $e['vehicle'], $e['vehicle_size'], $e['address'], $e['service'], $e['extras'], $e['guide_price'], $e['to_price'], $e['preferred_date'], $e['notes'], $e['admin_notes']]);
+    }
+    exit;
+}
+
 /** Runs a view and wraps it in the page frame. */
 function render(string $view, string $title, array $data = []): never
 {
     $flash = $_SESSION['flash'] ?? null;
     unset($_SESSION['flash']);
-    extract($data);
-    ob_start();
-    require __DIR__ . "/views/$view.php";
-    $content = ob_get_clean();
+    ['admin' => $admin, 'page' => $page] = $data;
+    // In its own function, so a view's variables cannot change the frame around it.
+    $content = (function () use ($view, $admin, $page): string {
+        ob_start();
+        require __DIR__ . "/views/$view.php";
+        return ob_get_clean();
+    })();
     require __DIR__ . '/views/layout.php';
     exit;
 }
@@ -155,15 +183,26 @@ try {
         go('', 'You are signed out.');
     }
 
-    $page = is_string($_GET['page'] ?? null) && isset(PAGES[$_GET['page']]) ? $_GET['page'] : 'enquiries';
+    $page = is_string($_GET['page'] ?? null) && isset(PAGES[$_GET['page']]) ? $_GET['page'] : 'dashboard';
+    // Databases made before this table existed get it here, once per sign-in.
+    if (empty($_SESSION['ready'])) {
+        make_content_table();
+        $_SESSION['ready'] = true;
+    }
     if ($post) {
         require __DIR__ . '/actions.php';
         save($page, $admin);
     }
+    if ($page === 'enquiries' && isset($_GET['export'])) export_enquiries();
     render($page, PAGES[$page], compact('admin', 'page'));
 } catch (DomainException $e) {
     // A mistake in what was typed: say so, and go back to the same page.
     $back = is_string($_GET['page'] ?? null) && isset(PAGES[$_GET['page']]) ? '?page=' . $_GET['page'] : '';
+    // The service form is long, so what was typed comes back with it.
+    if ($back === '?page=services') {
+        $_SESSION['old'] = $_POST;
+        $back .= '&id=' . rawurlencode(field('id', 40) ?: 'new');
+    }
     go($back, $e->getMessage(), true);
 } catch (Throwable $e) {
     error_log('Detail Circuit admin: ' . $e);
@@ -172,9 +211,9 @@ try {
     $missing = $e instanceof PDOException && $e->getCode() === '42S02';
     $reason = match (true) {
         str_contains($e->getMessage(), 'config.php was not found') => 'The settings file, detail-circuit-config.php, is missing.',
-        $missing => 'The database is empty. Import detail_circuit.sql in phpMyAdmin.',
+        $missing => 'The database is empty. Import 2-database.sql in phpMyAdmin.',
         $e instanceof PDOException && !isset($admin) => 'The database did not answer. Check the details in detail-circuit-config.php.',
         default => 'Something went wrong, and nothing was saved. The details are in the host\'s PHP error log.',
     };
-    echo '<!doctype html><html lang="en-GB"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Admin</title><link rel="stylesheet" href="/admin/admin.css"><main class="narrow"><h1>The admin panel is not available</h1><p>' . h($reason) . '</p></main></html>';
+    echo '<!doctype html><html lang="en-GB"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Admin</title><link rel="stylesheet" href="/admin/admin.css"><body class="welcome"><main><div class="card"><h1>The admin panel is not available</h1><p>' . h($reason) . '</p></div></main></body></html>';
 }

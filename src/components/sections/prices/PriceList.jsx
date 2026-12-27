@@ -3,19 +3,20 @@
 import Link from "next/link";
 import { useQuote } from "@/components/quote/QuoteProvider";
 import { SizePicker } from "@/components/quote/SizePicker";
-import { packagePages, serviceHref } from "@/content/pages";
-import { useLive } from "@/lib/live";
+import { serviceHref } from "@/content/pages";
+import { useLive, usePages } from "@/lib/live";
 import { money } from "@/lib/quote";
 import styles from "./PriceList.module.css";
 
 export function PriceList() {
   const { service, size, setService } = useQuote();
   const { services } = useLive();
+  const pages = usePages("package");
   return (
     <div>
       <SizePicker name="price-size" legend="Your vehicle size" />
       <ul className={`card ${styles.list}`}>
-        {packagePages.map((p) => {
+        {pages.map((p) => {
           const s = services.find((x) => x.id === p.id);
           const chosen = service === p.id;
           return (

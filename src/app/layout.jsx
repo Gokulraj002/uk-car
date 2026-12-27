@@ -1,18 +1,19 @@
-import { Barlow, Barlow_Condensed } from "next/font/google";
+import { Manrope, Barlow_Condensed } from "next/font/google";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
 import { QuoteBar } from "@/components/quote/QuoteBar";
 import { QuoteProvider } from "@/components/quote/QuoteProvider";
+import { Notice } from "@/components/ui/Notice";
 import { Reveal } from "@/components/ui/Reveal";
 import { LiveProvider } from "@/lib/live";
 import { site } from "@/config/site";
 import "./globals.css";
 
-const body = Barlow({ subsets: ["latin"], weight: ["400", "500", "600"], variable: "--font-body", display: "swap" });
+const body = Manrope({ subsets: ["latin"], variable: "--font-body", display: "swap" });
 const display = Barlow_Condensed({ subsets: ["latin"], weight: ["500", "600"], variable: "--font-display", display: "swap" });
 
 export const metadata = {
-  metadataBase: new URL(site.url),
+  metadataBase: new URL(site.url || "http://localhost:3000"),
   title: "Mobile Car Detailing Hertfordshire & Essex | Detail Circuit",
   applicationName: site.name,
   formatDetection: { telephone: false },
@@ -28,7 +29,7 @@ export default function RootLayout({ children }) {
         <LiveProvider><QuoteProvider>
           <a href="#main" className="skip">Skip to content</a>
           <Header />
-          <main id="main">{children}</main>
+          <main id="main"><Notice />{children}</main>
           <Footer />
           <QuoteBar />
           <Reveal />

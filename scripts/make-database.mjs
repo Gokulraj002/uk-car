@@ -113,6 +113,12 @@ CREATE TABLE settings (
   value VARCHAR(500) NOT NULL DEFAULT ''
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
+-- Website text, photos and service details changed in the admin panel. Anything not here uses the original.
+CREATE TABLE content (
+  name VARCHAR(120) NOT NULL PRIMARY KEY,
+  value MEDIUMTEXT NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
 INSERT INTO settings (name) VALUES
   ('phone'), ('email'), ('whatsapp'), ('instagram'), ('hours'), ('registeredOffice'), ('notify_email');
 

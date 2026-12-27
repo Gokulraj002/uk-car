@@ -9,6 +9,9 @@ ErrorDocument 404 /404.html
   RewriteCond %{HTTP:X-Forwarded-Proto} !=https
   RewriteCond %{HTTP_HOST} !^(localhost|127\.0\.0\.1)(:|$)
   RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+  # One address for Google: www goes to the plain domain.
+  RewriteCond %{HTTP_HOST} ^www\.(.+)$ [NC]
+  RewriteRule ^ https://%1%{REQUEST_URI} [L,R=301]
 </IfModule>
 
 <FilesMatch "(^\.|config.*\.php$|\.(sql|log|md)$)">
@@ -25,10 +28,6 @@ ErrorDocument 404 /404.html
   <FilesMatch "\.(html|txt)$">
     Header set Cache-Control "no-cache"
   </FilesMatch>
-  # These file names change whenever their content does. For scroll frames, change the folder name.
-  <If "%{REQUEST_URI} =~ m#^/(_next/static|frames)/#">
-    Header set Cache-Control "public, max-age=31536000, immutable"
-  </If>
 </IfModule>
 
 <IfModule mod_deflate.c>

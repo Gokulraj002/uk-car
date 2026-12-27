@@ -3,8 +3,8 @@
 import Link from "next/link";
 import { useQuote } from "@/components/quote/QuoteProvider";
 import { SizePicker } from "@/components/quote/SizePicker";
-import { packagePages, serviceHref } from "@/content/pages";
-import { useLive } from "@/lib/live";
+import { serviceHref } from "@/content/pages";
+import { useLive, usePages } from "@/lib/live";
 import { money } from "@/lib/quote";
 import styles from "./Home.module.css";
 
@@ -12,11 +12,12 @@ import styles from "./Home.module.css";
 export function SizeGuide() {
   const { size } = useQuote();
   const { services } = useLive();
+  const pages = usePages("package");
   return (
     <div className={styles.sizes}>
       <SizePicker name="home-size" legend="Choose your vehicle size" />
       <ul aria-live="polite">
-        {packagePages.map((p) => {
+        {pages.map((p) => {
           const prices = services.find((s) => s.id === p.id)?.prices;
           return (
             <li key={p.id}>

@@ -7,7 +7,8 @@ export const site = {
   legalName: "Detail Circuit Ltd",
   companyNumber: "16570428",
   tagline: "Precision in every detail.",
-  url: (process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000").replace(/\/$/, ""),
+  /** Empty until .env.local has the real address. Links that need it are left out until then. */
+  url: (process.env.NEXT_PUBLIC_SITE_URL ?? "").replace(/\/$/, ""),
 
   /** Display format, e.g. "01992 000000" */
   phone: null,

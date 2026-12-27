@@ -3,6 +3,7 @@
 declare(strict_types=1);
 require __DIR__ . '/lib/app.php';
 require __DIR__ . '/lib/quote.php';
+require __DIR__ . '/lib/content.php';
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     header('Allow: POST');
@@ -29,6 +30,7 @@ $d = [
 
 try {
     $service = query('SELECT * FROM services WHERE id = ?', [$d['service']])->fetch();
+    if ($service && !empty(contents()["service.{$service['id']}.hidden"])) $service = false;
     $digits = strlen(preg_replace('/\D/', '', $d['phone']));
     $date = $d['date'] === '' ? null : DateTimeImmutable::createFromFormat('!Y-m-d', $d['date']);
 
