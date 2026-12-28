@@ -72,7 +72,7 @@ export default function Home() {
       </section>
 
       <section className={`dark ${styles.wide}`} aria-labelledby="ceramic-title">
-        <div className="wipe" data-reveal><Photo k="home.ceramic.photo" fill sizes="100vw" /></div>
+        <div data-reveal><Photo k="home.ceramic.photo" fill sizes="100vw" /></div>
         <div>
           <p className="eyebrow">Ceramic coating</p>
           <h2 id="ceramic-title"><Text k="home.ceramic.title" /></h2>
@@ -139,7 +139,7 @@ export default function Home() {
             <p className="note">Guide prices, which may depend on vehicle size and condition.</p>
             <div className="actions"><Link href="/prices#extras" className="btn btn-quiet">See all extras</Link></div>
           </div>
-          <div className={`wipe ${styles.picture} ${styles.tall}`} data-reveal><Photo k="home.extras.photo" fill sizes="(max-width: 1000px) 100vw, 600px" /></div>
+          <div className={`${styles.picture} ${styles.tall}`} data-reveal><Photo k="home.extras.photo" fill sizes="(max-width: 1000px) 100vw, 600px" /></div>
         </div>
       </section>
 

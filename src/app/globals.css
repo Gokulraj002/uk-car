@@ -125,9 +125,6 @@ p { text-wrap: pretty; }
 @media (prefers-reduced-motion: no-preference) {
   [data-reveal="wait"] { opacity: 0; transform: translateY(20px); }
   [data-reveal="in"] { transition: opacity .7s var(--ease), transform .7s var(--ease); }
-  /* Pictures open along the logo's slanted cut */
-  .wipe[data-reveal="wait"] { opacity: 1; transform: none; clip-path: polygon(0 0, 0 0, -30% 100%, -30% 100%); }
-  .wipe[data-reveal="in"] { clip-path: polygon(0 0, 130% 0, 100% 100%, 0 100%); transition: clip-path 1.2s var(--ease); }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

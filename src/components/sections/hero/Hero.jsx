@@ -54,29 +54,27 @@ export function Hero() {
       const leave = i === chapters.length - 1 ? 1 : clamp((end - p) / FADE);
       const el = texts.current[i];
       if (el) {
-        // Each line slides in along the logo's slant and out the other side.
         el.style.opacity = String(Math.min(enter, leave));
-        el.style.transform = `translateX(${(1 - enter) * 70 - (1 - leave) * 70}px)`;
         el.dataset.active = String(Math.min(enter, leave) > 0.5);
       }
       marks.current[i]?.style.setProperty("--fill", String(clamp((p - start) / (end - start))));
     });
   }, []);
 
-  useScrollFrames({ track, canvas, name: "orange", count: 104, onProgress });
+  useScrollFrames({ track, canvas, name: "glide", count: 104, onProgress });
 
   return (
     <>
       {/* The first part of the film starts downloading with the page, not after the scripts */}
-      <link rel="preload" as="fetch" href="/frames/orange-sm/1.bin" media="(max-width: 760px)" crossOrigin="anonymous" fetchPriority="low" />
-      <link rel="preload" as="fetch" href="/frames/orange/1.bin" media="(min-width: 760.1px)" crossOrigin="anonymous" fetchPriority="low" />
+      <link rel="preload" as="fetch" href="/frames/glide-sm/avif-1.bin" media="(max-width: 760px)" crossOrigin="anonymous" fetchPriority="low" />
+      <link rel="preload" as="fetch" href="/frames/glide/avif-1.bin" media="(min-width: 760.1px)" crossOrigin="anonymous" fetchPriority="low" />
     <section id="top" data-hides-quote ref={track} className={`dark ${styles.track}`} aria-label="Introduction">
       <div className={styles.stage}>
         <div className={styles.screen}>
           <picture>
-            <source media="(max-width: 760px)" srcSet="/frames/orange-sm/001.webp" />
+            <source media="(max-width: 760px)" srcSet="/frames/glide-sm/001.webp" />
             <img
-              src="/frames/orange/001.webp"
+              src="/frames/glide/001.webp"
               alt="Gloved hand polishing the rear wing of an orange sports car under studio lights"
               width={1280}
               height={720}
@@ -86,8 +84,6 @@ export function Hero() {
           </picture>
           <canvas ref={canvas} className={`${styles.film} ${styles.canvas}`} aria-hidden="true" />
           <div className={styles.scrim} />
-          {/* Slanted shutters that open once, when the page loads */}
-          <div className={styles.shutters} aria-hidden="true"><i /><i /><i /><i /><i /></div>
         </div>
         {chapters.map((c, i) => (
           <div key={c.end} ref={(el) => { texts.current[i] = el; }} className={styles.chapter} data-active={i === 0}>

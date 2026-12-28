@@ -18,7 +18,7 @@ export default function About() {
       <PageHead k="about" trail={[{ href: "/about", label: "About" }]} />
       <section className="section" aria-label="Our approach">
         <div className={styles.feature}>
-          <div className={`wipe ${styles.picture}`} data-reveal><Photo k="about.aim.photo" fill sizes="(max-width: 1000px) 100vw, 640px" /></div>
+          <div className={styles.picture} data-reveal><Photo k="about.aim.photo" fill sizes="(max-width: 1000px) 100vw, 640px" /></div>
           <div>
             <h2><Text k="about.aim.title" /></h2>
             <Paragraphs k="about.aim.text" />

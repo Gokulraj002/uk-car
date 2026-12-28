@@ -16,7 +16,7 @@ export function PageHead({ k, trail, compact, children }) {
           <h1>{words.join(" ")} <em>{last}.</em></h1>
           <div className="lead"><Paragraphs k={`${k}.text`} />{children}</div>
         </div>
-        <div className={`wipe ${styles.cover}`}>
+        <div className={styles.cover}>
           <Photo k={`${k}.photo`} fill preload sizes="(max-width: 800px) 94vw, (max-width: 1360px) 46vw, 600px" />
         </div>
       </div>

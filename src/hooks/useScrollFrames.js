@@ -1,14 +1,28 @@
 import { useEffect, useRef } from "react";
 
 const PARALLEL_DECODES = 4;
+/** Milliseconds without scrolling before the film settles on one frame. */
+const REST = 140;
 /** Decoded frames kept ready each side of the current one. */
 const WINDOW = 14;
 
 /** The film is split over this many files, coarse to fine. See scripts/pack-frames.mjs. */
 const PACKS = 4;
+/** One grey pixel, to find out whether this browser can show AVIF. */
+const AVIF_TEST = "AAAAHGZ0eXBhdmlmAAAAAG1pZjFhdmlmbWlhZgAAANZtZXRhAAAAAAAAACFoZGxyAAAAAAAAAABwaWN0AAAAAAAAAAAAAAAAAAAAACJpbG9jAAAAAERAAAEAAQAAAAAA+gABAAAAAAAAABoAAAAjaWluZgAAAAAAAQAAABVpbmZlAgAAAAABAABhdjAxAAAAAA5waXRtAAAAAAABAAAAVmlwcnAAAAA4aXBjbwAAAAxhdjFDgSACAAAAABRpc3BlAAAAAAAAAAEAAAABAAAAEHBpeGkAAAAAAwgICAAAABZpcG1hAAAAAAAAAAEAAQOBAgMAAAAibWRhdBIACgc4AAaQENBpMg0cQmLk4AAWAACQNY41";
+
+async function pickFormat() {
+  try {
+    const bytes = Uint8Array.from(atob(AVIF_TEST), (c) => c.charCodeAt(0));
+    (await createImageBitmap(new Blob([bytes], { type: "image/avif" }))).close();
+    return "avif";
+  } catch {
+    return "webp";
+  }
+}
 
 /** Reads one pack, handing over each frame as soon as it has downloaded. */
-async function readPack(url, signal, onFrame) {
+async function readPack(url, type, signal, onFrame) {
   const res = await fetch(url, { signal });
   if (!res.ok || !res.body) return;
   const reader = res.body.getReader();
@@ -33,7 +47,7 @@ async function readPack(url, signal, onFrame) {
     }
     while (frames.length && held.length >= frames[0].size) {
       const { index, size } = frames.shift();
-      onFrame(index, new Blob([held.slice(0, size)], { type: "image/webp" }));
+      onFrame(index, new Blob([held.slice(0, size)], { type }));
       held = held.slice(size);
     }
   }
@@ -71,6 +85,7 @@ export function useScrollFrames({ track, canvas, name, count, onProgress }) {
     let drawn = -1;
     let raf = 0;
     let time = 0;
+    let scrolled = 0;
     let started = false;
 
     const readScroll = () => {
@@ -111,23 +126,27 @@ export function useScrollFrames({ track, canvas, name, count, onProgress }) {
       }
     };
 
+    /**
+     * Blends the nearest frames we have on each side of where the film should be. While the film is
+     * still downloading those can be far apart, and a blend glides where a cut would jump.
+     */
     const draw = () => {
       const want = Math.max(0, current) * last;
-      const before = Math.floor(want);
-      const mix = want - before;
-      let first = ready.get(before);
-      let second = mix > 0.02 ? ready.get(before + 1) : undefined;
-      let shown = first ? want : -1;
-      if (!first || (mix > 0.02 && !second)) {
-        // Not here yet: the nearest one we have.
-        let best = -1;
-        for (const i of ready.keys()) if (best < 0 || Math.abs(i - want) < Math.abs(best - want)) best = i;
-        if (best < 0) return;
-        first = ready.get(best);
-        second = undefined;
-        shown = best;
+      let before = -1;
+      let after = Infinity;
+      for (const i of ready.keys()) {
+        if (i <= want) before = Math.max(before, i);
+        else after = Math.min(after, i);
       }
+      if (before < 0) before = after;
+      if (before === Infinity) return;
+      let mix = after === Infinity || after === before ? 0 : (want - before) / (after - before);
+      // Over a wide gap, more of the time is spent on a clean picture.
+      if (after - before > 1) mix = Math.min(1, Math.max(0, (mix - 0.5) * 1.8 + 0.5));
+      const shown = mix < 0.02 ? before : mix > 0.98 ? after : before + (after - before) * mix;
       if (shown === drawn) return;
+
+      const first = ready.get(shown === after ? after : before);
       // Native size: CSS object-fit scales it to the screen on the GPU.
       if (canvasEl.width !== first.width) {
         canvasEl.width = first.width;
@@ -135,9 +154,9 @@ export function useScrollFrames({ track, canvas, name, count, onProgress }) {
       }
       ctx.globalAlpha = 1;
       ctx.drawImage(first, 0, 0);
-      if (second) {
+      if (shown !== before && shown !== after) {
         ctx.globalAlpha = mix;
-        ctx.drawImage(second, 0, 0);
+        ctx.drawImage(ready.get(after), 0, 0);
       }
       canvasEl.dataset.ready = "true";
       drawn = shown;
@@ -146,8 +165,10 @@ export function useScrollFrames({ track, canvas, name, count, onProgress }) {
     const tick = (now) => {
       raf = 0;
       const dt = time ? Math.min(64, now - time) : 16;
-      // Comes to rest on a whole frame, so a still film is always sharp.
-      goal = Math.round(readScroll() * last) / last;
+      // Follows the scroll exactly, then comes to rest on a whole frame, so a still film is sharp.
+      const exact = readScroll();
+      const resting = now - scrolled > REST;
+      goal = resting ? Math.round(exact * last) / last : exact;
       const next = current < 0 ? goal : current + (goal - current) * (1 - Math.exp(-dt / 110));
       const settled = Math.abs(goal - next) < 0.0004;
       const moved = current !== (settled ? goal : next);
@@ -157,8 +178,9 @@ export function useScrollFrames({ track, canvas, name, count, onProgress }) {
         decodeAround();
       }
       if (moved) report.current?.(current);
-      time = settled ? 0 : now;
-      if (!settled) raf = requestAnimationFrame(tick);
+      const done = settled && resting;
+      time = done ? 0 : now;
+      if (!done) raf = requestAnimationFrame(tick);
     };
     const wake = () => {
       if (!raf && !abort.signal.aborted) raf = requestAnimationFrame(tick);
@@ -175,16 +197,21 @@ export function useScrollFrames({ track, canvas, name, count, onProgress }) {
       const net = navigator.connection;
       const packs = net?.saveData || /2g/.test(net?.effectiveType ?? "") ? 2 : PACKS;
       void (async () => {
+        const format = await pickFormat();
         for (let n = 1; n <= packs && !abort.signal.aborted; n++) {
           // A pack that fails is skipped; the frames around its gaps are shown instead.
-          await readPack(`/frames/${folder}/${n}.bin`, abort.signal, keep).catch(() => {});
+          await readPack(`/frames/${folder}/${format}-${n}.bin`, `image/${format}`, abort.signal, keep).catch(() => {});
         }
       })();
     };
 
     const near = new IntersectionObserver(([entry]) => entry.isIntersecting && load(), { rootMargin: "120% 0px" });
     near.observe(trackEl);
-    addEventListener("scroll", wake, { passive: true });
+    const onScroll = () => {
+      scrolled = performance.now();
+      wake();
+    };
+    addEventListener("scroll", onScroll, { passive: true });
     addEventListener("resize", wake, { passive: true });
     wake();
 
@@ -192,7 +219,7 @@ export function useScrollFrames({ track, canvas, name, count, onProgress }) {
       abort.abort();
       cancelAnimationFrame(raf);
       near.disconnect();
-      removeEventListener("scroll", wake);
+      removeEventListener("scroll", onScroll);
       removeEventListener("resize", wake);
       for (const bitmap of ready.values()) bitmap.close();
     };

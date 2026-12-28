@@ -13,14 +13,14 @@ Direction: a premium look close in structure to topazdetailing.com (white pages,
 Put `className="dark"` on an area and its text, lines and marks switch to the black set.
 
 - **Type:** Barlow Condensed in capitals for headings, buttons and menus. Barlow for text.
-- **Shape:** square corners, and the logo's 25 degree slant in the shutters, picture wipes, light sweep and progress marks.
+- **Shape:** square corners, and the logo's 25 degree slant in the light sweep and progress marks. Everything appears with a plain fade.
 - **Page rhythm:** black top, white and grey reading areas, black How to book, orange closing band, black footer. Two sections of the same colour never touch.
 - **Photos:** silver cars in neutral light. Only props and brake calipers are orange.
 - **Logo:** the files in `public/brand` use orange in place of the original cyan. The original logo is untouched in `source-assets`.
 - **Pictures:** `npm run media` rebuilds the film frames. `python3 scripts/grade-photos.py` copies `source-assets/photos` to `public/images/photo` in colour, and turns teal props orange, and makes the black-and-white versions used behind white text in `public/images/dark`.
 
 ## Home page
-Scroll film with headlines (opens through slanted shutters) → four service panels → About, Questions, Request a booking → our approach → ceramic coating → Signature or Ultimate → what a full detail covers → vehicle size and prices → extras → specialist services → how to book → service area.
+Scroll film with headlines (fades in) → four service panels → About, Questions, Request a booking → our approach → ceramic coating → Signature or Ultimate → what a full detail covers → vehicle size and prices → extras → specialist services → how to book → service area.
 
 The short booking form is step one. Its answers carry to `/quote` in memory and are never stored.
 
